@@ -126,5 +126,20 @@ ok(Object.keys(JN.JOIN).every(a => JN.JOIN[a].every(b => JN.JOIN[b].includes(a))
 let contin = true; for (const sg of c1.main.slice(1)) { const i = c1.main.indexOf(sg), pr = c1.main[i - 1].samples, a = pr[pr.length - 1], b = sg.samples[0]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 6 || Math.abs(a[2] - b[2]) > 0.02) contin = false; }
 ok(contin, 'consecutive segments meet with matching position and heading (no kink)');
 ok(c1.main.slice(1).every(sg => sg.transitionIn && sg.transitionIn.length === 48), 'every join has a 48 voxel transition zone');
+
+// 10. area map: deterministic compile, valid junctions, join rules at grade, ramp grades
+const AC = require('../gen/area/compile');
+const areaCfg = JSON.parse(fs.readFileSync(path.join(root, 'data/areas/utopia_bagmane.area.json'), 'utf8'));
+const a1 = AC.compile(areaCfg), a2 = AC.compile(areaCfg);
+ok(a1.errors.length === 0, 'utopia_bagmane area compiles with no join errors');
+ok(JSON.stringify(a1) === JSON.stringify(a2), 'area compile is deterministic');
+ok(JSON.stringify(a1) === fs.readFileSync(path.join(root, 'data/areas/utopia_bagmane.compiled.json'), 'utf8'), 'compiled area on disk matches config');
+ok(a1.junctions.filter(j => j.kind !== 'grade_separated').every(j => JN.can(j.typeA, j.typeB)), 'every at-grade junction joins types allowed by the matrix');
+ok(a1.junctions.some(j => j.kind === 'grade_separated'), 'the flyover crosses the ORR grade separated');
+const bad = JSON.parse(JSON.stringify(areaCfg)); bad.roads.find(r => r.id === 'lane5').pts = [[2600, 1300], [2600, 1700]];
+ok(AC.compile(bad).errors.length >= 1, 'a muddy/residential lane crossing the highway at grade is rejected');
+const rd = id => a1.roads.find(r => r.id === id).samples;
+let mg = 0; for (const id of ['orr_fly', 'loop_ne', 'loop_sw']) { const sa = rd(id); for (let i = 1; i < sa.length; i++) mg = Math.max(mg, Math.abs(sa[i][4] - sa[i - 1][4]) / Math.max(1e-6, sa[i][3] - sa[i - 1][3])); }
+ok(mg <= 0.16, 'flyover and loop ramp grade stays under 16% (max ' + (mg * 100).toFixed(1) + '%)');
 console.log(fail ? '\n' + fail + ' check(s) FAILED' : '\nall checks passed');
 process.exit(fail ? 1 : 0);

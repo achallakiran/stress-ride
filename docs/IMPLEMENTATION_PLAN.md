@@ -96,3 +96,11 @@ Milestone effect: M2 (road slices) prototype exists in `gen/ext/roads.js`; M3/M4
 ## M2 status: stage layout and joins (built, awaiting gate G2)
 - `gen/stage/joins.js` (matrix + autoBridge), `gen/stage/compile.js` (map as config, curves by signed radius, branches), `data/stages/bangalore_run.json` (12 segments + 2 branches, about 9,200 voxels), `tools/render_stage_top.py` -> `previews/stage_top_view.png`.
 - Not yet in M2: voxel-model assembly of a whole stage into the engine, per-sample height field across joins (blend rules recorded, geometry not yet composed), loop-ramp junction placement, NPC spawning from `zone`.
+
+
+## D26 - Connected area map replaces the single straight route (M2 revision)
+Ravi asked for a connected map within an area instead of one straight road, in the look of the Bengaluru references (loop-ramp flyovers, canopy avenues, metro viaduct, Panathur rail underpass, muddy broken lanes, nala).
+- Config: `data/areas/<name>.area.json` (roads as Catmull-Rom splines with typed sections, `follow` overlay roads, arc loop ramps, rail, metro, nala, lake, regions, landmarks). Compiler: `gen/area/compile.js` -> `<name>.compiled.json`. Same join matrix and 48-voxel transitions as stages; at-grade junctions must satisfy `can()`; grade-separated crossings need dz >= 24.
+- Pipeline: `node gen/area/compile.js`, `node gen/area/library.js` (model pack), `python3 tools/area_raster.py` (ground colour/height/keepout), `python3 tools/area_objects.py` (buildings by region, trees, stalls, people, cows, dogs, props, lane traffic). All seeded and deterministic.
+- Viewer: `area/index.html` (Three.js, same voxel mesher as the demo). Flyover decks, piers, metro viaduct, rail bridge, striped underpass walls and water are generated from the compiled config, not hand placed.
+- Verifier section 10 covers determinism, junction validity, a negative join test and ramp grade <= 16%.

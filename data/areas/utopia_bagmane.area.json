@@ -1,0 +1,770 @@
+{
+ "name": "Utopia to Bagmane district (fictional, inspired by Whitefield, Panathur, Bellandur and the Outer Ring Road)",
+ "seed": 20261128,
+ "size": [
+  3600,
+  2600
+ ],
+ "groundLevel": 24,
+ "roads": [
+  {
+   "id": "orr",
+   "name": "Outer Ring Road",
+   "pts": [
+    [
+     0,
+     1500
+    ],
+    [
+     500,
+     1470
+    ],
+    [
+     1000,
+     1500
+    ],
+    [
+     1600,
+     1530
+    ],
+    [
+     2100,
+     1510
+    ],
+    [
+     2600,
+     1500
+    ],
+    [
+     3100,
+     1480
+    ],
+    [
+     3600,
+     1510
+    ]
+   ],
+   "sections": [
+    {
+     "type": "broad_arterial",
+     "until": {
+      "x": 300
+     }
+    },
+    {
+     "type": "metro_road",
+     "until": {
+      "x": 1450
+     }
+    },
+    {
+     "type": "broad_arterial",
+     "until": {
+      "x": 3000
+     }
+    },
+    {
+     "type": "highway"
+    }
+   ]
+  },
+  {
+   "id": "orr_fly",
+   "name": "ORR flyover deck",
+   "follow": {
+    "road": "orr",
+    "fromX": 1640,
+    "toX": 2560
+   },
+   "sections": [
+    {
+     "type": "flyover_span"
+    }
+   ]
+  },
+  {
+   "id": "varthur",
+   "name": "Varthur Road",
+   "pts": [
+    [
+     2120,
+     2600
+    ],
+    [
+     2090,
+     2100
+    ],
+    [
+     2100,
+     1510
+    ],
+    [
+     2090,
+     1100
+    ],
+    [
+     2120,
+     640
+    ],
+    [
+     2100,
+     300
+    ],
+    [
+     2100,
+     0
+    ]
+   ],
+   "sections": [
+    {
+     "type": "broad_arterial",
+     "until": {
+      "y": 1100
+     }
+    },
+    {
+     "type": "canopy_avenue",
+     "until": {
+      "y": 450
+     }
+    },
+    {
+     "type": "market_street"
+    }
+   ]
+  },
+  {
+   "id": "panathur",
+   "name": "Panathur Road",
+   "pts": [
+    [
+     0,
+     660
+    ],
+    [
+     400,
+     650
+    ],
+    [
+     700,
+     640
+    ],
+    [
+     1000,
+     650
+    ],
+    [
+     1500,
+     660
+    ],
+    [
+     2100,
+     640
+    ],
+    [
+     2700,
+     650
+    ],
+    [
+     3200,
+     670
+    ],
+    [
+     3600,
+     700
+    ]
+   ],
+   "sections": [
+    {
+     "type": "market_street",
+     "until": {
+      "x": 424
+     }
+    },
+    {
+     "type": "underpass_road",
+     "until": {
+      "x": 976
+     }
+    },
+    {
+     "type": "market_street",
+     "until": {
+      "x": 3000
+     }
+    },
+    {
+     "type": "residential_lane"
+    }
+   ]
+  },
+  {
+   "id": "hal",
+   "name": "HAL canopy avenue",
+   "pts": [
+    [
+     1550,
+     1515
+    ],
+    [
+     1530,
+     1250
+    ],
+    [
+     1560,
+     900
+    ],
+    [
+     1500,
+     655
+    ]
+   ],
+   "sections": [
+    {
+     "type": "canopy_avenue"
+    }
+   ]
+  },
+  {
+   "id": "bellandur",
+   "name": "Bellandur main road",
+   "pts": [
+    [
+     1530,
+     1100
+    ],
+    [
+     1800,
+     1130
+    ],
+    [
+     2090,
+     1110
+    ]
+   ],
+   "sections": [
+    {
+     "type": "market_street"
+    }
+   ]
+  },
+  {
+   "id": "bagmane",
+   "name": "Bagmane road",
+   "pts": [
+    [
+     2750,
+     1505
+    ],
+    [
+     2780,
+     1800
+    ],
+    [
+     2900,
+     2100
+    ],
+    [
+     3000,
+     2600
+    ]
+   ],
+   "sections": [
+    {
+     "type": "broad_arterial"
+    }
+   ]
+  },
+  {
+   "id": "utopia",
+   "name": "Utopia road",
+   "pts": [
+    [
+     200,
+     1470
+    ],
+    [
+     220,
+     1800
+    ],
+    [
+     250,
+     2200
+    ],
+    [
+     300,
+     2600
+    ]
+   ],
+   "sections": [
+    {
+     "type": "market_street"
+    }
+   ]
+  },
+  {
+   "id": "lane1",
+   "name": "Lane 1",
+   "pts": [
+    [
+     300,
+     655
+    ],
+    [
+     310,
+     850
+    ],
+    [
+     300,
+     1050
+    ]
+   ],
+   "sections": [
+    {
+     "type": "residential_lane"
+    }
+   ]
+  },
+  {
+   "id": "lane2",
+   "name": "Lane 2",
+   "pts": [
+    [
+     1090,
+     655
+    ],
+    [
+     1100,
+     900
+    ],
+    [
+     1090,
+     1150
+    ]
+   ],
+   "sections": [
+    {
+     "type": "residential_lane"
+    }
+   ]
+  },
+  {
+   "id": "lane3",
+   "name": "Lane 3",
+   "pts": [
+    [
+     1100,
+     905
+    ],
+    [
+     1250,
+     910
+    ],
+    [
+     1400,
+     905
+    ]
+   ],
+   "sections": [
+    {
+     "type": "residential_lane"
+    }
+   ]
+  },
+  {
+   "id": "lane4",
+   "name": "Lane 4",
+   "pts": [
+    [
+     250,
+     645
+    ],
+    [
+     240,
+     420
+    ],
+    [
+     260,
+     150
+    ]
+   ],
+   "sections": [
+    {
+     "type": "residential_lane"
+    }
+   ]
+  },
+  {
+   "id": "lane5",
+   "name": "Lane 5",
+   "pts": [
+    [
+     1180,
+     650
+    ],
+    [
+     1150,
+     400
+    ],
+    [
+     1190,
+     100
+    ]
+   ],
+   "sections": [
+    {
+     "type": "residential_lane"
+    }
+   ]
+  },
+  {
+   "id": "muddy1",
+   "name": "Muddy lane",
+   "pts": [
+    [
+     240,
+     420
+    ],
+    [
+     130,
+     400
+    ],
+    [
+     70,
+     300
+    ],
+    [
+     120,
+     150
+    ]
+   ],
+   "sections": [
+    {
+     "type": "muddy_lane"
+    }
+   ]
+  },
+  {
+   "id": "utopia_se",
+   "name": "SE market road",
+   "pts": [
+    [
+     2100,
+     450
+    ],
+    [
+     2500,
+     430
+    ],
+    [
+     2900,
+     380
+    ]
+   ],
+   "sections": [
+    {
+     "type": "market_street"
+    }
+   ]
+  },
+  {
+   "id": "lane6",
+   "name": "Lake lane",
+   "pts": [
+    [
+     2900,
+     380
+    ],
+    [
+     3150,
+     320
+    ]
+   ],
+   "sections": [
+    {
+     "type": "residential_lane"
+    }
+   ]
+  },
+  {
+   "id": "muddy2",
+   "name": "Lake muddy lane",
+   "pts": [
+    [
+     3150,
+     320
+    ],
+    [
+     3400,
+     260
+    ],
+    [
+     3520,
+     150
+    ]
+   ],
+   "sections": [
+    {
+     "type": "muddy_lane"
+    }
+   ]
+  },
+  {
+   "id": "loop_ne",
+   "name": "Loop ramp NE",
+   "loop": {
+    "p0": [
+     2171,
+     1634
+    ],
+    "heading": 90,
+    "radius": 90,
+    "sweep": -270,
+    "endsOn": "orr_fly"
+   },
+   "sections": [
+    {
+     "type": "flyover"
+    }
+   ]
+  },
+  {
+   "id": "loop_sw",
+   "name": "Loop ramp SW",
+   "loop": {
+    "p0": [
+     2029,
+     1386
+    ],
+    "heading": 270,
+    "radius": 90,
+    "sweep": -270,
+    "endsOn": "orr_fly"
+   },
+   "sections": [
+    {
+     "type": "flyover"
+    }
+   ]
+  }
+ ],
+ "rail": {
+  "pts": [
+   [
+    700,
+    0
+   ],
+   [
+    700,
+    720
+   ],
+   [
+    670,
+    900
+   ],
+   [
+    480,
+    1010
+   ],
+   [
+    0,
+    1070
+   ]
+  ],
+  "width": 34,
+  "bridgeAt": [
+   700,
+   640
+  ]
+ },
+ "metro": {
+  "road": "orr",
+  "fromX": 300,
+  "toX": 1450,
+  "z": 70
+ },
+ "nala": {
+  "pts": [
+   [
+    0,
+    1130
+   ],
+   [
+    250,
+    1160
+   ],
+   [
+    430,
+    1070
+   ],
+   [
+    560,
+    820
+   ],
+   [
+    540,
+    420
+   ],
+   [
+    620,
+    200
+   ],
+   [
+    800,
+    90
+   ],
+   [
+    1100,
+    0
+   ]
+  ],
+  "width": 26
+ },
+ "lake": {
+  "c": [
+   3250,
+   150
+  ],
+  "rx": 330,
+  "ry": 170
+ },
+ "regions": [
+  {
+   "kind": "old_town",
+   "rect": [
+    0,
+    0,
+    680,
+    1150
+   ],
+   "density": 0.9
+  },
+  {
+   "kind": "market",
+   "rect": [
+    720,
+    0,
+    2050,
+    640
+   ],
+   "density": 0.6
+  },
+  {
+   "kind": "old_town",
+   "rect": [
+    720,
+    700,
+    1500,
+    1400
+   ],
+   "density": 0.7
+  },
+  {
+   "kind": "new_apartments",
+   "rect": [
+    1580,
+    700,
+    2050,
+    1450
+   ],
+   "density": 0.8
+  },
+  {
+   "kind": "utopia_apartments",
+   "rect": [
+    0,
+    1560,
+    1450,
+    2600
+   ],
+   "density": 0.8
+  },
+  {
+   "kind": "orr_commercial",
+   "rect": [
+    1560,
+    1580,
+    2080,
+    2600
+   ],
+   "density": 0.7
+  },
+  {
+   "kind": "tech_park",
+   "rect": [
+    2200,
+    1560,
+    3600,
+    2600
+   ],
+   "density": 0.9
+  },
+  {
+   "kind": "new_apartments",
+   "rect": [
+    2200,
+    700,
+    3600,
+    1450
+   ],
+   "density": 0.7
+  },
+  {
+   "kind": "market",
+   "rect": [
+    2200,
+    0,
+    2900,
+    640
+   ],
+   "density": 0.5
+  },
+  {
+   "kind": "park",
+   "rect": [
+    1450,
+    1150,
+    1530,
+    1450
+   ],
+   "density": 0
+  }
+ ],
+ "landmarks": [
+  {
+   "label": "BRIGADE UTOPIA",
+   "at": [
+    650,
+    2150
+   ]
+  },
+  {
+   "label": "BAGMANE TECH PARK",
+   "at": [
+    2950,
+    2050
+   ]
+  },
+  {
+   "label": "PANATHUR UNDERPASS",
+   "at": [
+    700,
+    560
+   ]
+  },
+  {
+   "label": "ORR FLYOVER",
+   "at": [
+    2100,
+    1700
+   ]
+  },
+  {
+   "label": "NALA",
+   "at": [
+    560,
+    760
+   ]
+  }
+ ]
+}

@@ -20,3 +20,7 @@ Demo (GitHub Pages): /demo/. Plan: docs/IMPLEMENTATION_PLAN.md. Contracts: docs/
 `node gen/index.js` also writes `models/ext/` (60 models) and `manifest.ext`. `python3 tools/render_catalogue.py previews` renders labelled sheets. Buildings: `require('./gen/ext/buildings').building({type:'apartment',style:'old',width:80,floors:5,seed:7})`.
 
 Skills snapshot: skills/ holds read-only copies of the three Claude skills (as saved in the account at commit time). Edits are made via Claude skill proposals, then re-snapshotted here.
+
+
+## Area map (M2 revision)
+`area/index.html` is the interactive connected map (Utopia -> Bagmane). Rebuild: `node gen/area/compile.js && node gen/area/library.js && python3 tools/area_raster.py data/areas/utopia_bagmane.compiled.json area/data && python3 tools/area_objects.py data/areas/utopia_bagmane.compiled.json area/data && cp data/areas/utopia_bagmane.compiled.json area/data/compiled.json`. Serve `area/` over http to view.

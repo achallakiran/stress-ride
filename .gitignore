@@ -1,3 +1,6 @@
-node_modules/
 # models/ is regenerated deterministically: node gen/index.js
+area/data/ground.png
+area/node_modules
+area/test.html
 models/
+node_modules/
