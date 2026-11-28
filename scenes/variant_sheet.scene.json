@@ -1,0 +1,643 @@
+{
+ "format": "voxkit-scene/1",
+ "name": "variant_sheet",
+ "size": [
+  322,
+  314,
+  86
+ ],
+ "voxelCm": 8,
+ "note": "All catalogue variants in rows by base model. JSON only (too wide for one .vox).",
+ "instances": [
+  {
+   "id": "bike_rider__v01",
+   "model": "variants/bike_rider__v01",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "bike_rider__v02",
+   "model": "variants/bike_rider__v02",
+   "pos": [
+    34,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "bike_rider__v03",
+   "model": "variants/bike_rider__v03",
+   "pos": [
+    68,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "bike_rider__v04",
+   "model": "variants/bike_rider__v04",
+   "pos": [
+    102,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "bike_rider__v05",
+   "model": "variants/bike_rider__v05",
+   "pos": [
+    136,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "bike_rider__v06",
+   "model": "variants/bike_rider__v06",
+   "pos": [
+    170,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "bike_rider__v07",
+   "model": "variants/bike_rider__v07",
+   "pos": [
+    204,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "bike_rider__v08",
+   "model": "variants/bike_rider__v08",
+   "pos": [
+    238,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v01",
+   "model": "variants/auto_rickshaw__v01",
+   "pos": [
+    0,
+    16,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v02",
+   "model": "variants/auto_rickshaw__v02",
+   "pos": [
+    46,
+    16,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v03",
+   "model": "variants/auto_rickshaw__v03",
+   "pos": [
+    92,
+    16,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v04",
+   "model": "variants/auto_rickshaw__v04",
+   "pos": [
+    138,
+    16,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v05",
+   "model": "variants/auto_rickshaw__v05",
+   "pos": [
+    184,
+    16,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v06",
+   "model": "variants/auto_rickshaw__v06",
+   "pos": [
+    230,
+    16,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v07",
+   "model": "variants/auto_rickshaw__v07",
+   "pos": [
+    276,
+    16,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "auto_rickshaw__v08",
+   "model": "variants/auto_rickshaw__v08",
+   "pos": [
+    0,
+    41,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v01",
+   "model": "variants/hatchback_car__v01",
+   "pos": [
+    0,
+    70,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v02",
+   "model": "variants/hatchback_car__v02",
+   "pos": [
+    58,
+    70,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v03",
+   "model": "variants/hatchback_car__v03",
+   "pos": [
+    116,
+    70,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v04",
+   "model": "variants/hatchback_car__v04",
+   "pos": [
+    174,
+    70,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v05",
+   "model": "variants/hatchback_car__v05",
+   "pos": [
+    232,
+    70,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v06",
+   "model": "variants/hatchback_car__v06",
+   "pos": [
+    0,
+    98,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v07",
+   "model": "variants/hatchback_car__v07",
+   "pos": [
+    58,
+    98,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "hatchback_car__v08",
+   "model": "variants/hatchback_car__v08",
+   "pos": [
+    116,
+    98,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v01",
+   "model": "variants/pedestrian_man__v01",
+   "pos": [
+    0,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v02",
+   "model": "variants/pedestrian_man__v02",
+   "pos": [
+    11,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v03",
+   "model": "variants/pedestrian_man__v03",
+   "pos": [
+    22,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v04",
+   "model": "variants/pedestrian_man__v04",
+   "pos": [
+    33,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v05",
+   "model": "variants/pedestrian_man__v05",
+   "pos": [
+    44,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v06",
+   "model": "variants/pedestrian_man__v06",
+   "pos": [
+    55,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v07",
+   "model": "variants/pedestrian_man__v07",
+   "pos": [
+    66,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_man__v08",
+   "model": "variants/pedestrian_man__v08",
+   "pos": [
+    77,
+    130,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_woman_saree__v01",
+   "model": "variants/pedestrian_woman_saree__v01",
+   "pos": [
+    0,
+    149,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_woman_saree__v02",
+   "model": "variants/pedestrian_woman_saree__v02",
+   "pos": [
+    11,
+    149,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_woman_saree__v03",
+   "model": "variants/pedestrian_woman_saree__v03",
+   "pos": [
+    22,
+    149,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_woman_saree__v04",
+   "model": "variants/pedestrian_woman_saree__v04",
+   "pos": [
+    33,
+    149,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_woman_saree__v05",
+   "model": "variants/pedestrian_woman_saree__v05",
+   "pos": [
+    44,
+    149,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "pedestrian_woman_saree__v06",
+   "model": "variants/pedestrian_woman_saree__v06",
+   "pos": [
+    55,
+    149,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "vendor_man__v01",
+   "model": "variants/vendor_man__v01",
+   "pos": [
+    0,
+    168,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "vendor_man__v02",
+   "model": "variants/vendor_man__v02",
+   "pos": [
+    11,
+    168,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "vendor_man__v03",
+   "model": "variants/vendor_man__v03",
+   "pos": [
+    22,
+    168,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "vendor_man__v04",
+   "model": "variants/vendor_man__v04",
+   "pos": [
+    33,
+    168,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "street_dog__v01",
+   "model": "variants/street_dog__v01",
+   "pos": [
+    0,
+    187,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "street_dog__v02",
+   "model": "variants/street_dog__v02",
+   "pos": [
+    24,
+    187,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "street_dog__v03",
+   "model": "variants/street_dog__v03",
+   "pos": [
+    48,
+    187,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "street_dog__v04",
+   "model": "variants/street_dog__v04",
+   "pos": [
+    72,
+    187,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "fruit_cart__v01",
+   "model": "variants/fruit_cart__v01",
+   "pos": [
+    0,
+    203,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "fruit_cart__v02",
+   "model": "variants/fruit_cart__v02",
+   "pos": [
+    30,
+    203,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "fruit_cart__v03",
+   "model": "variants/fruit_cart__v03",
+   "pos": [
+    60,
+    203,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "fruit_cart__v04",
+   "model": "variants/fruit_cart__v04",
+   "pos": [
+    90,
+    203,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "neem_tree__v01",
+   "model": "variants/neem_tree__v01",
+   "pos": [
+    0,
+    236,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "neem_tree__v02",
+   "model": "variants/neem_tree__v02",
+   "pos": [
+    30,
+    236,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "neem_tree__v03",
+   "model": "variants/neem_tree__v03",
+   "pos": [
+    60,
+    236,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "neem_tree__v04",
+   "model": "variants/neem_tree__v04",
+   "pos": [
+    90,
+    236,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "neem_tree__v05",
+   "model": "variants/neem_tree__v05",
+   "pos": [
+    120,
+    236,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "shopfront__v01",
+   "model": "variants/shopfront__v01",
+   "pos": [
+    0,
+    268,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "shopfront__v02",
+   "model": "variants/shopfront__v02",
+   "pos": [
+    50,
+    268,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "shopfront__v03",
+   "model": "variants/shopfront__v03",
+   "pos": [
+    98,
+    268,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "shopfront__v04",
+   "model": "variants/shopfront__v04",
+   "pos": [
+    146,
+    268,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "shopfront__v05",
+   "model": "variants/shopfront__v05",
+   "pos": [
+    196,
+    268,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "shopfront__v06",
+   "model": "variants/shopfront__v06",
+   "pos": [
+    244,
+    268,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "power_line__v01",
+   "model": "variants/power_line__v01",
+   "pos": [
+    0,
+    302,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "power_line__v02",
+   "model": "variants/power_line__v02",
+   "pos": [
+    132,
+    302,
+    0
+   ],
+   "rot": 0
+  }
+ ]
+}

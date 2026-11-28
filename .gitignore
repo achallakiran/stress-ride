@@ -1,0 +1,3 @@
+node_modules/
+# models/ is regenerated deterministically: node gen/index.js
+models/

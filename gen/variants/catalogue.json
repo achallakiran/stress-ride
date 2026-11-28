@@ -1,0 +1,1349 @@
+{
+ "format": "voxkit-variants/1",
+ "randomiserSeed": 20261128,
+ "note": "Stored specs. Re-run gen/variants/randomise.js only on purpose.",
+ "entries": [
+  {
+   "id": "v01",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 598977,
+    "colors": {
+     "bike": "#2e7d4f",
+     "tank": "#77ab8d",
+     "jacket": "#6b8f4a",
+     "pants": "#3a3a40",
+     "helmet": "#f5f0e6",
+     "bag": "#3c6ea5",
+     "cargo": "#9c6b3a"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "crate",
+     "stripe": false,
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 608888,
+    "colors": {
+     "bike": "#2f6fb2",
+     "tank": "#78a1cd",
+     "jacket": "#2e5e8c",
+     "pants": "#2a3550",
+     "helmet": "#f5f0e6",
+     "bag": "#2e7d4f"
+    },
+    "opts": {
+     "bag": true,
+     "cargo": "none",
+     "stripe": false,
+     "scuffs": 0.4
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 526424,
+    "colors": {
+     "bike": "#2e7d4f",
+     "tank": "#77ab8d",
+     "jacket": "#8b3a62",
+     "pants": "#2a3550",
+     "helmet": "#1f1f22",
+     "bag": "#e8a21a",
+     "cargo": "#6b8f4a"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "tall_crate",
+     "stripe": true,
+     "scuffs": 0.8
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 350729,
+    "colors": {
+     "bike": "#e2531f",
+     "tank": "#ec8f6d",
+     "jacket": "#8b3a62",
+     "pants": "#4a4030",
+     "helmet": "#e8c23a",
+     "bag": "#e8a21a"
+    },
+    "opts": {
+     "bag": true,
+     "cargo": "none",
+     "stripe": true,
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 367867,
+    "colors": {
+     "bike": "#1f1f22",
+     "tank": "#6d6d6f",
+     "jacket": "#3a3a40",
+     "pants": "#2a3550",
+     "helmet": "#2f6fb2",
+     "bag": "#e8a21a",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "tall_crate",
+     "stripe": false,
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 139715,
+    "colors": {
+     "bike": "#2e7d4f",
+     "tank": "#77ab8d",
+     "jacket": "#c9a227",
+     "pants": "#5a4636",
+     "helmet": "#e8c23a",
+     "bag": "#d83030"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "none",
+     "stripe": false,
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v07",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 617772,
+    "colors": {
+     "bike": "#e2531f",
+     "tank": "#ec8f6d",
+     "jacket": "#b84a2e",
+     "pants": "#3a3a40",
+     "helmet": "#e8c23a",
+     "bag": "#2e7d4f",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "crate",
+     "stripe": false,
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v08",
+   "base": "bike_rider",
+   "spec": {
+    "seed": 686668,
+    "colors": {
+     "bike": "#e2531f",
+     "tank": "#ec8f6d",
+     "jacket": "#b84a2e",
+     "pants": "#4a4030",
+     "helmet": "#d83030",
+     "bag": "#3c6ea5"
+    },
+    "opts": {
+     "bag": true,
+     "cargo": "none",
+     "stripe": true,
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 201381,
+    "colors": {
+     "yellow": "#e6b422",
+     "seat": "#2e3a4f",
+     "stripe": "#d83030",
+     "driverShirt": "#3c6ea5",
+     "driverSkin": "#8d5a3b",
+     "passenger": "#2e7d79",
+     "passengerSkin": "#7a4a32",
+     "luggage": "#9c6b3a"
+    },
+    "opts": {
+     "stripe": true,
+     "passenger": false,
+     "luggage": "boxes",
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 1888,
+    "colors": {
+     "yellow": "#2f8f5b",
+     "seat": "#7a2530",
+     "stripe": "#2f5f8f",
+     "driverShirt": "#2e7d79",
+     "driverSkin": "#c99a74",
+     "passenger": "#6b2d8a",
+     "passengerSkin": "#b67e57",
+     "luggage": "#8a6a44"
+    },
+    "opts": {
+     "stripe": true,
+     "passenger": false,
+     "luggage": "boxes",
+     "scuffs": 0.7
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 448569,
+    "colors": {
+     "yellow": "#e8c03a",
+     "seat": "#3c5a3a",
+     "stripe": "#1f1f22",
+     "driverShirt": "#d9d2c0",
+     "driverSkin": "#b67e57",
+     "passenger": "#d9a21b",
+     "passengerSkin": "#8d5a3b",
+     "luggage": "#6b5a44"
+    },
+    "opts": {
+     "stripe": true,
+     "passenger": true,
+     "luggage": "none",
+     "scuffs": 0.7
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 888559,
+    "colors": {
+     "yellow": "#d39a1e",
+     "seat": "#7a2530",
+     "stripe": "#d83030",
+     "driverShirt": "#3c6ea5",
+     "driverSkin": "#a8704e",
+     "passenger": "#c23b6f",
+     "passengerSkin": "#b67e57",
+     "luggage": "#8a6a44"
+    },
+    "opts": {
+     "stripe": true,
+     "passenger": false,
+     "luggage": "none",
+     "scuffs": 1
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 733611,
+    "colors": {
+     "yellow": "#d39a1e",
+     "seat": "#2e3a4f",
+     "stripe": "#1f1f22",
+     "driverShirt": "#2e7d79",
+     "driverSkin": "#d1a580",
+     "passenger": "#2f5f8f",
+     "passengerSkin": "#b67e57",
+     "luggage": "#9c6b3a"
+    },
+    "opts": {
+     "stripe": true,
+     "passenger": true,
+     "luggage": "none",
+     "scuffs": 0.7
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 527247,
+    "colors": {
+     "yellow": "#e6b422",
+     "seat": "#1f1f22",
+     "stripe": "#2f8f5b",
+     "driverShirt": "#e9e3d2",
+     "driverSkin": "#a8704e",
+     "passenger": "#e07a2b",
+     "passengerSkin": "#8d5a3b",
+     "luggage": "#5a6a7a"
+    },
+    "opts": {
+     "stripe": false,
+     "passenger": true,
+     "luggage": "boxes",
+     "scuffs": 0.3
+    }
+   }
+  },
+  {
+   "id": "v07",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 519402,
+    "colors": {
+     "yellow": "#f0c23a",
+     "seat": "#1f1f22",
+     "stripe": "#2f8f5b",
+     "driverShirt": "#b84a2e",
+     "driverSkin": "#b67e57",
+     "passenger": "#3e8a4e",
+     "passengerSkin": "#d1a580",
+     "luggage": "#6b5a44"
+    },
+    "opts": {
+     "stripe": true,
+     "passenger": true,
+     "luggage": "boxes",
+     "scuffs": 0
+    }
+   }
+  },
+  {
+   "id": "v08",
+   "base": "auto_rickshaw",
+   "spec": {
+    "seed": 357811,
+    "colors": {
+     "yellow": "#e8c03a",
+     "seat": "#1f1f22",
+     "stripe": "#2f8f5b",
+     "driverShirt": "#3c6ea5",
+     "driverSkin": "#7a4a32",
+     "passenger": "#6b2d8a",
+     "passengerSkin": "#c99a74",
+     "luggage": "#8a6a44"
+    },
+    "opts": {
+     "stripe": true,
+     "passenger": true,
+     "luggage": "none",
+     "scuffs": 0.3
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 682888,
+    "colors": {
+     "paint": "#2f5f8f",
+     "stripe": "#1f1f22",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "rack": false,
+     "load": "boxes",
+     "stripe": false,
+     "dents": 0,
+     "dust": 0.2
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 252192,
+    "colors": {
+     "paint": "#26272b",
+     "stripe": "#e8c23a",
+     "cargo": "#9c6b3a"
+    },
+    "opts": {
+     "rack": false,
+     "load": "none",
+     "stripe": false,
+     "dents": 0,
+     "dust": 0.2
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 111915,
+    "colors": {
+     "paint": "#6b2535",
+     "stripe": "#1f1f22",
+     "cargo": "#6b8f4a"
+    },
+    "opts": {
+     "rack": true,
+     "load": "none",
+     "stripe": false,
+     "dents": 1,
+     "dust": 0.35
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 540558,
+    "colors": {
+     "paint": "#6a6e74",
+     "stripe": "#f2ead7",
+     "cargo": "#6b8f4a"
+    },
+    "opts": {
+     "rack": false,
+     "load": "boxes",
+     "stripe": true,
+     "dents": 0.3,
+     "dust": 0.1
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 375357,
+    "colors": {
+     "paint": "#2e7d79",
+     "stripe": "#d83030",
+     "cargo": "#9c6b3a"
+    },
+    "opts": {
+     "rack": false,
+     "load": "sacks",
+     "stripe": true,
+     "dents": 0.6,
+     "dust": 0.5
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 209980,
+    "colors": {
+     "paint": "#2e7d79",
+     "stripe": "#e8c23a",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "rack": true,
+     "load": "none",
+     "stripe": false,
+     "dents": 0,
+     "dust": 0.2
+    }
+   }
+  },
+  {
+   "id": "v07",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 446928,
+    "colors": {
+     "paint": "#6a6e74",
+     "stripe": "#f2ead7",
+     "cargo": "#7a5a3a"
+    },
+    "opts": {
+     "rack": true,
+     "load": "none",
+     "stripe": true,
+     "dents": 0,
+     "dust": 0.35
+    }
+   }
+  },
+  {
+   "id": "v08",
+   "base": "hatchback_car",
+   "spec": {
+    "seed": 382235,
+    "colors": {
+     "paint": "#b5382e",
+     "stripe": "#1f1f22",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "rack": false,
+     "load": "none",
+     "stripe": false,
+     "dents": 0,
+     "dust": 0.1
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 599030,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "skin": "#b67e57",
+     "hair": "#6a6a6a",
+     "pants": "#3a3a40",
+     "hat": "#2e7d79",
+     "bag": "#7a5a3a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": -2,
+     "hat": "none",
+     "beard": true,
+     "bag": "none",
+     "hairStyle": "bald",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 169421,
+    "colors": {
+     "shirt": "#7a5a8a",
+     "skin": "#8d5a3b",
+     "hair": "#1e1713",
+     "pants": "#5a4636",
+     "hat": "#c9a227",
+     "bag": "#9c6b3a",
+     "border": "#e0b040"
+    },
+    "opts": {
+     "height": -2,
+     "hat": "topi",
+     "beard": true,
+     "bag": "satchel",
+     "hairStyle": "bald",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 611711,
+    "colors": {
+     "shirt": "#d9d2c0",
+     "skin": "#8d5a3b",
+     "hair": "#3a2a1e",
+     "pants": "#4a4030",
+     "hat": "#e9e3d2",
+     "bag": "#7a5a3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": -1,
+     "hat": "topi",
+     "beard": false,
+     "bag": "none",
+     "hairStyle": "default",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 304916,
+    "colors": {
+     "shirt": "#c9a227",
+     "skin": "#a8704e",
+     "hair": "#6a6a6a",
+     "pants": "#4a4030",
+     "hat": "#e9e3d2",
+     "bag": "#6b8f4a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": 0,
+     "hat": "cap",
+     "beard": true,
+     "bag": "none",
+     "hairStyle": "default",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 52735,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "skin": "#d1a580",
+     "hair": "#2a2118",
+     "pants": "#2a3550",
+     "hat": "#e9e3d2",
+     "bag": "#6b8f4a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": 0,
+     "hat": "topi",
+     "beard": true,
+     "bag": "none",
+     "hairStyle": "bald",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 906469,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "skin": "#a8704e",
+     "hair": "#8a8a8a",
+     "pants": "#3a3a40",
+     "hat": "#c9a227",
+     "bag": "#7a5a3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": 1,
+     "hat": "none",
+     "beard": false,
+     "bag": "none",
+     "hairStyle": "default",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v07",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 939714,
+    "colors": {
+     "shirt": "#7a5a8a",
+     "skin": "#7a4a32",
+     "hair": "#6a6a6a",
+     "pants": "#3a4258",
+     "hat": "#b84a2e",
+     "bag": "#3c6ea5",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": 2,
+     "hat": "topi",
+     "beard": false,
+     "bag": "satchel",
+     "hairStyle": "default",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v08",
+   "base": "pedestrian_man",
+   "spec": {
+    "seed": 895240,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "skin": "#8d5a3b",
+     "hair": "#1e1713",
+     "pants": "#3a3a40",
+     "hat": "#c9a227",
+     "bag": "#7a5a3a",
+     "border": "#e0b040"
+    },
+    "opts": {
+     "height": -2,
+     "hat": "none",
+     "beard": false,
+     "bag": "none",
+     "hairStyle": "default",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "pedestrian_woman_saree",
+   "spec": {
+    "seed": 353999,
+    "colors": {
+     "shirt": "#2e7d79",
+     "skin": "#c99a74",
+     "hair": "#1e1713",
+     "pants": "#2e7d79",
+     "hat": "#3c6ea5",
+     "bag": "#6b8f4a",
+     "border": "#e0b040"
+    },
+    "opts": {
+     "height": 2,
+     "hat": "none",
+     "beard": false,
+     "bag": "none",
+     "hairStyle": "long",
+     "border": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "pedestrian_woman_saree",
+   "spec": {
+    "seed": 884314,
+    "colors": {
+     "shirt": "#2e7d79",
+     "skin": "#8d5a3b",
+     "hair": "#2a2118",
+     "pants": "#2e7d79",
+     "hat": "#3c6ea5",
+     "bag": "#3c6ea5",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": 2,
+     "hat": "none",
+     "beard": false,
+     "bag": "satchel",
+     "hairStyle": "long",
+     "border": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "pedestrian_woman_saree",
+   "spec": {
+    "seed": 210938,
+    "colors": {
+     "shirt": "#e07a2b",
+     "skin": "#a8704e",
+     "hair": "#2a2118",
+     "pants": "#e07a2b",
+     "hat": "#c9a227",
+     "bag": "#6b8f4a",
+     "border": "#e0b040"
+    },
+    "opts": {
+     "height": 2,
+     "hat": "none",
+     "beard": false,
+     "bag": "satchel",
+     "hairStyle": "default",
+     "border": true
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "pedestrian_woman_saree",
+   "spec": {
+    "seed": 671517,
+    "colors": {
+     "shirt": "#b5382e",
+     "skin": "#7a4a32",
+     "hair": "#6a6a6a",
+     "pants": "#b5382e",
+     "hat": "#e9e3d2",
+     "bag": "#7a5a3a",
+     "border": "#e0b040"
+    },
+    "opts": {
+     "height": 1,
+     "hat": "none",
+     "beard": false,
+     "bag": "none",
+     "hairStyle": "default",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "pedestrian_woman_saree",
+   "spec": {
+    "seed": 631299,
+    "colors": {
+     "shirt": "#e07a2b",
+     "skin": "#7a4a32",
+     "hair": "#3a2a1e",
+     "pants": "#e07a2b",
+     "hat": "#2e7d79",
+     "bag": "#9c6b3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": -2,
+     "hat": "none",
+     "beard": false,
+     "bag": "sling",
+     "hairStyle": "bun",
+     "border": true
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "pedestrian_woman_saree",
+   "spec": {
+    "seed": 340637,
+    "colors": {
+     "shirt": "#e07a2b",
+     "skin": "#c99a74",
+     "hair": "#6a6a6a",
+     "pants": "#e07a2b",
+     "hat": "#2e7d79",
+     "bag": "#7a5a3a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": -1,
+     "hat": "none",
+     "beard": false,
+     "bag": "none",
+     "hairStyle": "default",
+     "border": true
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "vendor_man",
+   "spec": {
+    "seed": 468723,
+    "colors": {
+     "shirt": "#2e7d79",
+     "skin": "#a8704e",
+     "hair": "#3a2a1e",
+     "pants": "#3a4258",
+     "hat": "#e9e3d2",
+     "bag": "#9c6b3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": 0,
+     "hat": "cap",
+     "beard": true,
+     "bag": "none",
+     "hairStyle": "long",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "vendor_man",
+   "spec": {
+    "seed": 925336,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "skin": "#8d5a3b",
+     "hair": "#2a2118",
+     "pants": "#2a3550",
+     "hat": "#c9a227",
+     "bag": "#3c6ea5",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": -2,
+     "hat": "none",
+     "beard": true,
+     "bag": "none",
+     "hairStyle": "bald",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "vendor_man",
+   "spec": {
+    "seed": 268458,
+    "colors": {
+     "shirt": "#7a5a8a",
+     "skin": "#a8704e",
+     "hair": "#6a6a6a",
+     "pants": "#2a3550",
+     "hat": "#e9e3d2",
+     "bag": "#6b8f4a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": 3,
+     "hat": "none",
+     "beard": false,
+     "bag": "satchel",
+     "hairStyle": "long",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "vendor_man",
+   "spec": {
+    "seed": 367106,
+    "colors": {
+     "shirt": "#b84a2e",
+     "skin": "#d1a580",
+     "hair": "#6a6a6a",
+     "pants": "#2a3550",
+     "hat": "#b84a2e",
+     "bag": "#7a5a3a",
+     "border": "#e0b040"
+    },
+    "opts": {
+     "height": -1,
+     "hat": "none",
+     "beard": true,
+     "bag": "satchel",
+     "hairStyle": "default",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "street_dog",
+   "spec": {
+    "seed": 834313,
+    "colors": {
+     "coat": "#c79a62",
+     "back": "#ab8454",
+     "head": "#9d7c52"
+    },
+    "opts": {
+     "patch": "sock",
+     "collar": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "street_dog",
+   "spec": {
+    "seed": 731863,
+    "colors": {
+     "coat": "#8a6a44",
+     "back": "#775b3a",
+     "head": "#70583c"
+    },
+    "opts": {
+     "patch": "sock",
+     "collar": false
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "street_dog",
+   "spec": {
+    "seed": 738184,
+    "colors": {
+     "coat": "#4a3a2a",
+     "back": "#403224",
+     "head": "#413529"
+    },
+    "opts": {
+     "patch": "spots",
+     "collar": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "street_dog",
+   "spec": {
+    "seed": 621017,
+    "colors": {
+     "coat": "#8a6a44",
+     "back": "#775b3a",
+     "head": "#70583c"
+    },
+    "opts": {
+     "patch": "sock",
+     "collar": true
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "shopfront",
+   "params": {
+    "width": 44,
+    "i": 7,
+    "wall": "#8fa66b",
+    "awn": "#c23b2e",
+    "sg": "#1f3a6b"
+   },
+   "spec": {
+    "seed": 736367,
+    "colors": {
+     "flag1": "#e03030",
+     "flag2": "#e8c23a",
+     "flag3": "#2f7d4f",
+     "roof": "#1f3a6b",
+     "awn2": "#fff3c4"
+    },
+    "opts": {
+     "roof": "none",
+     "ac": 0,
+     "shutter": "half",
+     "bunting": true,
+     "plants": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "shopfront",
+   "params": {
+    "width": 42,
+    "i": 4,
+    "wall": "#d9c7a0",
+    "awn": "#e8c23a",
+    "sg": "#2f5a40"
+   },
+   "spec": {
+    "seed": 394240,
+    "colors": {
+     "flag1": "#e8c23a",
+     "flag2": "#e03030",
+     "flag3": "#e03030",
+     "roof": "#7a2530",
+     "awn2": "#e9e3d2"
+    },
+    "opts": {
+     "roof": "tank",
+     "ac": 1,
+     "shutter": "none",
+     "bunting": false,
+     "plants": false
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "shopfront",
+   "params": {
+    "width": 42,
+    "i": 0,
+    "wall": "#a8503a",
+    "awn": "#8b3a62",
+    "sg": "#7a2530"
+   },
+   "spec": {
+    "seed": 930509,
+    "colors": {
+     "flag1": "#d97a2b",
+     "flag2": "#e8c23a",
+     "flag3": "#3c6ea5",
+     "roof": "#2a3a55",
+     "awn2": "#e9e3d2"
+    },
+    "opts": {
+     "roof": "tank",
+     "ac": 0,
+     "shutter": "none",
+     "bunting": true,
+     "plants": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "shopfront",
+   "params": {
+    "width": 44,
+    "i": 3,
+    "wall": "#d9c7a0",
+    "awn": "#2f7d4f",
+    "sg": "#7a2530"
+   },
+   "spec": {
+    "seed": 842785,
+    "colors": {
+     "flag1": "#d97a2b",
+     "flag2": "#3c6ea5",
+     "flag3": "#e8c23a",
+     "roof": "#4a3a2a",
+     "awn2": "#fff3c4"
+    },
+    "opts": {
+     "roof": "dish",
+     "ac": 2,
+     "shutter": "none",
+     "bunting": false,
+     "plants": false
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "shopfront",
+   "params": {
+    "width": 42,
+    "i": 2,
+    "wall": "#4a8b88",
+    "awn": "#8b3a62",
+    "sg": "#1f3a6b"
+   },
+   "spec": {
+    "seed": 881452,
+    "colors": {
+     "flag1": "#e03030",
+     "flag2": "#d97a2b",
+     "flag3": "#d97a2b",
+     "roof": "#1f3a6b",
+     "awn2": "#e9e3d2"
+    },
+    "opts": {
+     "roof": "none",
+     "ac": 2,
+     "shutter": "none",
+     "bunting": true,
+     "plants": true
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "shopfront",
+   "params": {
+    "width": 44,
+    "i": 0,
+    "wall": "#d9c7a0",
+    "awn": "#e8c23a",
+    "sg": "#2f5a40"
+   },
+   "spec": {
+    "seed": 98131,
+    "colors": {
+     "flag1": "#d97a2b",
+     "flag2": "#e03030",
+     "flag3": "#e03030",
+     "roof": "#2f5a40",
+     "awn2": "#fff3c4"
+    },
+    "opts": {
+     "roof": "hoarding",
+     "ac": 0,
+     "shutter": "none",
+     "bunting": true,
+     "plants": false
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "neem_tree",
+   "spec": {
+    "seed": 144356,
+    "colors": {
+     "leafLow": "#3a6b45",
+     "leafHigh": "#80b656"
+    },
+    "opts": {
+     "canopyX": 10,
+     "canopyY": 6,
+     "canopyZ": 10,
+     "canopyBase": 37,
+     "gap": 0.86
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "neem_tree",
+   "spec": {
+    "seed": 660557,
+    "colors": {
+     "leafLow": "#2b6232",
+     "leafHigh": "#b0c75a"
+    },
+    "opts": {
+     "canopyX": 6,
+     "canopyY": 5,
+     "canopyZ": 8,
+     "canopyBase": 34,
+     "gap": 0.86
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "neem_tree",
+   "spec": {
+    "seed": 603930,
+    "colors": {
+     "leafLow": "#35622b",
+     "leafHigh": "#b0c75a"
+    },
+    "opts": {
+     "canopyX": 10,
+     "canopyY": 8,
+     "canopyZ": 7,
+     "canopyBase": 36,
+     "gap": 0.9
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "neem_tree",
+   "spec": {
+    "seed": 111425,
+    "colors": {
+     "leafLow": "#3a6b45",
+     "leafHigh": "#6fae5a"
+    },
+    "opts": {
+     "canopyX": 10,
+     "canopyY": 9,
+     "canopyZ": 11,
+     "canopyBase": 36,
+     "gap": 0.86
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "neem_tree",
+   "spec": {
+    "seed": 633609,
+    "colors": {
+     "leafLow": "#2b6232",
+     "leafHigh": "#6fae5a"
+    },
+    "opts": {
+     "canopyX": 6,
+     "canopyY": 7,
+     "canopyZ": 10,
+     "canopyBase": 37,
+     "gap": 0.86
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "fruit_cart",
+   "spec": {
+    "seed": 406948,
+    "colors": {
+     "umbrellaA": "#d6422f",
+     "body": "#3e6b4e"
+    },
+    "opts": {
+     "pile": 4
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "fruit_cart",
+   "spec": {
+    "seed": 132108,
+    "colors": {
+     "umbrellaA": "#3c6ea5",
+     "body": "#3e6b4e"
+    },
+    "opts": {
+     "pile": 2
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "fruit_cart",
+   "spec": {
+    "seed": 525106,
+    "colors": {
+     "umbrellaA": "#d6422f",
+     "body": "#3e6b4e"
+    },
+    "opts": {
+     "pile": 4
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "fruit_cart",
+   "spec": {
+    "seed": 803240,
+    "colors": {
+     "umbrellaA": "#d97a2b",
+     "body": "#8e3a2e"
+    },
+    "opts": {
+     "pile": 3
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "power_line",
+   "spec": {
+    "seed": 844340,
+    "colors": {},
+    "opts": {
+     "sag": 5,
+     "wires": 3
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "power_line",
+   "spec": {
+    "seed": 347938,
+    "colors": {},
+    "opts": {
+     "sag": 6,
+     "wires": 2
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "format": "voxkit-baseline/1",
+ "note": "Frozen v1 hashes. Variant work must never change these.",
+ "models": {
+  "auto_rickshaw.vox": "f698b09dcd1f48d068c8943e65fea6af2bc62eb9b67b9faa73a9c569270df3e2",
+  "auto_rickshaw.voxel.json": "5757d8040635b1316579e05dc8b9e25580293d5ff0ed2641bba29250b7f48958",
+  "bike_rider.vox": "c8de142f0613a365f7fb54300a0617bd0807b4070f73248bb428c371d23837d7",
+  "bike_rider.voxel.json": "9b71830f3ed5012fb186f191a7ae2049491ebb50e6920ca723b936598e488aaa",
+  "fruit_cart.vox": "f8af458893b69691e247c8f6d643e31eada50b5d5fcb28b97bd648041bf898d4",
+  "fruit_cart.voxel.json": "7e14271f02def366dd9a7aa8bffac5f303ca2da8d07aa3f50b672c1bbf50550b",
+  "hatchback_car.vox": "edbd4195995b8b36ff988767dc3a2cdc6a0f9f071f90721d17a6126d2fc7f3cd",
+  "hatchback_car.voxel.json": "9422b731aa082ca9e0984f408cf17913be38e6c659d271e9e96d49b8b98d4411",
+  "neem_tree.vox": "4e217aafe1c81ea14cf46261711d935a77b6c1d91967994c68f1445a80e90904",
+  "neem_tree.voxel.json": "c960e42b95558a75329d796598c385ce01ed1c826e02f304d4360dbcc325d05b",
+  "pedestrian_man.vox": "12e5f21acbc60bec8d1f9ed8f069978641c243d3e0f2a0477826595828e9b04b",
+  "pedestrian_man.voxel.json": "6700b25cf22e7fcc71f07efd8ba4f63a6d946b6552cc92b64e810d34950c42dd",
+  "pedestrian_woman_saree.vox": "117e07ebfde4fcbcc95b270c396942a8a441ba09e1293a652002f89b489cc0b2",
+  "pedestrian_woman_saree.voxel.json": "56bee68402fcb00a8ba8dd05bff273de1b3c24d144e7e04b7b1eda752901c6cb",
+  "power_line.vox": "0f92d0c70be97c68aa68c2a53badd0b539d7c82fa7f464865d49b33e8718818e",
+  "power_line.voxel.json": "b91207224d9616864adc6a216c600b59066875943fe0b17d00e50f23888d73d3",
+  "shopfront_mustard.vox": "2a2c694fffb1b5f561b373f564a30d18794b792f408c1107d1fe4f355180157d",
+  "shopfront_mustard.voxel.json": "cce1ef33988b2e6780ba09a000bf304d1f017d40c3a555158ae4b05297690653",
+  "shopfront_teal.vox": "cf3cb34fe38f19710b3fe94eef2d359f474d8e57be911e6b97cedf045484ae5b",
+  "shopfront_teal.voxel.json": "d9362dc1a5dbc1fc128ad493899f41c222d02f40119c20b92b18bbb8f0609a6d",
+  "shopfront_terracotta.vox": "452859a89bbc968ad359da744abb00578f42d605e1d68df6bf8c1bc9c7155f0e",
+  "shopfront_terracotta.voxel.json": "ed12911904a32ffdc17b5cab7554b24dc05c6ac525a1c8ceaa0ea28601de39cc",
+  "street_base.vox": "4043a7101e20b513b6e71b155e0471ac0ee3a2fd00bb132e0034e9a37f6656a2",
+  "street_base.voxel.json": "02fb3367eceaa98a0ce6ca27c3981e85c016636933fb86e7657173436f830106",
+  "street_dog.vox": "e490e3d88822d0e505ae5ad94f01ba3c611748abd67ed1e5dd5316021fde65d6",
+  "street_dog.voxel.json": "9cc99a4497b11b40cec163e4eb1ccfccf3f02b36015b5bcf2a00c4a2110b5fff",
+  "vendor_man.vox": "5967cbf368632437958314bd3695a360bfd2f48bf9156328dd28b5b5a19ed8f3",
+  "vendor_man.voxel.json": "c4cd7d5ec3ec5785b3ea962ebf3341edc4103ab7c4b8559084ae69f523d246eb"
+ },
+ "scenes": {
+  "street_diorama.scene.json": "6a458f8207727e01bcc781f5490de346c65654444726e128fdfdeaa30dc7c6b8",
+  "street_diorama.vox": "63563be7ae69c928896765da4c2cdaefb7f79704b45f8dbf98e32adba524ab40"
+ }
+}

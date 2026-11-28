@@ -1,0 +1,94 @@
+# Indian Traffic Voxel Game: locked design additions and implementation plan
+
+Status: PLAN ONLY. No game code, no new generators until Ravi approves each gate below.
+Baseline: voxkit v1 (14 models, reference scene, verifier) stays untouched and is frozen as the regression baseline.
+
+## A. Locked design additions (from feedback of 28 Nov)
+
+| # | Decision | Owner (single place it lives) |
+|---|---|---|
+| D1 | Seven road types, all fictional composites styled on Bangalore (section B) | `gen/roads/` road profiles + kits |
+| D2 | A road type is DATA: one cross-section recipe with parameters, plus kit pieces and rules. No type is hard-coded into world, traffic or physics code | road profile schema |
+| D3 | Roads gain an elevation profile (humps, troughs, dips) and camber; bike pitch and jiggle follow it | road profile + SurfaceQuery |
+| D4 | Overhead structures (metro viaduct, railway over a tunnel, tree canopy) are visual layers over a flat height lookup; physics only reads the surface and solid pillars | structure kits + render |
+| D5 | Surface materials: asphalt, patched, cracked, dirt, mud (slip, deep ruts, puddles). Lane classes extended: medians, service roads, up to 6+ lanes on the arterial | road-surface generator |
+| D6 | Hole and damage families, not circles: irregular potholes, elongated trenches, manholes, edge crumble, patched rectangles, ruts, open drains, broken slabs. Physics reads heights, so any shape works | road-surface generator |
+| D7 | Seamless joins by parameter blending over a transition zone (width, lane count, surface mix by noise patches, prop and tree density, slope, light tint). Tunnel and metro get designed portal and pier pieces. Compatibility matrix decides which pairs need a transitional segment | transition module |
+| D8 | Variant system in the generators: every builder takes a variant spec (colours, size, load, dents, signage) plus a seed; the manifest records the spec. Existing no-argument calls keep producing identical bytes | `src/voxkit.js` variant layer + generators |
+| D9 | NPC ride response: every NPC vehicle gets a cheap suspension reading the same surface lookup, so bounce is visible; pedestrians get a visible walk bob | physics (NPC ride) |
+| D10 | Pedestrian behaviour: avoid each other and vendors, cross roads through gaps, react to bikes. Vehicle contact rules: size-aware yielding, nudge, honk, no pass-through | traffic module |
+| D11 | NPC vehicles overtake and change lanes, slow for holes, steer around them | traffic module |
+| D12 | Additive rule: new road types are new scripts beside the old ones. Existing models, street slice and stages are never edited to fit new work; they are versioned instead | repo policy |
+| D13 | Routing rule (section E) and no-workaround policy | the skill |
+| D14 | Joins must feel natural: a graded compatibility matrix (Natural, Transition, Forbidden). Muddy lane never joins the arterial directly; incompatible stages are rejected at load, with a suggested path | CONTRACTS.md section 5 |
+| D15 | Curves are first-class for every road type (arcs and splines, per-type minimum radius). Structures only on straight or gentle sections | CONTRACTS.md section 4 |
+| D16 | The map is config: a stage JSON of segments, curves, density, variants and seed. No map data in code | CONTRACTS.md section 3 |
+| D17 | No surface jitter: one composed height field per chunk, band-limited roughness, filtered wheel height, seam continuity, automated jitter checks | CONTRACTS.md section 6 |
+
+Status: G0 approved. M1 (variant system) built and verified, waiting for gate G1 (review of the variant sheet).
+
+## B. The seven road types
+
+1. Market street (existing): shops both sides, drain, footpath, 2 lanes. Becomes profile #1 with byte-identical output.
+2. Canopy avenue: wide tree-lined road, tall trees on both sides meeting overhead, dappled light, calmer traffic.
+3. Broad arterial: 6+ lanes, median, service road, wide footpaths, fast heavy traffic.
+4. Metro-viaduct main road: elevated track on pillars in the median, deck overhead, pillars are solid obstacles.
+5. Underpass road: railway bridge with a short tunnel, train above, vehicles below, big humps and troughs.
+6. Muddy broken lane: mud, deep ruts, puddles, broken edges, slow and risky.
+7. Narrow residential lane: 1 shared lane, walls, gates, parked bikes, pedestrians and dogs.
+
+## C. Milestones (each ends with a demo and a gate; nothing starts before its gate is approved)
+
+- M0 Foundations. Contracts document, module folder layout, schemas (road profile, variant spec, surface sample, events), freeze v1 hashes, regression test that v1 output never changes. Gate G0: Ravi approves contracts.
+- M1 Variant system. Variant layer in the generators, seeds, manifest records. Variants for vehicles, people, shops, props. Demo: variant sheet showing colour and physical variants of every model. Gate G1.
+- M2 Road-surface generator. Height field, material tags, hole and damage families, SurfaceQuery export. Demo: surface gallery of every hole family and material. Gate G2.
+- M3 Road type kits, one at a time, each its own script, scene and verifier, never touching the others. Order by risk: arterial, residential, canopy, mud, metro, underpass. The market street is refactored into a profile only after it can prove identical output. Demo per type: that type with its own NPC mix. Gate G3 after each.
+- M4 Transitions. Blend engine, portals and piers, compatibility matrix for all 21 pairs (7 types), transitional segments where needed. Demo: a long strip joining all seven types. Gate G4.
+- M5 Game modules, one at a time, each with a standalone test page: core, assets, render, world (road graph, curves, chunks, surface), physics (player first, then NPC ride response), traffic (steering, density, lights, police, pedestrians, contact), player and controls and camera, feedback. Gate G5 after each.
+- M6 Stage assembler. A stage file is a sequence of segments plus transitions plus a seed. First stage built from it. Gate G6.
+- M7 Mobile performance pass. Quality tiers, canopy and shadow budgets, NPC caps, measured on a mid-range phone. Gate G7.
+
+## D. Risks to settle with a demo before committing
+
+- Tunnel and canopy: chase camera clipping and mobile cost of dense overhead voxels and shadows.
+- Elevation: bike pitch and the jiggle feel on big humps; tuning by feel.
+- Mud: grip and rut numbers are guesses until driven.
+- Seven types make 21 joins; shared cross-section parameters should keep special pieces to a handful.
+- NPC steering with pillars, medians and service roads in the free-width map.
+
+## E. Where each kind of change goes (no workarounds)
+
+| Change | Goes to |
+|---|---|
+| Colour or physical variant of a model | variant spec in the generators |
+| New hole, damage or material | road-surface generator |
+| New road type or look | new profile and kit script |
+| Join between types | transition module |
+| NPC bounce, bike feel | physics |
+| NPC or pedestrian behaviour, contact | traffic |
+| Camera, controls | player |
+| Concept or gameplay change | the skill, then the contracts |
+
+Rules: a change that touches more than one module amends the contract first. Consumers never special-case a road type or a model. If a fix needs an if-statement about a specific asset, it belongs in the data instead.
+
+## F. Open items for Ravi
+
+- Time of day or weather variation per stage (not decided).
+- Whether stages may mix all seven types freely or follow a curated order.
+- Road snapping versus free curves, decided when the stage assembler starts.
+
+## Extension catalogue (D18-D24) - added after G0/M1, additive only
+
+Decisions
+- D18 Everything new lives in `gen/ext/` and `models/ext/`; registry in `gen/ext/build.js`; manifest key `manifest.ext`. v1 (28 files) and variants stay byte-identical (verify.js checks both).
+- D19 NPC set: adult man/woman (v1), child boy/girl (arm_l/arm_r/leg_l/leg_r - same walk animation as adults), saree vendor woman, five stalls (vegetable cart, flower stall, samosa stall, chai stall, pani-puri cart) each with `vendor_stand` and `customer_front` anchors.
+- D20 Animals: dog and cow with four leg parts (leg_fl/fr/bl/br, pivot at hip, axis y), head, tail; resting cow has a `jaw` part (chew) and tail, is a static obstacle. Gait = diagonal pairs (fl+br / fr+bl), numbers in `data/mobility_profiles.json`.
+- D21 Vehicles: jeep, water tanker, truck, bus, tractor + trolley (hitch anchor, articulated), bicycle (crank part), scooter, cruiser bike, plus v1 bike/auto/hatchback. Wheel parts named `wheel_front_*`/`wheel_rear_*`; movement mechanics (ackermann / handlebar lean / articulated) are data, not model code.
+- D22 Road types grow from 7 to 9: + highway, + flyover (elevated deck on piers, ground road beneath). Slices come from one data-driven generator (`gen/ext/roads.js`, profile = list of bands) with one composed height field per slice, band-limited roughness tapered to zero at band edges, features: irregular potholes (4 shape families), patches, manholes, ruts, puddles, trench with plank. Joins stay a game-side profile blend; matrix in CONTRACTS.
+- D23 Edges: footpath (paver/broken/dirt), drain (covered/open), nala, compound wall (old/new), hedge, grille fence, lake edge, rock+scrub. Trees: rain tree, coconut palm, gulmohar (+ neem v1). Props: street light, signboard, traffic light, police booth, bus stop, bench, dustbin, garbage pile, barricade.
+- D24 Buildings: one `building(spec)` with type (house, apartment, tower, techpark, heritage, shrine), style (old|new), width, depth, floors, floorH, seed; limits per type are validated and reproducible. Old = clay tile roofs, weathering streaks, shutters, brick patches; new = glass, balconies, AC units, rooftop tanks. Random environment = sample specs from the config with a seed.
+
+Milestone effect: M2 (road slices) prototype exists in `gen/ext/roads.js`; M3/M4 consume `mobility_profiles.json`. G1 (variant review) still pending.
+
+## D25 Graded and curved spans (flyover / underpass)
+`gen/ext/ramps.js`: plan curve (constant curvature, config radius) x elevation profile (smoothstep ramp, plateau, ramp; zero slope at both ends so it meets level road with no kink). Ramp length is derived from `maxGrade` (peak slope = 1.5 x rise / length), default 14%. Flyover: embankment below 12 voxels, slab on piers above, parapets. Underpass: retaining walls that rise as the road drops, rail bridge at the dip. Loop ramp = one eased climb along a circular arc. Models over 256 voxels are JSON-only. Game side: SurfaceQuery uses the continuous z(s); voxel stair-steps are only the visual approximation. Joins: a span meets level road only at z = ground, slope 0.

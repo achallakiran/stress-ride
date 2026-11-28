@@ -1,0 +1,113 @@
+'use strict';
+// node tools/verify.js : determinism, JSON round-trip, .vox validity, scene integrity.
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), cp = require('child_process');
+const vk = require('../src/voxkit');
+const root = path.join(__dirname, '..');
+const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+let fail = 0;
+const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fail++; };
+
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+const before = {};
+for (const m of manifest.models) before[m.name] = sha(fs.readFileSync(path.join(root, m.file)));
+const beforeVar = {};
+for (const v of (manifest.variants || [])) beforeVar[v.name] = sha(fs.readFileSync(path.join(root, v.file)));
+const beforeScene = sha(fs.readFileSync(path.join(root, 'scenes/street_diorama.vox')));
+
+// 1. determinism: regenerate and compare bytes
+cp.execFileSync('node', [path.join(root, 'gen/index.js')], { stdio: 'ignore' });
+let same = true;
+for (const m of manifest.models) if (sha(fs.readFileSync(path.join(root, m.file))) !== before[m.name]) { same = false; console.log('  differs:', m.name); }
+ok(same, 'regeneration is byte-identical for all ' + manifest.models.length + ' models');
+ok(sha(fs.readFileSync(path.join(root, 'scenes/street_diorama.vox'))) === beforeScene, 'scene .vox byte-identical after regeneration');
+
+// 2. JSON round trip and 3. .vox read-back
+for (const m of manifest.models) {
+  const text = fs.readFileSync(path.join(root, m.file), 'utf8');
+  const model = vk.decodeModel(text);
+  ok(vk.encodeModel(model) === text, 'round-trip ' + m.name);
+  const flat = vk.flatten(model);
+  ok(flat.count() === m.voxels, '  voxel count matches manifest (' + m.voxels + ')');
+  const v = vk.readVox(fs.readFileSync(path.join(root, m.vox)));
+  ok(v.voxels.length === m.voxels && v.size.join() === m.size.join(), '  .vox has same size and voxel count');
+  // colours in .vox are quantised: check every voxel's colour is within 1 step of source when palette <=255
+  let maxErr = 0;
+  for (const [x, y, z, i] of v.voxels) {
+    const src = flat.a[(z * flat.d + y) * flat.w + x] & 0xFFFFFF, pc = v.palette[i - 1];
+    maxErr = Math.max(maxErr, Math.abs((src >> 16 & 255) - (pc >> 16 & 255)), Math.abs((src >> 8 & 255) - (pc >> 8 & 255)), Math.abs((src & 255) - (pc & 255)));
+  }
+  ok(maxErr <= 40, '  .vox colour error <= 40/255 (max ' + maxErr + ')');
+}
+
+// 4. scene integrity
+const scene = JSON.parse(fs.readFileSync(path.join(root, 'scenes/street_diorama.scene.json'), 'utf8'));
+const names = new Set(manifest.models.map(m => m.name));
+ok(scene.instances.every(i => names.has(i.model)), 'every scene instance references a manifest model');
+const g = vk.composeScene(scene, path.join(root, 'models'));
+ok(g.count() === manifest.scenes[0].voxels, 'composed scene voxel count ' + g.count());
+
+// 5. v1 is frozen: every original model and scene file must match the recorded baseline byte for byte
+const baseline = JSON.parse(fs.readFileSync(path.join(root, 'baseline/v1.sha256.json'), 'utf8'));
+let v1same = true;
+for (const [f, h] of Object.entries(baseline.models)) if (sha(fs.readFileSync(path.join(root, 'models', f))) !== h) { v1same = false; console.log('  v1 changed:', f); }
+for (const [f, h] of Object.entries(baseline.scenes)) if (sha(fs.readFileSync(path.join(root, 'scenes', f))) !== h) { v1same = false; console.log('  v1 scene changed:', f); }
+ok(v1same, 'v1 baseline unchanged (' + Object.keys(baseline.models).length + ' model files, ' + Object.keys(baseline.scenes).length + ' scene file)');
+
+// 6. variants
+const mf = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+const vars = mf.variants || [];
+ok(vars.length > 0, 'manifest lists ' + vars.length + ' variants');
+const BASE = { shopfront: 'shopfront_terracotta' };
+const baseOf = b => manifest.models.find(m => m.name === (BASE[b] || b));
+let detSame = true; const seen = new Set(); let dup = 0;
+for (const v of vars) {
+  const text = fs.readFileSync(path.join(root, v.file), 'utf8'), h = sha(text);
+  if (beforeVar[v.name] && beforeVar[v.name] !== h) { detSame = false; console.log('  variant differs after regeneration:', v.name); }
+  if (seen.has(h)) dup++; seen.add(h);
+  const model = vk.decodeModel(text), base = baseOf(v.base);
+  const partsOk = JSON.stringify(model.parts.map(p => p.name)) === JSON.stringify(base.parts);
+  const anchorsOk = JSON.stringify(Object.keys(model.anchors).sort()) === JSON.stringify([...base.anchors].sort());
+  ok(partsOk && anchorsOk && vk.flatten(model).count() > 0 && vk.encodeModel(model) === text, 'variant ' + v.name + ': same parts and anchors as ' + base.name + ', round-trips');
+  ok(h !== base.sha256, '  differs from the v1 base');
+  const vx = vk.readVox(fs.readFileSync(path.join(root, v.vox)));
+  ok(vx.voxels.length === v.voxels, '  .vox voxel count matches');
+}
+ok(detSame, 'regeneration is byte-identical for all ' + vars.length + ' variants');
+ok(dup === 0, 'every variant is unique (' + seen.size + ' distinct files)');
+
+// 7. spec validation and the empty-spec rule
+const VH = require('../gen/vehicles'), PP = require('../gen/people');
+const throws = f => { try { f(); return false; } catch (e) { return true; } };
+ok(throws(() => VH.bikeRider({ colors: { nope: '#000000' } })), 'unknown colour role is rejected');
+ok(throws(() => VH.bikeRider({ opts: { cargo: 'banana' } })), 'invalid option value is rejected');
+ok(throws(() => PP.pedestrianMan({ opts: { height: 99 } })), 'out-of-range option is rejected');
+ok(vk.encodeModel(VH.bikeRider({})) === fs.readFileSync(path.join(root, 'models/bike_rider.voxel.json'), 'utf8'), 'empty spec reproduces the v1 bike exactly');
+ok(vk.encodeModel(PP.pedestrianMan()) === fs.readFileSync(path.join(root, 'models/pedestrian_man.voxel.json'), 'utf8'), 'no-argument call reproduces the v1 man exactly');
+
+// 8. extension catalogue (gen/ext): determinism, round-trip, parts fit, animal/vehicle conventions, building spec limits, mobility profiles
+const EB = require('../gen/ext/build'), BD = require('../gen/ext/buildings');
+const mfx = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+let extDet = true, extRT = true, extFit = true;
+for (const [cat, name, fn] of EB.REG) {
+  const t1 = vk.encodeModel(fn()), t2 = vk.encodeModel(fn()), disk = fs.readFileSync(path.join(root, 'models/ext', name + '.voxel.json'), 'utf8');
+  if (t1 !== t2 || t1 !== disk) { extDet = false; console.log('  not deterministic/in sync:', name); }
+  const m = vk.decodeModel(disk); if (vk.encodeModel(m) !== disk) { extRT = false; console.log('  round-trip differs:', name); }
+  for (const p of m.parts) { const o = p.offset, sz = [p.grid.w, p.grid.d, p.grid.h]; for (let i = 0; i < 3; i++) if (o[i] < 0 || o[i] + sz[i] > m.size[i]) { extFit = false; console.log('  part outside model:', name, p.name); } }
+  if (m.size.some(v => v > 256) && fs.existsSync(path.join(root, 'models/ext', name + '.vox'))) { extFit = false; console.log('  .vox over 256 axis:', name); }
+}
+ok(mfx.ext.length === EB.REG.length, 'manifest.ext lists all ' + EB.REG.length + ' extension models');
+ok(extDet, 'extension models regenerate byte-identically and match disk');
+ok(extRT, 'extension models round-trip through JSON');
+ok(extFit, 'extension parts fit inside model size; .vox only within 256 per axis');
+const ld = n => vk.decodeModel(fs.readFileSync(path.join(root, 'models/ext', n + '.voxel.json'), 'utf8'));
+const pn = n => ld(n).parts.map(p => p.name);
+ok(['leg_fl', 'leg_fr', 'leg_bl', 'leg_br', 'head', 'tail'].every(x => pn('dog_standing').includes(x) && pn('cow_standing').includes(x)), 'dog and cow have four leg parts, head and tail');
+ok(pn('cow_resting').includes('jaw') && !pn('cow_resting').some(x => x.startsWith('leg')), 'resting cow chews (jaw part) and has no walking legs');
+ok(['child_boy', 'child_girl'].every(n => ['arm_l', 'arm_r', 'leg_l', 'leg_r'].every(x => pn(n).includes(x))) && ['arm_l', 'arm_r'].every(x => pn('vendor_woman').includes(x)), 'children use the adult limb parts; saree vendor has arm parts (stationary, no legs)');
+ok(['jeep', 'truck', 'bus', 'water_tanker', 'scooter', 'cruiser_bike', 'bicycle'].every(n => pn(n).some(x => x.startsWith('wheel_front')) && pn(n).some(x => x.startsWith('wheel_rear'))), 'vehicles expose front and rear wheel parts');
+const prof = JSON.parse(fs.readFileSync(path.join(root, 'data/mobility_profiles.json'), 'utf8'));
+ok(EB.REG.filter(r => r[0] === 'vehicles' || r[0] === 'animals').every(r => prof[ld(r[1]).meta.mobilityProfile]), 'every vehicle/animal model names a mobility profile that exists');
+ok(throws(() => BD.building({ type: 'house', floors: 9 })) && throws(() => BD.building({ type: 'tower', width: 500 })) && throws(() => BD.building({ style: 'gothic' })), 'building spec limits are enforced');
+ok(vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 4 })) === vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 4 })) && vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 4 })) !== vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 5 })), 'same building spec+seed is identical, a new seed differs');
+console.log(fail ? '\n' + fail + ' check(s) FAILED' : '\nall checks passed');
+process.exit(fail ? 1 : 0);

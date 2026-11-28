@@ -1,0 +1,89 @@
+{
+ "format": "voxkit-scene/1",
+ "name": "street_diorama",
+ "size": [128, 92, 80],
+ "voxelCm": 8,
+ "note": "Reference slice: shops, drain, footpath, two-way street with oncoming auto, hatchback and the player bike threading between.",
+ "instances": [{ "id": "ground", "model": "street_base", "pos": [ 0, 0, 0],
+   "rot": 0
+  },
+  {
+   "id": "shop_a",
+   "model": "shopfront_terracotta",
+   "pos": [0, 0, 2],
+   "rot": 0
+  },
+  {
+   "id": "shop_b",
+   "model": "shopfront_teal",
+   "pos": [42, 0, 2],
+   "rot": 0
+  },
+  {
+   "id": "shop_c",
+   "model": "shopfront_mustard",
+   "pos": [86, 0, 2],
+   "rot": 0
+  },
+  {
+   "id": "neem",
+   "model": "neem_tree",
+   "pos": [102, 10, 5],
+   "rot": 0
+  },
+  {
+   "id": "pole",
+   "model": "power_line",
+   "pos": [2, 24, 5],
+   "rot": 0
+  },
+  {
+   "id": "dog",
+   "model": "street_dog",
+   "pos": [27, 22, 5],
+   "rot": 0
+  },
+  {
+   "id": "walker_1",
+   "model": "pedestrian_man",
+   "pos": [44, 17, 5],
+   "rot": 0
+  },
+  {
+   "id": "walker_2",
+   "model": "pedestrian_woman_saree",
+   "pos": [70, 12, 5],
+   "rot": 0
+  },
+  {
+   "id": "vendor",
+   "model": "vendor_man",
+   "pos": [94, 11, 5],
+   "rot": 0
+  },
+  {
+   "id": "cart",
+   "model": "fruit_cart",
+   "pos": [84, 10, 5],
+   "rot": 0
+  },
+  {
+   "id": "auto_oncoming",
+   "model": "auto_rickshaw",
+   "pos": [18, 38, 3],
+   "rot": 180
+  },
+  {
+   "id": "car",
+   "model": "hatchback_car",
+   "pos": [56, 68, 3],
+   "rot": 0
+  },
+  {
+   "id": "player_bike",
+   "model": "bike_rider",
+   "pos": [40, 60, 3],
+   "rot": 0
+  }
+ ]
+}

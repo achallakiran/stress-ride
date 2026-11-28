@@ -1,0 +1,2846 @@
+{
+ "format": "voxkit-manifest/1",
+ "voxelCm": 8,
+ "models": [
+  {
+   "name": "bike_rider",
+   "file": "models/bike_rider.voxel.json",
+   "vox": "models/bike_rider.vox",
+   "sha256": "9b71830f3ed5012fb186f191a7ae2049491ebb50e6920ca723b936598e488aaa",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1079,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "kind": "vehicle",
+   "role": "player",
+   "tags": [
+    "two-wheeler",
+    "rider"
+   ],
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "auto_rickshaw",
+   "file": "models/auto_rickshaw.voxel.json",
+   "vox": "models/auto_rickshaw.vox",
+   "sha256": "5757d8040635b1316579e05dc8b9e25580293d5ff0ed2641bba29250b7f48958",
+   "size": [
+    40,
+    19,
+    28
+   ],
+   "voxels": 6476,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "kind": "vehicle",
+   "role": "npc",
+   "tags": [
+    "three-wheeler"
+   ],
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "hatchback_car",
+   "file": "models/hatchback_car.voxel.json",
+   "vox": "models/hatchback_car.vox",
+   "sha256": "9422b731aa082ca9e0984f408cf17913be38e6c659d271e9e96d49b8b98d4411",
+   "size": [
+    52,
+    22,
+    20
+   ],
+   "voxels": 10756,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "kind": "vehicle",
+   "role": "npc",
+   "tags": [
+    "four-wheeler",
+    "car"
+   ],
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "pedestrian_man",
+   "file": "models/pedestrian_man.voxel.json",
+   "vox": "models/pedestrian_man.vox",
+   "sha256": "6700b25cf22e7fcc71f07efd8ba4f63a6d946b6552cc92b64e810d34950c42dd",
+   "size": [
+    5,
+    9,
+    24
+   ],
+   "voxels": 376,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "kind": "npc",
+   "role": "pedestrian",
+   "tags": [
+    "person"
+   ],
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_woman_saree",
+   "file": "models/pedestrian_woman_saree.voxel.json",
+   "vox": "models/pedestrian_woman_saree.vox",
+   "sha256": "56bee68402fcb00a8ba8dd05bff273de1b3c24d144e7e04b7b1eda752901c6cb",
+   "size": [
+    5,
+    9,
+    24
+   ],
+   "voxels": 387,
+   "parts": [
+    "arm_l",
+    "arm_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "kind": "npc",
+   "role": "pedestrian",
+   "tags": [
+    "person"
+   ],
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "vendor_man",
+   "file": "models/vendor_man.voxel.json",
+   "vox": "models/vendor_man.vox",
+   "sha256": "c4cd7d5ec3ec5785b3ea962ebf3341edc4103ab7c4b8559084ae69f523d246eb",
+   "size": [
+    5,
+    9,
+    24
+   ],
+   "voxels": 376,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "kind": "npc",
+   "role": "pedestrian",
+   "tags": [
+    "person",
+    "vendor"
+   ],
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "street_dog",
+   "file": "models/street_dog.voxel.json",
+   "vox": "models/street_dog.vox",
+   "sha256": "9cc99a4497b11b40cec163e4eb1ccfccf3f02b36015b5bcf2a00c4a2110b5fff",
+   "size": [
+    18,
+    6,
+    6
+   ],
+   "voxels": 290,
+   "parts": [],
+   "anchors": [
+    "head"
+   ],
+   "kind": "npc",
+   "role": "animal",
+   "tags": [
+    "dog",
+    "lying"
+   ],
+   "generator": "gen/people.js#streetDog@1"
+  },
+  {
+   "name": "street_base",
+   "file": "models/street_base.voxel.json",
+   "vox": "models/street_base.vox",
+   "sha256": "02fb3367eceaa98a0ce6ca27c3981e85c016636933fb86e7657173436f830106",
+   "size": [
+    128,
+    92,
+    5
+   ],
+   "voxels": 39011,
+   "parts": [],
+   "anchors": [
+    "road_y_range",
+    "footpath_y_range"
+   ],
+   "kind": "environment",
+   "role": null,
+   "tags": [
+    "ground",
+    "road",
+    "footpath",
+    "drain"
+   ],
+   "generator": "gen/environment.js#streetBase@1"
+  },
+  {
+   "name": "shopfront_terracotta",
+   "file": "models/shopfront_terracotta.voxel.json",
+   "vox": "models/shopfront_terracotta.vox",
+   "sha256": "ed12911904a32ffdc17b5cab7554b24dc05c6ac525a1c8ceaa0ea28601de39cc",
+   "size": [
+    42,
+    24,
+    76
+   ],
+   "voxels": 34695,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "kind": "environment",
+   "role": null,
+   "tags": [
+    "building",
+    "shopfront",
+    "terracotta"
+   ],
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "shopfront_teal",
+   "file": "models/shopfront_teal.voxel.json",
+   "vox": "models/shopfront_teal.vox",
+   "sha256": "d9362dc1a5dbc1fc128ad493899f41c222d02f40119c20b92b18bbb8f0609a6d",
+   "size": [
+    44,
+    24,
+    76
+   ],
+   "voxels": 36511,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "kind": "environment",
+   "role": null,
+   "tags": [
+    "building",
+    "shopfront",
+    "teal"
+   ],
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "shopfront_mustard",
+   "file": "models/shopfront_mustard.voxel.json",
+   "vox": "models/shopfront_mustard.vox",
+   "sha256": "cce1ef33988b2e6780ba09a000bf304d1f017d40c3a555158ae4b05297690653",
+   "size": [
+    42,
+    24,
+    76
+   ],
+   "voxels": 34703,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "kind": "environment",
+   "role": null,
+   "tags": [
+    "building",
+    "shopfront",
+    "mustard"
+   ],
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "neem_tree",
+   "file": "models/neem_tree.voxel.json",
+   "vox": "models/neem_tree.vox",
+   "sha256": "c960e42b95558a75329d796598c385ce01ed1c826e02f304d4360dbcc325d05b",
+   "size": [
+    24,
+    22,
+    50
+   ],
+   "voxels": 4332,
+   "parts": [],
+   "anchors": [
+    "trunk"
+   ],
+   "kind": "environment",
+   "role": null,
+   "tags": [
+    "tree",
+    "neem",
+    "solid"
+   ],
+   "generator": "gen/environment.js#neemTree@1"
+  },
+  {
+   "name": "fruit_cart",
+   "file": "models/fruit_cart.voxel.json",
+   "vox": "models/fruit_cart.vox",
+   "sha256": "7e14271f02def366dd9a7aa8bffac5f303ca2da8d07aa3f50b672c1bbf50550b",
+   "size": [
+    24,
+    23,
+    32
+   ],
+   "voxels": 1366,
+   "parts": [
+    "wheel_a_l",
+    "wheel_b_l",
+    "wheel_a_r",
+    "wheel_b_r"
+   ],
+   "anchors": [
+    "vendor_stand"
+   ],
+   "kind": "environment",
+   "role": "prop",
+   "tags": [
+    "vendor",
+    "cart",
+    "umbrella"
+   ],
+   "generator": "gen/environment.js#fruitCart@1"
+  },
+  {
+   "name": "power_line",
+   "file": "models/power_line.voxel.json",
+   "vox": "models/power_line.vox",
+   "sha256": "b91207224d9616864adc6a216c600b59066875943fe0b17d00e50f23888d73d3",
+   "size": [
+    126,
+    2,
+    66
+   ],
+   "voxels": 534,
+   "parts": [],
+   "anchors": [],
+   "kind": "environment",
+   "role": null,
+   "tags": [
+    "pole",
+    "wires",
+    "overhead"
+   ],
+   "generator": "gen/environment.js#powerLine@1"
+  }
+ ],
+ "scenes": [
+  {
+   "name": "street_diorama",
+   "file": "scenes/street_diorama.scene.json",
+   "vox": "scenes/street_diorama.vox",
+   "size": [
+    128,
+    92,
+    80
+   ],
+   "voxels": 170615,
+   "sha256": "6a458f8207727e01bcc781f5490de346c65654444726e128fdfdeaa30dc7c6b8"
+  },
+  {
+   "name": "variant_sheet",
+   "file": "scenes/variant_sheet.scene.json",
+   "size": [
+    322,
+    314,
+    86
+   ],
+   "instances": 63,
+   "sha256": "40e6e96016c3bdfae95d03eeadd6639f21f000ca76f0b2222e730537d50264f6"
+  }
+ ],
+ "variants": [
+  {
+   "name": "bike_rider__v01",
+   "base": "bike_rider",
+   "id": "v01",
+   "file": "models/variants/bike_rider__v01.voxel.json",
+   "vox": "models/variants/bike_rider__v01.vox",
+   "sha256": "64b81c52ee09504f1236ab560dc1148ab8fdd0c84a8957bad77d313aca1c094f",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1121,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 598977,
+    "colors": {
+     "bike": "#2e7d4f",
+     "tank": "#77ab8d",
+     "bag": "#3c6ea5",
+     "jacket": "#6b8f4a",
+     "pants": "#3a3a40"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "crate"
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "bike_rider__v02",
+   "base": "bike_rider",
+   "id": "v02",
+   "file": "models/variants/bike_rider__v02.voxel.json",
+   "vox": "models/variants/bike_rider__v02.vox",
+   "sha256": "c002895bb6a60642270ded6158629e189ade1d60847c8fca9fc062101547e0cd",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1079,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 608888,
+    "colors": {
+     "bike": "#2f6fb2",
+     "tank": "#78a1cd",
+     "bag": "#2e7d4f"
+    },
+    "opts": {
+     "scuffs": 0.4
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "bike_rider__v03",
+   "base": "bike_rider",
+   "id": "v03",
+   "file": "models/variants/bike_rider__v03.voxel.json",
+   "vox": "models/variants/bike_rider__v03.vox",
+   "sha256": "5ea7367fd7bad7d2b41dcc130e5b88a0475213db06f6e8a5051b4b6a169942ab",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1301,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 526424,
+    "colors": {
+     "bike": "#2e7d4f",
+     "tank": "#77ab8d",
+     "jacket": "#8b3a62",
+     "helmet": "#1f1f22",
+     "cargo": "#6b8f4a"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "tall_crate",
+     "stripe": true,
+     "scuffs": 0.8
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "bike_rider__v04",
+   "base": "bike_rider",
+   "id": "v04",
+   "file": "models/variants/bike_rider__v04.voxel.json",
+   "vox": "models/variants/bike_rider__v04.vox",
+   "sha256": "7f384c1b215af77bbd30984b6ab9f523b0aa7f93ffedf5add42481819c487669",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1079,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 350729,
+    "colors": {
+     "tank": "#ec8f6d",
+     "jacket": "#8b3a62",
+     "pants": "#4a4030",
+     "helmet": "#e8c23a"
+    },
+    "opts": {
+     "stripe": true
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "bike_rider__v05",
+   "base": "bike_rider",
+   "id": "v05",
+   "file": "models/variants/bike_rider__v05.voxel.json",
+   "vox": "models/variants/bike_rider__v05.vox",
+   "sha256": "5498356f1774d44c8910d0d5eb3967c8addd0e0462217181e46372aef555187d",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1301,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 367867,
+    "colors": {
+     "bike": "#1f1f22",
+     "tank": "#6d6d6f",
+     "jacket": "#3a3a40",
+     "helmet": "#2f6fb2",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "tall_crate"
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "bike_rider__v06",
+   "base": "bike_rider",
+   "id": "v06",
+   "file": "models/variants/bike_rider__v06.voxel.json",
+   "vox": "models/variants/bike_rider__v06.vox",
+   "sha256": "65d30cbef9f3ca14a26e1d18aa4a07ace036f5dd47816e50748ba3823da6a6eb",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 971,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 139715,
+    "colors": {
+     "bike": "#2e7d4f",
+     "tank": "#77ab8d",
+     "bag": "#d83030",
+     "jacket": "#c9a227",
+     "pants": "#5a4636",
+     "helmet": "#e8c23a"
+    },
+    "opts": {
+     "bag": false
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "bike_rider__v07",
+   "base": "bike_rider",
+   "id": "v07",
+   "file": "models/variants/bike_rider__v07.voxel.json",
+   "vox": "models/variants/bike_rider__v07.vox",
+   "sha256": "a535d83ed61e04772c982e61cdd66087415f4911801c18f93c7f69bbc9b8e842",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1121,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 617772,
+    "colors": {
+     "tank": "#ec8f6d",
+     "bag": "#2e7d4f",
+     "jacket": "#b84a2e",
+     "pants": "#3a3a40",
+     "helmet": "#e8c23a",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "bag": false,
+     "cargo": "crate"
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "bike_rider__v08",
+   "base": "bike_rider",
+   "id": "v08",
+   "file": "models/variants/bike_rider__v08.voxel.json",
+   "vox": "models/variants/bike_rider__v08.vox",
+   "sha256": "e24b3e2a6841a0d4a2d4d28a1042ef57dd5597c6bc60345dc6620f5763172ff8",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 1079,
+   "parts": [
+    "wheel_front",
+    "wheel_rear"
+   ],
+   "anchors": [
+    "front",
+    "seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle",
+    "handlebar",
+    "rider_head",
+    "contact_front",
+    "contact_rear"
+   ],
+   "spec": {
+    "seed": 686668,
+    "colors": {
+     "tank": "#ec8f6d",
+     "bag": "#3c6ea5",
+     "jacket": "#b84a2e",
+     "pants": "#4a4030",
+     "helmet": "#d83030"
+    },
+    "opts": {
+     "stripe": true
+    }
+   },
+   "generator": "gen/vehicles.js#bikeRider@1"
+  },
+  {
+   "name": "auto_rickshaw__v01",
+   "base": "auto_rickshaw",
+   "id": "v01",
+   "file": "models/variants/auto_rickshaw__v01.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v01.vox",
+   "sha256": "160c5702c1a5cb0e6b0b066cac1fee86159707ae09fbf200a465d3c0c2783704",
+   "size": [
+    40,
+    19,
+    34
+   ],
+   "voxels": 8270,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 201381,
+    "colors": {
+     "seat": "#2e3a4f",
+     "stripe": "#d83030",
+     "driverShirt": "#3c6ea5",
+     "driverSkin": "#8d5a3b",
+     "passenger": "#2e7d79",
+     "passengerSkin": "#7a4a32",
+     "luggage": "#9c6b3a"
+    },
+    "opts": {
+     "luggage": "boxes"
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "auto_rickshaw__v02",
+   "base": "auto_rickshaw",
+   "id": "v02",
+   "file": "models/variants/auto_rickshaw__v02.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v02.vox",
+   "sha256": "b062f96a11d0e261cdce8c10de84e92c42c991622f23cbb2a37b4b15946332cd",
+   "size": [
+    40,
+    19,
+    34
+   ],
+   "voxels": 8270,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 1888,
+    "colors": {
+     "yellow": "#2f8f5b",
+     "stripe": "#2f5f8f",
+     "driverShirt": "#2e7d79",
+     "driverSkin": "#c99a74",
+     "passenger": "#6b2d8a",
+     "passengerSkin": "#b67e57"
+    },
+    "opts": {
+     "luggage": "boxes",
+     "scuffs": 0.7
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "auto_rickshaw__v03",
+   "base": "auto_rickshaw",
+   "id": "v03",
+   "file": "models/variants/auto_rickshaw__v03.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v03.vox",
+   "sha256": "a2af1463021607d8ea42dfd79ce0a643ee196fbabcf19377b23f6400d00774d5",
+   "size": [
+    40,
+    19,
+    28
+   ],
+   "voxels": 6720,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 448569,
+    "colors": {
+     "yellow": "#e8c03a",
+     "seat": "#3c5a3a",
+     "stripe": "#1f1f22",
+     "driverShirt": "#d9d2c0",
+     "passenger": "#d9a21b",
+     "passengerSkin": "#8d5a3b",
+     "luggage": "#6b5a44"
+    },
+    "opts": {
+     "passenger": true,
+     "scuffs": 0.7
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "auto_rickshaw__v04",
+   "base": "auto_rickshaw",
+   "id": "v04",
+   "file": "models/variants/auto_rickshaw__v04.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v04.vox",
+   "sha256": "f07cf5721d73e7e0ee542a645fb8b668aee32db2b6061b4a30202a986dc76567",
+   "size": [
+    40,
+    19,
+    28
+   ],
+   "voxels": 6476,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 888559,
+    "colors": {
+     "yellow": "#d39a1e",
+     "stripe": "#d83030",
+     "driverShirt": "#3c6ea5",
+     "driverSkin": "#a8704e",
+     "passengerSkin": "#b67e57"
+    },
+    "opts": {
+     "scuffs": 1
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "auto_rickshaw__v05",
+   "base": "auto_rickshaw",
+   "id": "v05",
+   "file": "models/variants/auto_rickshaw__v05.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v05.vox",
+   "sha256": "91986492a5f9f8048813c9664e90c025f871226bad42a08778785aaab61de528",
+   "size": [
+    40,
+    19,
+    28
+   ],
+   "voxels": 6720,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 733611,
+    "colors": {
+     "yellow": "#d39a1e",
+     "seat": "#2e3a4f",
+     "stripe": "#1f1f22",
+     "driverShirt": "#2e7d79",
+     "driverSkin": "#d1a580",
+     "passenger": "#2f5f8f",
+     "passengerSkin": "#b67e57",
+     "luggage": "#9c6b3a"
+    },
+    "opts": {
+     "passenger": true,
+     "scuffs": 0.7
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "auto_rickshaw__v06",
+   "base": "auto_rickshaw",
+   "id": "v06",
+   "file": "models/variants/auto_rickshaw__v06.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v06.vox",
+   "sha256": "5ff87a3c79b44b6446ce72763a7b6ded8f1adfc2b7c61292eb2516501b8b47eb",
+   "size": [
+    40,
+    19,
+    34
+   ],
+   "voxels": 8514,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 527247,
+    "colors": {
+     "seat": "#1f1f22",
+     "driverShirt": "#e9e3d2",
+     "driverSkin": "#a8704e",
+     "passenger": "#e07a2b",
+     "passengerSkin": "#8d5a3b",
+     "luggage": "#5a6a7a"
+    },
+    "opts": {
+     "stripe": false,
+     "passenger": true,
+     "luggage": "boxes",
+     "scuffs": 0.3
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "auto_rickshaw__v07",
+   "base": "auto_rickshaw",
+   "id": "v07",
+   "file": "models/variants/auto_rickshaw__v07.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v07.vox",
+   "sha256": "df2aed15fb547b3196977d476175d4a5889659effb8905e4f96d3199bcb18658",
+   "size": [
+    40,
+    19,
+    34
+   ],
+   "voxels": 8514,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 519402,
+    "colors": {
+     "yellow": "#f0c23a",
+     "seat": "#1f1f22",
+     "driverShirt": "#b84a2e",
+     "passenger": "#3e8a4e",
+     "passengerSkin": "#d1a580",
+     "luggage": "#6b5a44"
+    },
+    "opts": {
+     "passenger": true,
+     "luggage": "boxes"
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "auto_rickshaw__v08",
+   "base": "auto_rickshaw",
+   "id": "v08",
+   "file": "models/variants/auto_rickshaw__v08.voxel.json",
+   "vox": "models/variants/auto_rickshaw__v08.vox",
+   "sha256": "607a17e876430e637a3c8c879ee463314ae06816f678a0538a38ff8afddeaf5c",
+   "size": [
+    40,
+    19,
+    28
+   ],
+   "voxels": 6720,
+   "parts": [
+    "wheel_front",
+    "wheel_rear_l",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "passenger_seat",
+    "headlight",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 357811,
+    "colors": {
+     "yellow": "#e8c03a",
+     "seat": "#1f1f22",
+     "driverShirt": "#3c6ea5",
+     "driverSkin": "#7a4a32",
+     "passenger": "#6b2d8a",
+     "passengerSkin": "#c99a74"
+    },
+    "opts": {
+     "passenger": true,
+     "scuffs": 0.3
+    }
+   },
+   "generator": "gen/vehicles.js#autoRickshaw@1"
+  },
+  {
+   "name": "hatchback_car__v01",
+   "base": "hatchback_car",
+   "id": "v01",
+   "file": "models/variants/hatchback_car__v01.voxel.json",
+   "vox": "models/variants/hatchback_car__v01.vox",
+   "sha256": "acbe25fca455ca7d16d3045e6298f0690f0c4164ea8b1a3ac95363225c00617e",
+   "size": [
+    52,
+    22,
+    27
+   ],
+   "voxels": 11626,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 682888,
+    "colors": {
+     "paint": "#2f5f8f",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "load": "boxes"
+    }
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "hatchback_car__v02",
+   "base": "hatchback_car",
+   "id": "v02",
+   "file": "models/variants/hatchback_car__v02.voxel.json",
+   "vox": "models/variants/hatchback_car__v02.vox",
+   "sha256": "1054b039b917be24d60f33c2a1c6e2f33db3d46871e7b54c09af7c890f6ab5fb",
+   "size": [
+    52,
+    22,
+    20
+   ],
+   "voxels": 10756,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 252192,
+    "colors": {
+     "paint": "#26272b",
+     "stripe": "#e8c23a",
+     "cargo": "#9c6b3a"
+    },
+    "opts": {}
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "hatchback_car__v03",
+   "base": "hatchback_car",
+   "id": "v03",
+   "file": "models/variants/hatchback_car__v03.voxel.json",
+   "vox": "models/variants/hatchback_car__v03.vox",
+   "sha256": "b3ef9297d932e0e45fd08ee1a4d52743c400df2a8fa527fd2deecd22b71e8780",
+   "size": [
+    52,
+    22,
+    23
+   ],
+   "voxels": 10804,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 111915,
+    "colors": {
+     "paint": "#6b2535",
+     "cargo": "#6b8f4a"
+    },
+    "opts": {
+     "rack": true,
+     "dents": 1,
+     "dust": 0.35
+    }
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "hatchback_car__v04",
+   "base": "hatchback_car",
+   "id": "v04",
+   "file": "models/variants/hatchback_car__v04.voxel.json",
+   "vox": "models/variants/hatchback_car__v04.vox",
+   "sha256": "273c0185d6943397f95975405786f30fa13148ddc420514e1bd9b468da1be218",
+   "size": [
+    52,
+    22,
+    27
+   ],
+   "voxels": 11624,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 540558,
+    "colors": {
+     "paint": "#6a6e74",
+     "stripe": "#f2ead7",
+     "cargo": "#6b8f4a"
+    },
+    "opts": {
+     "load": "boxes",
+     "stripe": true,
+     "dents": 0.3,
+     "dust": 0.1
+    }
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "hatchback_car__v05",
+   "base": "hatchback_car",
+   "id": "v05",
+   "file": "models/variants/hatchback_car__v05.voxel.json",
+   "vox": "models/variants/hatchback_car__v05.vox",
+   "sha256": "5060bd9765f5c6e93c755839f26ba283e649995b0fc748759ce6bb6d197f5a11",
+   "size": [
+    52,
+    22,
+    27
+   ],
+   "voxels": 11223,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 375357,
+    "colors": {
+     "paint": "#2e7d79",
+     "stripe": "#d83030",
+     "cargo": "#9c6b3a"
+    },
+    "opts": {
+     "load": "sacks",
+     "stripe": true,
+     "dents": 0.6,
+     "dust": 0.5
+    }
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "hatchback_car__v06",
+   "base": "hatchback_car",
+   "id": "v06",
+   "file": "models/variants/hatchback_car__v06.voxel.json",
+   "vox": "models/variants/hatchback_car__v06.vox",
+   "sha256": "e69c02659f862277905ed9a1289904288420fe622224ef58f754a8e8217b3058",
+   "size": [
+    52,
+    22,
+    23
+   ],
+   "voxels": 10810,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 209980,
+    "colors": {
+     "paint": "#2e7d79",
+     "stripe": "#e8c23a",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "rack": true
+    }
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "hatchback_car__v07",
+   "base": "hatchback_car",
+   "id": "v07",
+   "file": "models/variants/hatchback_car__v07.voxel.json",
+   "vox": "models/variants/hatchback_car__v07.vox",
+   "sha256": "ab8c0e4db9a54a4e496fe72b05e9a1775736f7d3bdd427d47843dec5f3a0cf77",
+   "size": [
+    52,
+    22,
+    23
+   ],
+   "voxels": 10810,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 446928,
+    "colors": {
+     "paint": "#6a6e74",
+     "stripe": "#f2ead7",
+     "cargo": "#7a5a3a"
+    },
+    "opts": {
+     "rack": true,
+     "stripe": true,
+     "dust": 0.35
+    }
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "hatchback_car__v08",
+   "base": "hatchback_car",
+   "id": "v08",
+   "file": "models/variants/hatchback_car__v08.voxel.json",
+   "vox": "models/variants/hatchback_car__v08.vox",
+   "sha256": "7a370459d889c1aca73d7ded959a3d428185f0581899d7b1c3c9ba066c24e3a1",
+   "size": [
+    52,
+    22,
+    20
+   ],
+   "voxels": 10756,
+   "parts": [
+    "wheel_front_l",
+    "wheel_rear_l",
+    "wheel_front_r",
+    "wheel_rear_r"
+   ],
+   "anchors": [
+    "front",
+    "driver_seat",
+    "headlight_l",
+    "headlight_r",
+    "wheel_front_axle",
+    "wheel_rear_axle"
+   ],
+   "spec": {
+    "seed": 382235,
+    "colors": {
+     "paint": "#b5382e",
+     "cargo": "#3c6ea5"
+    },
+    "opts": {
+     "dust": 0.1
+    }
+   },
+   "generator": "gen/vehicles.js#hatchback@1"
+  },
+  {
+   "name": "pedestrian_man__v01",
+   "base": "pedestrian_man",
+   "id": "v01",
+   "file": "models/variants/pedestrian_man__v01.voxel.json",
+   "vox": "models/variants/pedestrian_man__v01.vox",
+   "sha256": "59ae3e812f37610b88fabfd1ed27f9d21a958b7edfd32959440377f29d584715",
+   "size": [
+    5,
+    9,
+    22
+   ],
+   "voxels": 350,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 599030,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "pants": "#3a3a40",
+     "hair": "#6a6a6a",
+     "hat": "#2e7d79",
+     "bag": "#7a5a3a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": -2,
+     "beard": true,
+     "hairStyle": "bald"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_man__v02",
+   "base": "pedestrian_man",
+   "id": "v02",
+   "file": "models/variants/pedestrian_man__v02.voxel.json",
+   "vox": "models/variants/pedestrian_man__v02.vox",
+   "sha256": "202309d984055afaf59559a1d3ee991465dd8ffb828ae31f16058880cd46405f",
+   "size": [
+    5,
+    9,
+    22
+   ],
+   "voxels": 406,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 169421,
+    "colors": {
+     "shirt": "#7a5a8a",
+     "pants": "#5a4636",
+     "skin": "#8d5a3b",
+     "hat": "#c9a227",
+     "bag": "#9c6b3a"
+    },
+    "opts": {
+     "height": -2,
+     "hat": "topi",
+     "beard": true,
+     "bag": "satchel",
+     "hairStyle": "bald"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_man__v03",
+   "base": "pedestrian_man",
+   "id": "v03",
+   "file": "models/variants/pedestrian_man__v03.voxel.json",
+   "vox": "models/variants/pedestrian_man__v03.vox",
+   "sha256": "e2474ad73f0b2709b1375f8a8014a2878149dd4cfad7d7e0a1f62ad9ec654573",
+   "size": [
+    5,
+    9,
+    23
+   ],
+   "voxels": 386,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 611711,
+    "colors": {
+     "shirt": "#d9d2c0",
+     "pants": "#4a4030",
+     "skin": "#8d5a3b",
+     "hair": "#3a2a1e",
+     "bag": "#7a5a3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": -1,
+     "hat": "topi"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_man__v04",
+   "base": "pedestrian_man",
+   "id": "v04",
+   "file": "models/variants/pedestrian_man__v04.voxel.json",
+   "vox": "models/variants/pedestrian_man__v04.vox",
+   "sha256": "7af052dfc7decb1f4d52e7bcfde335193005b8dc6df6c9b2b6e1b4043485097c",
+   "size": [
+    5,
+    9,
+    24
+   ],
+   "voxels": 396,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 304916,
+    "colors": {
+     "shirt": "#c9a227",
+     "pants": "#4a4030",
+     "skin": "#a8704e",
+     "hair": "#6a6a6a",
+     "bag": "#6b8f4a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "hat": "cap",
+     "beard": true
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_man__v05",
+   "base": "pedestrian_man",
+   "id": "v05",
+   "file": "models/variants/pedestrian_man__v05.voxel.json",
+   "vox": "models/variants/pedestrian_man__v05.vox",
+   "sha256": "7a4857620aec3e38bd505bd0ab27525149899a15a891461d2b74da0f720672f5",
+   "size": [
+    5,
+    9,
+    24
+   ],
+   "voxels": 398,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 52735,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "pants": "#2a3550",
+     "skin": "#d1a580",
+     "hair": "#2a2118",
+     "bag": "#6b8f4a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "hat": "topi",
+     "beard": true,
+     "hairStyle": "bald"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_man__v06",
+   "base": "pedestrian_man",
+   "id": "v06",
+   "file": "models/variants/pedestrian_man__v06.voxel.json",
+   "vox": "models/variants/pedestrian_man__v06.vox",
+   "sha256": "72c72d7043de62f29074ec2dd0a32399e17579f913513c09e3a1488cdd8924d3",
+   "size": [
+    5,
+    9,
+    25
+   ],
+   "voxels": 388,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 906469,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "pants": "#3a3a40",
+     "skin": "#a8704e",
+     "hair": "#8a8a8a",
+     "hat": "#c9a227",
+     "bag": "#7a5a3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": 1
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_man__v07",
+   "base": "pedestrian_man",
+   "id": "v07",
+   "file": "models/variants/pedestrian_man__v07.voxel.json",
+   "vox": "models/variants/pedestrian_man__v07.vox",
+   "sha256": "91f6df4a79f2ca10938e90e1616c1344b3421e6d67663bfb2208e21751a49bed",
+   "size": [
+    5,
+    9,
+    26
+   ],
+   "voxels": 454,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 939714,
+    "colors": {
+     "shirt": "#7a5a8a",
+     "skin": "#7a4a32",
+     "hair": "#6a6a6a",
+     "hat": "#b84a2e",
+     "bag": "#3c6ea5",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": 2,
+     "hat": "topi",
+     "bag": "satchel"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_man__v08",
+   "base": "pedestrian_man",
+   "id": "v08",
+   "file": "models/variants/pedestrian_man__v08.voxel.json",
+   "vox": "models/variants/pedestrian_man__v08.vox",
+   "sha256": "0485437ec49ad2e9155916c0d388a9bcd1d7ba904b6f99b508e9f0a355815a0e",
+   "size": [
+    5,
+    9,
+    22
+   ],
+   "voxels": 352,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 895240,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "pants": "#3a3a40",
+     "skin": "#8d5a3b",
+     "hat": "#c9a227",
+     "bag": "#7a5a3a"
+    },
+    "opts": {
+     "height": -2
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_woman_saree__v01",
+   "base": "pedestrian_woman_saree",
+   "id": "v01",
+   "file": "models/variants/pedestrian_woman_saree__v01.voxel.json",
+   "vox": "models/variants/pedestrian_woman_saree__v01.vox",
+   "sha256": "8f8e4c844c85c5ac3daf54b4b7ad81134544113c7c156373334fad5f3110506f",
+   "size": [
+    5,
+    9,
+    26
+   ],
+   "voxels": 422,
+   "parts": [
+    "arm_l",
+    "arm_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 353999,
+    "colors": {
+     "shirt": "#2e7d79",
+     "pants": "#2e7d79",
+     "skin": "#c99a74",
+     "hat": "#3c6ea5",
+     "bag": "#6b8f4a"
+    },
+    "opts": {
+     "height": 2,
+     "hairStyle": "long",
+     "border": true
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_woman_saree__v02",
+   "base": "pedestrian_woman_saree",
+   "id": "v02",
+   "file": "models/variants/pedestrian_woman_saree__v02.voxel.json",
+   "vox": "models/variants/pedestrian_woman_saree__v02.vox",
+   "sha256": "1775990f9662b39680fe8a1bdb34e24f6c12f7a3ecb20f59326f9dbc3e10d776",
+   "size": [
+    5,
+    9,
+    26
+   ],
+   "voxels": 454,
+   "parts": [
+    "arm_l",
+    "arm_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 884314,
+    "colors": {
+     "shirt": "#2e7d79",
+     "pants": "#2e7d79",
+     "skin": "#8d5a3b",
+     "hair": "#2a2118",
+     "hat": "#3c6ea5",
+     "bag": "#3c6ea5",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": 2,
+     "bag": "satchel",
+     "hairStyle": "long",
+     "border": true
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_woman_saree__v03",
+   "base": "pedestrian_woman_saree",
+   "id": "v03",
+   "file": "models/variants/pedestrian_woman_saree__v03.voxel.json",
+   "vox": "models/variants/pedestrian_woman_saree__v03.vox",
+   "sha256": "e9e00f6d8993e6f3750369d179a70025e4fe155e54a32ca151ec3cac7b85fb09",
+   "size": [
+    5,
+    9,
+    26
+   ],
+   "voxels": 449,
+   "parts": [
+    "arm_l",
+    "arm_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 210938,
+    "colors": {
+     "shirt": "#e07a2b",
+     "pants": "#e07a2b",
+     "hair": "#2a2118",
+     "hat": "#c9a227",
+     "bag": "#6b8f4a"
+    },
+    "opts": {
+     "height": 2,
+     "bag": "satchel",
+     "border": true
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_woman_saree__v04",
+   "base": "pedestrian_woman_saree",
+   "id": "v04",
+   "file": "models/variants/pedestrian_woman_saree__v04.voxel.json",
+   "vox": "models/variants/pedestrian_woman_saree__v04.vox",
+   "sha256": "f4bfd7a805581f416e1998336c570ffeacf082efb9f618a0a9812e7e6b6b6de0",
+   "size": [
+    5,
+    9,
+    25
+   ],
+   "voxels": 402,
+   "parts": [
+    "arm_l",
+    "arm_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 671517,
+    "colors": {
+     "shirt": "#b5382e",
+     "pants": "#b5382e",
+     "skin": "#7a4a32",
+     "hair": "#6a6a6a",
+     "bag": "#7a5a3a"
+    },
+    "opts": {
+     "height": 1
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_woman_saree__v05",
+   "base": "pedestrian_woman_saree",
+   "id": "v05",
+   "file": "models/variants/pedestrian_woman_saree__v05.voxel.json",
+   "vox": "models/variants/pedestrian_woman_saree__v05.vox",
+   "sha256": "aac23549899e67a39341dc5bc1b4e210b0aae6eb5e9d5f1d4da38204360ac6c1",
+   "size": [
+    5,
+    9,
+    22
+   ],
+   "voxels": 388,
+   "parts": [
+    "arm_l",
+    "arm_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 631299,
+    "colors": {
+     "shirt": "#e07a2b",
+     "pants": "#e07a2b",
+     "skin": "#7a4a32",
+     "hair": "#3a2a1e",
+     "hat": "#2e7d79",
+     "bag": "#9c6b3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": -2,
+     "bag": "sling",
+     "hairStyle": "bun",
+     "border": true
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "pedestrian_woman_saree__v06",
+   "base": "pedestrian_woman_saree",
+   "id": "v06",
+   "file": "models/variants/pedestrian_woman_saree__v06.voxel.json",
+   "vox": "models/variants/pedestrian_woman_saree__v06.vox",
+   "sha256": "c1a10a4366573fbac10db02a62b110a5a40affe2a07d5ef2111016b6737c9102",
+   "size": [
+    5,
+    9,
+    23
+   ],
+   "voxels": 372,
+   "parts": [
+    "arm_l",
+    "arm_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 340637,
+    "colors": {
+     "shirt": "#e07a2b",
+     "pants": "#e07a2b",
+     "skin": "#c99a74",
+     "hair": "#6a6a6a",
+     "hat": "#2e7d79",
+     "bag": "#7a5a3a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": -1,
+     "border": true
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "vendor_man__v01",
+   "base": "vendor_man",
+   "id": "v01",
+   "file": "models/variants/vendor_man__v01.voxel.json",
+   "vox": "models/variants/vendor_man__v01.vox",
+   "sha256": "e546990f8764eca95b52ca5e505708a2d261d4901042a355456c81423e060edb",
+   "size": [
+    5,
+    9,
+    24
+   ],
+   "voxels": 401,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 468723,
+    "colors": {
+     "shirt": "#2e7d79",
+     "pants": "#3a4258",
+     "skin": "#a8704e",
+     "hair": "#3a2a1e",
+     "bag": "#9c6b3a",
+     "border": "#d83030"
+    },
+    "opts": {
+     "hat": "cap",
+     "beard": true,
+     "hairStyle": "long"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "vendor_man__v02",
+   "base": "vendor_man",
+   "id": "v02",
+   "file": "models/variants/vendor_man__v02.voxel.json",
+   "vox": "models/variants/vendor_man__v02.vox",
+   "sha256": "95f7ab7cb07013906a62ba7f757519c905230dd4b909f97704a45b0d5db2afe1",
+   "size": [
+    5,
+    9,
+    22
+   ],
+   "voxels": 350,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 925336,
+    "colors": {
+     "pants": "#2a3550",
+     "skin": "#8d5a3b",
+     "hat": "#c9a227",
+     "bag": "#3c6ea5",
+     "border": "#d83030"
+    },
+    "opts": {
+     "height": -2,
+     "beard": true,
+     "hairStyle": "bald"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "vendor_man__v03",
+   "base": "vendor_man",
+   "id": "v03",
+   "file": "models/variants/vendor_man__v03.voxel.json",
+   "vox": "models/variants/vendor_man__v03.vox",
+   "sha256": "639e6a79e3a488a70660fc1af640a137d5d2582b21474063eb22811186e20113",
+   "size": [
+    5,
+    9,
+    27
+   ],
+   "voxels": 449,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 268458,
+    "colors": {
+     "shirt": "#7a5a8a",
+     "pants": "#2a3550",
+     "skin": "#a8704e",
+     "hair": "#6a6a6a",
+     "bag": "#6b8f4a",
+     "border": "#f2ead7"
+    },
+    "opts": {
+     "height": 3,
+     "bag": "satchel",
+     "hairStyle": "long"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "vendor_man__v04",
+   "base": "vendor_man",
+   "id": "v04",
+   "file": "models/variants/vendor_man__v04.voxel.json",
+   "vox": "models/variants/vendor_man__v04.vox",
+   "sha256": "97a979c01b2fc5906998a523e38eb3a6c6360be856473e3adf059079cbc062dc",
+   "size": [
+    5,
+    9,
+    23
+   ],
+   "voxels": 402,
+   "parts": [
+    "arm_l",
+    "arm_r",
+    "leg_l",
+    "leg_r"
+   ],
+   "anchors": [
+    "head_top",
+    "hand_l",
+    "hand_r",
+    "feet"
+   ],
+   "spec": {
+    "seed": 367106,
+    "colors": {
+     "shirt": "#b84a2e",
+     "pants": "#2a3550",
+     "skin": "#d1a580",
+     "hair": "#6a6a6a",
+     "hat": "#b84a2e",
+     "bag": "#7a5a3a"
+    },
+    "opts": {
+     "height": -1,
+     "beard": true,
+     "bag": "satchel"
+    }
+   },
+   "generator": "gen/people.js#person@1"
+  },
+  {
+   "name": "street_dog__v01",
+   "base": "street_dog",
+   "id": "v01",
+   "file": "models/variants/street_dog__v01.voxel.json",
+   "vox": "models/variants/street_dog__v01.vox",
+   "sha256": "8996c2b43e844cb3e9e44ca1d5b6b125289304ae7253abd6057d48abab329c50",
+   "size": [
+    18,
+    6,
+    6
+   ],
+   "voxels": 290,
+   "parts": [],
+   "anchors": [
+    "head"
+   ],
+   "spec": {
+    "seed": 834313,
+    "colors": {
+     "back": "#ab8454",
+     "head": "#9d7c52"
+    },
+    "opts": {
+     "patch": "sock",
+     "collar": true
+    }
+   },
+   "generator": "gen/people.js#streetDog@1"
+  },
+  {
+   "name": "street_dog__v02",
+   "base": "street_dog",
+   "id": "v02",
+   "file": "models/variants/street_dog__v02.voxel.json",
+   "vox": "models/variants/street_dog__v02.vox",
+   "sha256": "5689d85ca37d83abcce082497b2c12d124633c21b7c39fce703819910fe008d1",
+   "size": [
+    18,
+    6,
+    6
+   ],
+   "voxels": 290,
+   "parts": [],
+   "anchors": [
+    "head"
+   ],
+   "spec": {
+    "seed": 731863,
+    "colors": {
+     "coat": "#8a6a44",
+     "back": "#775b3a",
+     "head": "#70583c"
+    },
+    "opts": {
+     "patch": "sock"
+    }
+   },
+   "generator": "gen/people.js#streetDog@1"
+  },
+  {
+   "name": "street_dog__v03",
+   "base": "street_dog",
+   "id": "v03",
+   "file": "models/variants/street_dog__v03.voxel.json",
+   "vox": "models/variants/street_dog__v03.vox",
+   "sha256": "ec5a3fa8bf6bc43ea41a386ec6365d40c211ff1b7b543cc81e532a85090b501e",
+   "size": [
+    18,
+    6,
+    6
+   ],
+   "voxels": 290,
+   "parts": [],
+   "anchors": [
+    "head"
+   ],
+   "spec": {
+    "seed": 738184,
+    "colors": {
+     "coat": "#4a3a2a",
+     "back": "#403224",
+     "head": "#413529"
+    },
+    "opts": {
+     "patch": "spots"
+    }
+   },
+   "generator": "gen/people.js#streetDog@1"
+  },
+  {
+   "name": "street_dog__v04",
+   "base": "street_dog",
+   "id": "v04",
+   "file": "models/variants/street_dog__v04.voxel.json",
+   "vox": "models/variants/street_dog__v04.vox",
+   "sha256": "c043df2c547269a1a490175cf02f7fd059c1fc7b3bc27579140c17b8f7b5f5ee",
+   "size": [
+    18,
+    6,
+    6
+   ],
+   "voxels": 290,
+   "parts": [],
+   "anchors": [
+    "head"
+   ],
+   "spec": {
+    "seed": 621017,
+    "colors": {
+     "coat": "#8a6a44",
+     "back": "#775b3a",
+     "head": "#70583c"
+    },
+    "opts": {
+     "patch": "sock",
+     "collar": true
+    }
+   },
+   "generator": "gen/people.js#streetDog@1"
+  },
+  {
+   "name": "shopfront__v01",
+   "base": "shopfront",
+   "id": "v01",
+   "file": "models/variants/shopfront__v01.voxel.json",
+   "vox": "models/variants/shopfront__v01.vox",
+   "sha256": "c0e230fd7963df520133d8745be7c0f0b0e83a130a318ef854749d1a278a620d",
+   "size": [
+    44,
+    24,
+    76
+   ],
+   "voxels": 37188,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "spec": {
+    "seed": 736367,
+    "colors": {
+     "awn2": "#fff3c4",
+     "roof": "#1f3a6b"
+    },
+    "opts": {
+     "shutter": "half",
+     "bunting": true,
+     "plants": true
+    }
+   },
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "shopfront__v02",
+   "base": "shopfront",
+   "id": "v02",
+   "file": "models/variants/shopfront__v02.voxel.json",
+   "vox": "models/variants/shopfront__v02.vox",
+   "sha256": "faf25d2c983d64d06fc20bfc9b3020026ab91769de568a031042f6e7fb0acf38",
+   "size": [
+    42,
+    24,
+    86
+   ],
+   "voxels": 35232,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "spec": {
+    "seed": 394240,
+    "colors": {
+     "awn2": "#e9e3d2",
+     "roof": "#7a2530",
+     "flag1": "#e8c23a",
+     "flag2": "#e03030",
+     "flag3": "#e03030"
+    },
+    "opts": {
+     "roof": "tank",
+     "ac": 1
+    }
+   },
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "shopfront__v03",
+   "base": "shopfront",
+   "id": "v03",
+   "file": "models/variants/shopfront__v03.voxel.json",
+   "vox": "models/variants/shopfront__v03.vox",
+   "sha256": "ead8a7399efb801db9066a37b9c2543b5265e3f73b61ad9abf9d7fbaf9c81000",
+   "size": [
+    42,
+    24,
+    86
+   ],
+   "voxels": 35130,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "spec": {
+    "seed": 930509,
+    "colors": {
+     "awn2": "#e9e3d2",
+     "roof": "#2a3a55",
+     "flag1": "#d97a2b",
+     "flag3": "#3c6ea5"
+    },
+    "opts": {
+     "roof": "tank",
+     "bunting": true
+    }
+   },
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "shopfront__v04",
+   "base": "shopfront",
+   "id": "v04",
+   "file": "models/variants/shopfront__v04.voxel.json",
+   "vox": "models/variants/shopfront__v04.vox",
+   "sha256": "ac2c7b5ebd8ae77a152b087b6517df945120128217bdcb0c21f58213c734b7d4",
+   "size": [
+    44,
+    24,
+    86
+   ],
+   "voxels": 36901,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "spec": {
+    "seed": 842785,
+    "colors": {
+     "awn2": "#fff3c4",
+     "roof": "#4a3a2a",
+     "flag1": "#d97a2b",
+     "flag2": "#3c6ea5",
+     "flag3": "#e8c23a"
+    },
+    "opts": {
+     "roof": "dish",
+     "ac": 2
+    }
+   },
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "shopfront__v05",
+   "base": "shopfront",
+   "id": "v05",
+   "file": "models/variants/shopfront__v05.voxel.json",
+   "vox": "models/variants/shopfront__v05.vox",
+   "sha256": "9cec8b1f4ada5de23e4519f17f05d2738e07d1a908ba0ecdfc2e4ca9496480a3",
+   "size": [
+    42,
+    24,
+    76
+   ],
+   "voxels": 35133,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "spec": {
+    "seed": 881452,
+    "colors": {
+     "awn2": "#e9e3d2",
+     "roof": "#1f3a6b",
+     "flag2": "#d97a2b",
+     "flag3": "#d97a2b"
+    },
+    "opts": {
+     "ac": 2,
+     "bunting": true,
+     "plants": true
+    }
+   },
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "shopfront__v06",
+   "base": "shopfront",
+   "id": "v06",
+   "file": "models/variants/shopfront__v06.voxel.json",
+   "vox": "models/variants/shopfront__v06.vox",
+   "sha256": "3cd47aaf129b234832ba8e1a6a0e772b5e49615a770b21ead543918854060c54",
+   "size": [
+    44,
+    24,
+    86
+   ],
+   "voxels": 37230,
+   "parts": [],
+   "anchors": [
+    "door_center",
+    "shop_interior"
+   ],
+   "spec": {
+    "seed": 98131,
+    "colors": {
+     "awn2": "#fff3c4",
+     "roof": "#2f5a40",
+     "flag1": "#d97a2b",
+     "flag2": "#e03030",
+     "flag3": "#e03030"
+    },
+    "opts": {
+     "roof": "hoarding",
+     "bunting": true
+    }
+   },
+   "generator": "gen/environment.js#shop@1"
+  },
+  {
+   "name": "neem_tree__v01",
+   "base": "neem_tree",
+   "id": "v01",
+   "file": "models/variants/neem_tree__v01.voxel.json",
+   "vox": "models/variants/neem_tree__v01.vox",
+   "sha256": "70b821c70bf166bc051cb63a95095ba5aa41a632577c41bdad8c29e0653b7847",
+   "size": [
+    24,
+    22,
+    50
+   ],
+   "voxels": 2541,
+   "parts": [],
+   "anchors": [
+    "trunk"
+   ],
+   "spec": {
+    "seed": 144356,
+    "colors": {
+     "leafLow": "#3a6b45"
+    },
+    "opts": {
+     "canopyX": 10,
+     "canopyY": 6,
+     "canopyZ": 10
+    }
+   },
+   "generator": "gen/environment.js#neemTree@1"
+  },
+  {
+   "name": "neem_tree__v02",
+   "base": "neem_tree",
+   "id": "v02",
+   "file": "models/variants/neem_tree__v02.voxel.json",
+   "vox": "models/variants/neem_tree__v02.vox",
+   "sha256": "08dc9a5b272646113bf77a5dd3a6bc940c07d077565f278e3ae6890a90f233b9",
+   "size": [
+    24,
+    22,
+    50
+   ],
+   "voxels": 1243,
+   "parts": [],
+   "anchors": [
+    "trunk"
+   ],
+   "spec": {
+    "seed": 660557,
+    "colors": {
+     "leafHigh": "#b0c75a"
+    },
+    "opts": {
+     "canopyX": 6,
+     "canopyY": 5,
+     "canopyZ": 8,
+     "canopyBase": 34
+    }
+   },
+   "generator": "gen/environment.js#neemTree@1"
+  },
+  {
+   "name": "neem_tree__v03",
+   "base": "neem_tree",
+   "id": "v03",
+   "file": "models/variants/neem_tree__v03.voxel.json",
+   "vox": "models/variants/neem_tree__v03.vox",
+   "sha256": "9c29fb397afe019b19e17a1083751ab35ff4e89068d1d9e8da31cb0a9588c302",
+   "size": [
+    24,
+    22,
+    50
+   ],
+   "voxels": 2491,
+   "parts": [],
+   "anchors": [
+    "trunk"
+   ],
+   "spec": {
+    "seed": 603930,
+    "colors": {
+     "leafLow": "#35622b",
+     "leafHigh": "#b0c75a"
+    },
+    "opts": {
+     "canopyX": 10,
+     "canopyY": 8,
+     "canopyZ": 7,
+     "canopyBase": 36,
+     "gap": 0.9
+    }
+   },
+   "generator": "gen/environment.js#neemTree@1"
+  },
+  {
+   "name": "neem_tree__v04",
+   "base": "neem_tree",
+   "id": "v04",
+   "file": "models/variants/neem_tree__v04.voxel.json",
+   "vox": "models/variants/neem_tree__v04.vox",
+   "sha256": "2beda23cf630372c5f12760eeedf35fef33437e8c69441047139a633d2e3b7a8",
+   "size": [
+    24,
+    22,
+    50
+   ],
+   "voxels": 3936,
+   "parts": [],
+   "anchors": [
+    "trunk"
+   ],
+   "spec": {
+    "seed": 111425,
+    "colors": {
+     "leafLow": "#3a6b45",
+     "leafHigh": "#6fae5a"
+    },
+    "opts": {
+     "canopyX": 10,
+     "canopyBase": 36
+    }
+   },
+   "generator": "gen/environment.js#neemTree@1"
+  },
+  {
+   "name": "neem_tree__v05",
+   "base": "neem_tree",
+   "id": "v05",
+   "file": "models/variants/neem_tree__v05.voxel.json",
+   "vox": "models/variants/neem_tree__v05.vox",
+   "sha256": "2c5e1f85c34d46df46cfc96f08b7a08f06c90acf84bd0f0c6e14a68d78b9ae6c",
+   "size": [
+    24,
+    22,
+    50
+   ],
+   "voxels": 1940,
+   "parts": [],
+   "anchors": [
+    "trunk"
+   ],
+   "spec": {
+    "seed": 633609,
+    "colors": {
+     "leafHigh": "#6fae5a"
+    },
+    "opts": {
+     "canopyX": 6,
+     "canopyY": 7,
+     "canopyZ": 10
+    }
+   },
+   "generator": "gen/environment.js#neemTree@1"
+  },
+  {
+   "name": "fruit_cart__v01",
+   "base": "fruit_cart",
+   "id": "v01",
+   "file": "models/variants/fruit_cart__v01.voxel.json",
+   "vox": "models/variants/fruit_cart__v01.vox",
+   "sha256": "61a7bf36c055ca36849e3e1dae684d440ca7e1bcec1782c0d2754eeeef69da68",
+   "size": [
+    24,
+    23,
+    32
+   ],
+   "voxels": 1415,
+   "parts": [
+    "wheel_a_l",
+    "wheel_b_l",
+    "wheel_a_r",
+    "wheel_b_r"
+   ],
+   "anchors": [
+    "vendor_stand"
+   ],
+   "spec": {
+    "seed": 406948,
+    "colors": {
+     "body": "#3e6b4e"
+    },
+    "opts": {
+     "pile": 4
+    }
+   },
+   "generator": "gen/environment.js#fruitCart@1"
+  },
+  {
+   "name": "fruit_cart__v02",
+   "base": "fruit_cart",
+   "id": "v02",
+   "file": "models/variants/fruit_cart__v02.voxel.json",
+   "vox": "models/variants/fruit_cart__v02.vox",
+   "sha256": "65280a4845b37c57b58a3c6dddcea31600cbc1a3d23193ed8e77fbbed4181b9e",
+   "size": [
+    24,
+    23,
+    32
+   ],
+   "voxels": 1316,
+   "parts": [
+    "wheel_a_l",
+    "wheel_b_l",
+    "wheel_a_r",
+    "wheel_b_r"
+   ],
+   "anchors": [
+    "vendor_stand"
+   ],
+   "spec": {
+    "seed": 132108,
+    "colors": {
+     "body": "#3e6b4e",
+     "umbrellaA": "#3c6ea5"
+    },
+    "opts": {
+     "pile": 2
+    }
+   },
+   "generator": "gen/environment.js#fruitCart@1"
+  },
+  {
+   "name": "fruit_cart__v03",
+   "base": "fruit_cart",
+   "id": "v03",
+   "file": "models/variants/fruit_cart__v03.voxel.json",
+   "vox": "models/variants/fruit_cart__v03.vox",
+   "sha256": "ed082dce1c1b4f7be8af5e467d724fcada0aefc3be42dd26993661651f0c1569",
+   "size": [
+    24,
+    23,
+    32
+   ],
+   "voxels": 1415,
+   "parts": [
+    "wheel_a_l",
+    "wheel_b_l",
+    "wheel_a_r",
+    "wheel_b_r"
+   ],
+   "anchors": [
+    "vendor_stand"
+   ],
+   "spec": {
+    "seed": 525106,
+    "colors": {
+     "body": "#3e6b4e"
+    },
+    "opts": {
+     "pile": 4
+    }
+   },
+   "generator": "gen/environment.js#fruitCart@1"
+  },
+  {
+   "name": "fruit_cart__v04",
+   "base": "fruit_cart",
+   "id": "v04",
+   "file": "models/variants/fruit_cart__v04.voxel.json",
+   "vox": "models/variants/fruit_cart__v04.vox",
+   "sha256": "bad096120a4ffb89986caabe535660611d6ea5cd0650cfae580f2ebe15864f74",
+   "size": [
+    24,
+    23,
+    32
+   ],
+   "voxels": 1366,
+   "parts": [
+    "wheel_a_l",
+    "wheel_b_l",
+    "wheel_a_r",
+    "wheel_b_r"
+   ],
+   "anchors": [
+    "vendor_stand"
+   ],
+   "spec": {
+    "seed": 803240,
+    "colors": {
+     "body": "#8e3a2e",
+     "umbrellaA": "#d97a2b"
+    },
+    "opts": {}
+   },
+   "generator": "gen/environment.js#fruitCart@1"
+  },
+  {
+   "name": "power_line__v01",
+   "base": "power_line",
+   "id": "v01",
+   "file": "models/variants/power_line__v01.voxel.json",
+   "vox": "models/variants/power_line__v01.vox",
+   "sha256": "c61316b35f4f8e61c16e155829474a752af1e1fbf4529dad6a853999c60ba54d",
+   "size": [
+    126,
+    2,
+    66
+   ],
+   "voxels": 654,
+   "parts": [],
+   "anchors": [],
+   "spec": {
+    "seed": 844340,
+    "colors": {},
+    "opts": {
+     "sag": 5,
+     "wires": 3
+    }
+   },
+   "generator": "gen/environment.js#powerLine@1"
+  },
+  {
+   "name": "power_line__v02",
+   "base": "power_line",
+   "id": "v02",
+   "file": "models/variants/power_line__v02.voxel.json",
+   "vox": "models/variants/power_line__v02.vox",
+   "sha256": "9c566a0ad092b777d99960f35701abe3ce7720bf7ceb8fc23e5e7c4ef035dc5e",
+   "size": [
+    126,
+    2,
+    66
+   ],
+   "voxels": 534,
+   "parts": [],
+   "anchors": [],
+   "spec": null,
+   "generator": "gen/environment.js#powerLine@1"
+  }
+ ]
+}
