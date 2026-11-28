@@ -43,7 +43,7 @@ const P = (x, y, z) => new THREE.Vector3(x, z, -y);          // world (x, y, z-u
 const [area, objs, lib, groundTex, heightBmp, packBuf] = await Promise.all([
   fetch(D + 'compiled.json').then(r => r.json()), fetch(D + 'objects.json').then(r => r.json()), fetch(D + 'library.json').then(r => r.json()),
   new THREE.TextureLoader().loadAsync(D + 'ground.jpg'), fetch(D + 'height.png').then(r => r.blob()).then(b => createImageBitmap(b, {colorSpaceConversion: 'none'})),
-  fetch(D + 'models.pack.json.gz').then(r => r.body)]);
+  fetch(D + 'models.pack.b64.txt').then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream())]);
 const pack = await new Response(packBuf.pipeThrough(new DecompressionStream('gzip'))).json();
 const hc = document.createElement('canvas'); hc.width = W; hc.height = H; const hx = hc.getContext('2d', {willReadFrequently: true}); hx.drawImage(heightBmp, 0, 0);
 const hd = hx.getImageData(0, 0, W, H).data;
