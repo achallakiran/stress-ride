@@ -2843,6 +2843,1986 @@
    "generator": "gen/environment.js#powerLine@1"
   }
  ],
+ "variantsExt": [
+  {
+   "name": "ext_bus__v01",
+   "base": "ext/bus",
+   "id": "v01",
+   "file": "models/variants/ext_bus__v01.voxel.json",
+   "sha256": "9cd79bb0a2b3ed6799f3a38883843beebcef35c94c55089c4e86327ea3b84acf",
+   "size": [
+    106,
+    24,
+    42
+   ],
+   "voxels": 76223,
+   "spec": {
+    "seed": 528244,
+    "colors": {
+     "body": "#6b2d8a",
+     "trim": "#fff3c4",
+     "accent": "#1f1f22"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bus__v02",
+   "base": "ext/bus",
+   "id": "v02",
+   "file": "models/variants/ext_bus__v02.voxel.json",
+   "sha256": "6ae6ad73a89aa5e93e9bfcf3c7cba1ab6bbead78a6170295728f1e0f3fb5496f",
+   "size": [
+    106,
+    24,
+    42
+   ],
+   "voxels": 76223,
+   "spec": {
+    "seed": 376264,
+    "colors": {
+     "body": "#6b2d8a",
+     "accent": "#2e7d4f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bus__v03",
+   "base": "ext/bus",
+   "id": "v03",
+   "file": "models/variants/ext_bus__v03.voxel.json",
+   "sha256": "f051a5c12e8c1932e2b54b82dcf919800b413a926d7332be417f18f2778be8f1",
+   "size": [
+    106,
+    24,
+    42
+   ],
+   "voxels": 76223,
+   "spec": {
+    "seed": 952446,
+    "colors": {
+     "body": "#2e7d4f",
+     "trim": "#fff3c4"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bus__v04",
+   "base": "ext/bus",
+   "id": "v04",
+   "file": "models/variants/ext_bus__v04.voxel.json",
+   "sha256": "0ca08c8b0aff66f30ab2478a83106e90cf3e56413eac7f0cd2d347081d4efca8",
+   "size": [
+    106,
+    24,
+    42
+   ],
+   "voxels": 76223,
+   "spec": {
+    "seed": 839709,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bus__v05",
+   "base": "ext/bus",
+   "id": "v05",
+   "file": "models/variants/ext_bus__v05.voxel.json",
+   "sha256": "2096d59990709a828a7dab72f98f9c3658c7a54498b4ddfd002a05afa0172070",
+   "size": [
+    106,
+    24,
+    42
+   ],
+   "voxels": 76223,
+   "spec": {
+    "seed": 2461,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bus__v06",
+   "base": "ext/bus",
+   "id": "v06",
+   "file": "models/variants/ext_bus__v06.voxel.json",
+   "sha256": "9e5fa54e57201fb41ecec582b2f36b39819590e3e75ad3c8524ba22e49ea8c31",
+   "size": [
+    106,
+    24,
+    42
+   ],
+   "voxels": 76223,
+   "spec": {
+    "seed": 698927,
+    "colors": {
+     "body": "#e8c23a",
+     "trim": "#d9d2c0",
+     "accent": "#2e7d4f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_truck__v01",
+   "base": "ext/truck",
+   "id": "v01",
+   "file": "models/variants/ext_truck__v01.voxel.json",
+   "sha256": "4e4fd38c5ecb13a197642f7d7cf4f9209c012b95227d5dc21e4da083a92ba0c8",
+   "size": [
+    86,
+    24,
+    40
+   ],
+   "voxels": 28014,
+   "spec": {
+    "seed": 586386,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#d9d2c0"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_truck__v02",
+   "base": "ext/truck",
+   "id": "v02",
+   "file": "models/variants/ext_truck__v02.voxel.json",
+   "sha256": "ebd1fed8d37e462b5ba16ff0ad736dac7f097dd8bb59806d0c9449c6220688cb",
+   "size": [
+    86,
+    24,
+    40
+   ],
+   "voxels": 28014,
+   "spec": {
+    "seed": 635281,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#e9e3d2"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_truck__v03",
+   "base": "ext/truck",
+   "id": "v03",
+   "file": "models/variants/ext_truck__v03.voxel.json",
+   "sha256": "461a48ad9b4cec4e1e3a8272fa977c9076cf3e66a427eab852a5cc98b329f9b5",
+   "size": [
+    86,
+    24,
+    40
+   ],
+   "voxels": 28014,
+   "spec": {
+    "seed": 512051,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#f2ead7",
+     "accent": "#2e7d4f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_truck__v04",
+   "base": "ext/truck",
+   "id": "v04",
+   "file": "models/variants/ext_truck__v04.voxel.json",
+   "sha256": "1b3a76e565adfc0fae55294b90e721355d4685182e2689261b0f1b58f545ca50",
+   "size": [
+    86,
+    24,
+    40
+   ],
+   "voxels": 28014,
+   "spec": {
+    "seed": 428254,
+    "colors": {
+     "body": "#2f5f8f",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_truck__v05",
+   "base": "ext/truck",
+   "id": "v05",
+   "file": "models/variants/ext_truck__v05.voxel.json",
+   "sha256": "f336171ebb2a2d66a47709812e315752e07e3e3860fcf531ba705be5f4c3b23f",
+   "size": [
+    86,
+    24,
+    40
+   ],
+   "voxels": 28014,
+   "spec": {
+    "seed": 473550,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#1f1f22"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_truck__v06",
+   "base": "ext/truck",
+   "id": "v06",
+   "file": "models/variants/ext_truck__v06.voxel.json",
+   "sha256": "e8eee98c09b6d0956085e00f2ec54ca962055b3213fba6432cdd843803a6181c",
+   "size": [
+    86,
+    24,
+    40
+   ],
+   "voxels": 28014,
+   "spec": {
+    "seed": 721489,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_water_tanker__v01",
+   "base": "ext/water_tanker",
+   "id": "v01",
+   "file": "models/variants/ext_water_tanker__v01.voxel.json",
+   "sha256": "898c1f430492230f329678771bb05427225cfcbf50dae75a842fbc0baed9dc53",
+   "size": [
+    86,
+    24,
+    36
+   ],
+   "voxels": 37322,
+   "spec": {
+    "seed": 866179,
+    "colors": {
+     "body": "#e9e3d2",
+     "trim": "#fff3c4"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_water_tanker__v02",
+   "base": "ext/water_tanker",
+   "id": "v02",
+   "file": "models/variants/ext_water_tanker__v02.voxel.json",
+   "sha256": "87776b39fb24b0e7dd4fcdd1cf1e85870247e589f4756c259d51a4051b6bc064",
+   "size": [
+    86,
+    24,
+    36
+   ],
+   "voxels": 37322,
+   "spec": {
+    "seed": 678810,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#d9d2c0"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_water_tanker__v03",
+   "base": "ext/water_tanker",
+   "id": "v03",
+   "file": "models/variants/ext_water_tanker__v03.voxel.json",
+   "sha256": "6b7c4063c11b72fa1eb8ed7aa0ad037531c3b56b9fccb400bc3ed60d66bddc7d",
+   "size": [
+    86,
+    24,
+    36
+   ],
+   "voxels": 37322,
+   "spec": {
+    "seed": 890775,
+    "colors": {
+     "trim": "#f2ead7",
+     "accent": "#2f5f8f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_water_tanker__v04",
+   "base": "ext/water_tanker",
+   "id": "v04",
+   "file": "models/variants/ext_water_tanker__v04.voxel.json",
+   "sha256": "aa59b27c4087a578273066c286fed77eed8d581736def6c3d6c117d9bcbeb275",
+   "size": [
+    86,
+    24,
+    36
+   ],
+   "voxels": 37322,
+   "spec": {
+    "seed": 531564,
+    "colors": {
+     "body": "#2e7d4f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_tractor_trolley__v01",
+   "base": "ext/tractor_trolley",
+   "id": "v01",
+   "file": "models/variants/ext_tractor_trolley__v01.voxel.json",
+   "sha256": "55daa1cf67baeda03bc479292117cd23c0cefb2e49d19ce5620a99e9d2c0fe98",
+   "size": [
+    92,
+    22,
+    38
+   ],
+   "voxels": 17011,
+   "spec": {
+    "seed": 220990,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#fff3c4",
+     "accent": "#1f1f22"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_tractor_trolley__v02",
+   "base": "ext/tractor_trolley",
+   "id": "v02",
+   "file": "models/variants/ext_tractor_trolley__v02.voxel.json",
+   "sha256": "d688b8ed45cf9c60ef32a991df84d796637350497155230918ac5172915127fb",
+   "size": [
+    92,
+    22,
+    38
+   ],
+   "voxels": 17011,
+   "spec": {
+    "seed": 222223,
+    "colors": {
+     "body": "#2e7d4f",
+     "trim": "#fff3c4"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_tractor_trolley__v03",
+   "base": "ext/tractor_trolley",
+   "id": "v03",
+   "file": "models/variants/ext_tractor_trolley__v03.voxel.json",
+   "sha256": "920c5cc6318af2b70853007976a40919dfb21242df2d525ebe024a2b77395b2f",
+   "size": [
+    92,
+    22,
+    38
+   ],
+   "voxels": 17011,
+   "spec": {
+    "seed": 590305,
+    "colors": {
+     "body": "#2f5f8f",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_tractor_trolley__v04",
+   "base": "ext/tractor_trolley",
+   "id": "v04",
+   "file": "models/variants/ext_tractor_trolley__v04.voxel.json",
+   "sha256": "3c3768b5d1c8343a211448c523397cc5ad0227a1c09524a3c8f09c7505c6fc37",
+   "size": [
+    92,
+    22,
+    38
+   ],
+   "voxels": 17011,
+   "spec": {
+    "seed": 30053,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#f2ead7"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_jeep__v01",
+   "base": "ext/jeep",
+   "id": "v01",
+   "file": "models/variants/ext_jeep__v01.voxel.json",
+   "sha256": "edc983513163fc7ec0b219866c89af23c07ee0e31487077fe7375a7b9a8b5a20",
+   "size": [
+    48,
+    22,
+    28
+   ],
+   "voxels": 8388,
+   "spec": {
+    "seed": 147964,
+    "colors": {
+     "body": "#e9e3d2",
+     "accent": "#d83030"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_jeep__v02",
+   "base": "ext/jeep",
+   "id": "v02",
+   "file": "models/variants/ext_jeep__v02.voxel.json",
+   "sha256": "2088a01fe06f5934f31d2491f3945ab6466fad9c5701f262719bcacbd3210bad",
+   "size": [
+    48,
+    22,
+    28
+   ],
+   "voxels": 8388,
+   "spec": {
+    "seed": 538432,
+    "colors": {
+     "trim": "#f2ead7",
+     "accent": "#2f5f8f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_jeep__v03",
+   "base": "ext/jeep",
+   "id": "v03",
+   "file": "models/variants/ext_jeep__v03.voxel.json",
+   "sha256": "cc87d8bc3455e55d747c4c3805af6bf2d45bcc3b588e561da02c85bd363e6f90",
+   "size": [
+    48,
+    22,
+    28
+   ],
+   "voxels": 8388,
+   "spec": {
+    "seed": 631498,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_jeep__v04",
+   "base": "ext/jeep",
+   "id": "v04",
+   "file": "models/variants/ext_jeep__v04.voxel.json",
+   "sha256": "d95b906d79bb7a587a3b6f2f8af25e74147f9727cce699398dc7c73b09383e8b",
+   "size": [
+    48,
+    22,
+    28
+   ],
+   "voxels": 8388,
+   "spec": {
+    "seed": 776309,
+    "colors": {
+     "body": "#b5382e",
+     "accent": "#1f1f22"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_jeep__v05",
+   "base": "ext/jeep",
+   "id": "v05",
+   "file": "models/variants/ext_jeep__v05.voxel.json",
+   "sha256": "13eae0c07827c154da854d09eef1b02a9093249771ecc39d65f9c3dee7d2ac41",
+   "size": [
+    48,
+    22,
+    28
+   ],
+   "voxels": 8388,
+   "spec": {
+    "seed": 389081,
+    "colors": {
+     "body": "#2f5f8f",
+     "trim": "#d9d2c0",
+     "accent": "#d83030"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_scooter__v01",
+   "base": "ext/scooter",
+   "id": "v01",
+   "file": "models/variants/ext_scooter__v01.voxel.json",
+   "sha256": "e1c562bf2eb9ba8b9bd03eeba9a68e9da486184f4e51cff6abadfb85c95b60c9",
+   "size": [
+    30,
+    8,
+    28
+   ],
+   "voxels": 1235,
+   "spec": {
+    "seed": 380269,
+    "colors": {
+     "body": "#2f6fb2",
+     "seat": "#2e3a4f",
+     "shirt": "#8b3a62",
+     "pants": "#3a3a40",
+     "skin": "#d1a580",
+     "hair": "#3a2a1e"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_scooter__v02",
+   "base": "ext/scooter",
+   "id": "v02",
+   "file": "models/variants/ext_scooter__v02.voxel.json",
+   "sha256": "fb985d92f8a60e16163cb598dc627f487b0224e53fdd516ec2766ea74b1fcb95",
+   "size": [
+    30,
+    8,
+    28
+   ],
+   "voxels": 1235,
+   "spec": {
+    "seed": 102388,
+    "colors": {
+     "body": "#8a8e94",
+     "seat": "#3c5a3a",
+     "pants": "#3a3a40",
+     "helmet": "#e8c23a",
+     "hair": "#2a2118"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_scooter__v03",
+   "base": "ext/scooter",
+   "id": "v03",
+   "file": "models/variants/ext_scooter__v03.voxel.json",
+   "sha256": "7f3ba17b3eeec5ab842783c49baf0d9e5d9beb60a23c692bd8c7adcf71b35298",
+   "size": [
+    30,
+    8,
+    28
+   ],
+   "voxels": 1235,
+   "spec": {
+    "seed": 28346,
+    "colors": {
+     "body": "#2e7d4f",
+     "shirt": "#8b3a62",
+     "pants": "#3a3a40",
+     "skin": "#b67e57",
+     "helmet": "#f5f0e6",
+     "hair": "#3a2a1e"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_scooter__v04",
+   "base": "ext/scooter",
+   "id": "v04",
+   "file": "models/variants/ext_scooter__v04.voxel.json",
+   "sha256": "a817383737c0b656f1f9c76240a9118a231ef2020b82da6094f0ea955c27154d",
+   "size": [
+    30,
+    8,
+    28
+   ],
+   "voxels": 1235,
+   "spec": {
+    "seed": 930218,
+    "colors": {
+     "body": "#e2531f",
+     "seat": "#3c5a3a",
+     "skin": "#d1a580",
+     "hair": "#6a6a6a"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_scooter__v05",
+   "base": "ext/scooter",
+   "id": "v05",
+   "file": "models/variants/ext_scooter__v05.voxel.json",
+   "sha256": "49b8a23f9ff21ee7f8113b688fe30f5f5d17469e3fa9f81606e2c3973489a23e",
+   "size": [
+    30,
+    8,
+    28
+   ],
+   "voxels": 1235,
+   "spec": {
+    "seed": 26517,
+    "colors": {
+     "body": "#e2531f",
+     "shirt": "#c9a227",
+     "pants": "#5a4636",
+     "skin": "#c99a74",
+     "helmet": "#f5f0e6",
+     "hair": "#2a2118"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_scooter__v06",
+   "base": "ext/scooter",
+   "id": "v06",
+   "file": "models/variants/ext_scooter__v06.voxel.json",
+   "sha256": "529473f0a87bd325f681d40987973b1c06b50b18770c10c844477c2476d7e53a",
+   "size": [
+    30,
+    8,
+    28
+   ],
+   "voxels": 1235,
+   "spec": {
+    "seed": 881427,
+    "colors": {
+     "body": "#2f6fb2",
+     "seat": "#2e3a4f",
+     "shirt": "#2e5e8c",
+     "skin": "#b67e57",
+     "helmet": "#1f1f22",
+     "hair": "#6a6a6a"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_cruiser_bike__v01",
+   "base": "ext/cruiser_bike",
+   "id": "v01",
+   "file": "models/variants/ext_cruiser_bike__v01.voxel.json",
+   "sha256": "37d3f92c8bae0ca648058d4becdbee542bb6398e4bb1fdecd8707465cc019902",
+   "size": [
+    36,
+    8,
+    30
+   ],
+   "voxels": 1625,
+   "spec": {
+    "seed": 405444,
+    "colors": {
+     "tank": "#e2531f",
+     "fender": "#8a8e94",
+     "shirt": "#2e5e8c",
+     "skin": "#7a4a32",
+     "helmet": "#f5f0e6",
+     "hair": "#2a2118"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_cruiser_bike__v02",
+   "base": "ext/cruiser_bike",
+   "id": "v02",
+   "file": "models/variants/ext_cruiser_bike__v02.voxel.json",
+   "sha256": "81352dfed7e7fca5a1d08e480932185a752d2a25ca74fa7747a350860a43580b",
+   "size": [
+    36,
+    8,
+    30
+   ],
+   "voxels": 1625,
+   "spec": {
+    "seed": 620989,
+    "colors": {
+     "tank": "#2f6fb2",
+     "fender": "#e2531f",
+     "shirt": "#2e5e8c",
+     "skin": "#7a4a32",
+     "hair": "#2a2118"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_cruiser_bike__v03",
+   "base": "ext/cruiser_bike",
+   "id": "v03",
+   "file": "models/variants/ext_cruiser_bike__v03.voxel.json",
+   "sha256": "0bec6b767dd18c87e7068bc5b6b45a4ab58d1cf26f617e81ae70ef434b486163",
+   "size": [
+    36,
+    8,
+    30
+   ],
+   "voxels": 1625,
+   "spec": {
+    "seed": 33135,
+    "colors": {
+     "tank": "#8a8e94",
+     "fender": "#b0302b",
+     "pants": "#3a3a40",
+     "skin": "#d1a580",
+     "helmet": "#2f6fb2",
+     "hair": "#8a8a8a"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_cruiser_bike__v04",
+   "base": "ext/cruiser_bike",
+   "id": "v04",
+   "file": "models/variants/ext_cruiser_bike__v04.voxel.json",
+   "sha256": "5f0295ab7972a71f0628e6dcf9230280193d8532845b0d8b3406d8c137e4474f",
+   "size": [
+    36,
+    8,
+    30
+   ],
+   "voxels": 1625,
+   "spec": {
+    "seed": 983437,
+    "colors": {
+     "tank": "#2e7d4f",
+     "fender": "#2f6fb2",
+     "shirt": "#2e5e8c",
+     "pants": "#5a4636",
+     "skin": "#a8704e",
+     "helmet": "#e8c23a",
+     "hair": "#2a2118"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_cruiser_bike__v05",
+   "base": "ext/cruiser_bike",
+   "id": "v05",
+   "file": "models/variants/ext_cruiser_bike__v05.voxel.json",
+   "sha256": "5015b9cb548b97662cbd7875d56e133293af20604d20750eaedc8992a2917418",
+   "size": [
+    36,
+    8,
+    30
+   ],
+   "voxels": 1625,
+   "spec": {
+    "seed": 307994,
+    "colors": {
+     "tank": "#8a8e94",
+     "shirt": "#6b8f4a",
+     "skin": "#8d5a3b",
+     "helmet": "#f5f0e6",
+     "hair": "#6a6a6a"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bicycle__v01",
+   "base": "ext/bicycle",
+   "id": "v01",
+   "file": "models/variants/ext_bicycle__v01.voxel.json",
+   "sha256": "35440ae9a7a8c1911e4a39aef9c1fb07008353bd5bceaca533abb8246eee9950",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 363,
+   "spec": {
+    "seed": 38569,
+    "colors": {
+     "frame": "#e2531f",
+     "shirt": "#b84a2e",
+     "pants": "#4a4030",
+     "skin": "#7a4a32",
+     "hair": "#2a2118"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bicycle__v02",
+   "base": "ext/bicycle",
+   "id": "v02",
+   "file": "models/variants/ext_bicycle__v02.voxel.json",
+   "sha256": "363b5ab1496d16435cb8201a2a98b70d067f6aef98ca0c1659b572113cb785cb",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 363,
+   "spec": {
+    "seed": 751631,
+    "colors": {
+     "shirt": "#6b8f4a",
+     "hair": "#3a2a1e"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bicycle__v03",
+   "base": "ext/bicycle",
+   "id": "v03",
+   "file": "models/variants/ext_bicycle__v03.voxel.json",
+   "sha256": "cfb7bba60531533adab5f9635049067c4249a081675a27199d26d15371ac6d43",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 363,
+   "spec": {
+    "seed": 404159,
+    "colors": {
+     "frame": "#1f1f22",
+     "shirt": "#d9d2c0",
+     "pants": "#4a4030",
+     "skin": "#8d5a3b",
+     "hair": "#3a2a1e"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bicycle__v04",
+   "base": "ext/bicycle",
+   "id": "v04",
+   "file": "models/variants/ext_bicycle__v04.voxel.json",
+   "sha256": "e91c185fbd57f893f42110a1f5d932c1fea8ac0ac6390b10572dc659c286f590",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 363,
+   "spec": {
+    "seed": 37176,
+    "colors": {
+     "frame": "#b0302b",
+     "shirt": "#d9d2c0",
+     "pants": "#3a3a40",
+     "skin": "#c99a74",
+     "hair": "#3a2a1e"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_bicycle__v05",
+   "base": "ext/bicycle",
+   "id": "v05",
+   "file": "models/variants/ext_bicycle__v05.voxel.json",
+   "sha256": "6a56b131270e699594dab24a2a1245c0f3d853c05041a9a01de7ed41e43773aa",
+   "size": [
+    28,
+    6,
+    26
+   ],
+   "voxels": 363,
+   "spec": {
+    "seed": 576238,
+    "colors": {
+     "shirt": "#d9d2c0",
+     "pants": "#5a4636",
+     "skin": "#d1a580"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_cow_standing__v01",
+   "base": "ext/cow_standing",
+   "id": "v01",
+   "file": "models/variants/ext_cow_standing__v01.voxel.json",
+   "sha256": "989dfda5a0e71310329f95d3d3d6602ce15bc2c46f5550a9002f260cbd129771",
+   "size": [
+    34,
+    12,
+    26
+   ],
+   "voxels": 1921,
+   "spec": {
+    "seed": 656612,
+    "colors": {
+     "coat": "#d9c7a0",
+     "patch": "#2a2118"
+    },
+    "opts": {
+     "patches": 0
+    }
+   }
+  },
+  {
+   "name": "ext_cow_standing__v02",
+   "base": "ext/cow_standing",
+   "id": "v02",
+   "file": "models/variants/ext_cow_standing__v02.voxel.json",
+   "sha256": "dcc29221cf9ef6bf1ba01fbe64745072974a7982c565c8d471c8fefcd18ebff5",
+   "size": [
+    34,
+    12,
+    26
+   ],
+   "voxels": 1921,
+   "spec": {
+    "seed": 942182,
+    "colors": {
+     "coat": "#d9c7a0",
+     "patch": "#a8703e"
+    },
+    "opts": {
+     "patches": 0.2
+    }
+   }
+  },
+  {
+   "name": "ext_cow_standing__v03",
+   "base": "ext/cow_standing",
+   "id": "v03",
+   "file": "models/variants/ext_cow_standing__v03.voxel.json",
+   "sha256": "28a17eac55bede4003b401bc8dbdbe0dc58010ddd6a3fac56c6c2dc3bb2b1721",
+   "size": [
+    34,
+    12,
+    26
+   ],
+   "voxels": 1837,
+   "spec": {
+    "seed": 585234,
+    "colors": {
+     "coat": "#d9c7a0",
+     "patch": "#8a8a86"
+    },
+    "opts": {
+     "patches": 0.4,
+     "humped": false
+    }
+   }
+  },
+  {
+   "name": "ext_cow_standing__v04",
+   "base": "ext/cow_standing",
+   "id": "v04",
+   "file": "models/variants/ext_cow_standing__v04.voxel.json",
+   "sha256": "4fd07d4c139079619880e74afce399e9ca07efc134e473586703aaa222d0deab",
+   "size": [
+    34,
+    12,
+    26
+   ],
+   "voxels": 1837,
+   "spec": {
+    "seed": 485480,
+    "colors": {
+     "patch": "#2a2118"
+    },
+    "opts": {
+     "patches": 0.6,
+     "humped": false
+    }
+   }
+  },
+  {
+   "name": "ext_cow_standing__v05",
+   "base": "ext/cow_standing",
+   "id": "v05",
+   "file": "models/variants/ext_cow_standing__v05.voxel.json",
+   "sha256": "d7d028d9dbdbfe5a79337ed8183b1b19af3f8bcac17636472caab5efbaad2691",
+   "size": [
+    34,
+    12,
+    26
+   ],
+   "voxels": 1921,
+   "spec": {
+    "seed": 206907,
+    "colors": {},
+    "opts": {
+     "patches": 0.4
+    }
+   }
+  },
+  {
+   "name": "ext_cow_resting__v01",
+   "base": "ext/cow_resting",
+   "id": "v01",
+   "file": "models/variants/ext_cow_resting__v01.voxel.json",
+   "sha256": "09e7d9febbe6366c1b48bb5d10715f9d76281d81b595108936f520a918cf3ae9",
+   "size": [
+    32,
+    14,
+    17
+   ],
+   "voxels": 2521,
+   "spec": {
+    "seed": 12628,
+    "colors": {
+     "patch": "#8a8a86"
+    },
+    "opts": {
+     "patches": 0
+    }
+   }
+  },
+  {
+   "name": "ext_cow_resting__v02",
+   "base": "ext/cow_resting",
+   "id": "v02",
+   "file": "models/variants/ext_cow_resting__v02.voxel.json",
+   "sha256": "64b7f9c375e895df507955c049fea58f086350dab39a1fd3a8ae5c53b0bdfd3b",
+   "size": [
+    32,
+    14,
+    17
+   ],
+   "voxels": 2521,
+   "spec": {
+    "seed": 139033,
+    "colors": {
+     "coat": "#b0b0aa",
+     "patch": "#8a8a86"
+    },
+    "opts": {
+     "patches": 0.6
+    }
+   }
+  },
+  {
+   "name": "ext_cow_resting__v03",
+   "base": "ext/cow_resting",
+   "id": "v03",
+   "file": "models/variants/ext_cow_resting__v03.voxel.json",
+   "sha256": "4d835c60a520d8e11ef897619c0a2f83e05d8c4d2a4fabcf93416b882f64daaa",
+   "size": [
+    32,
+    14,
+    17
+   ],
+   "voxels": 2521,
+   "spec": {
+    "seed": 500007,
+    "colors": {
+     "coat": "#b0b0aa"
+    },
+    "opts": {
+     "patches": 0
+    }
+   }
+  },
+  {
+   "name": "ext_cow_resting__v04",
+   "base": "ext/cow_resting",
+   "id": "v04",
+   "file": "models/variants/ext_cow_resting__v04.voxel.json",
+   "sha256": "d2aaf3bfa768ea2dfc47df9b8b8a5ecf159179dffb9b778ef1df93edf55a74e2",
+   "size": [
+    32,
+    14,
+    17
+   ],
+   "voxels": 2521,
+   "spec": {
+    "seed": 268605,
+    "colors": {
+     "coat": "#c79a62",
+     "patch": "#2a2118"
+    },
+    "opts": {
+     "patches": 0.6
+    }
+   }
+  },
+  {
+   "name": "ext_dog_standing__v01",
+   "base": "ext/dog_standing",
+   "id": "v01",
+   "file": "models/variants/ext_dog_standing__v01.voxel.json",
+   "sha256": "b67e52a9afb7b90659f17cfc729c104cf78f425bd09b1415abb435aaac3403f4",
+   "size": [
+    20,
+    6,
+    13
+   ],
+   "voxels": 337,
+   "spec": {
+    "seed": 647462,
+    "colors": {
+     "coat": "#8a6a44",
+     "ear": "#534029",
+     "tail": "#7f623f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_dog_standing__v02",
+   "base": "ext/dog_standing",
+   "id": "v02",
+   "file": "models/variants/ext_dog_standing__v02.voxel.json",
+   "sha256": "0f329517e66411b309a3e140e69b1395aedad6a80811b83c7b8c337a43dd1589",
+   "size": [
+    20,
+    6,
+    13
+   ],
+   "voxels": 337,
+   "spec": {
+    "seed": 333829,
+    "colors": {
+     "coat": "#b0b0aa",
+     "ear": "#6a6a66",
+     "tail": "#a2a29c"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_dog_standing__v03",
+   "base": "ext/dog_standing",
+   "id": "v03",
+   "file": "models/variants/ext_dog_standing__v03.voxel.json",
+   "sha256": "b9ed9e919d61b258002b7ca6e62205dcb829e3cfcb0324202589d8b4cd458413",
+   "size": [
+    20,
+    6,
+    13
+   ],
+   "voxels": 337,
+   "spec": {
+    "seed": 619393,
+    "colors": {
+     "coat": "#b0b0aa",
+     "ear": "#6a6a66",
+     "tail": "#a2a29c"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_dog_standing__v04",
+   "base": "ext/dog_standing",
+   "id": "v04",
+   "file": "models/variants/ext_dog_standing__v04.voxel.json",
+   "sha256": "da4138757337a310e3367f9e0309e010fe2081f46d38173533a0dc4d7aba4d40",
+   "size": [
+    20,
+    6,
+    13
+   ],
+   "voxels": 337,
+   "spec": {
+    "seed": 897717,
+    "colors": {
+     "coat": "#1e1713",
+     "ear": "#120e0b",
+     "tail": "#1c1511"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_dog_standing__v05",
+   "base": "ext/dog_standing",
+   "id": "v05",
+   "file": "models/variants/ext_dog_standing__v05.voxel.json",
+   "sha256": "345f52f8fc0738f0b86ad66135a1d3f4ea14cec4958a05cb102c747319aafc56",
+   "size": [
+    20,
+    6,
+    13
+   ],
+   "voxels": 337,
+   "spec": {
+    "seed": 507235,
+    "colors": {
+     "ear": "#775c3b",
+     "tail": "#b78e5a"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_child_boy__v01",
+   "base": "ext/child_boy",
+   "id": "v01",
+   "file": "models/variants/ext_child_boy__v01.voxel.json",
+   "sha256": "344356f8bc2f5c98805afd85a2ef2a74275f94787028815df6d2c554cbadba4e",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 222,
+   "spec": {
+    "seed": 918604,
+    "colors": {
+     "shirt": "#d83030",
+     "bottom": "#4a4030",
+     "skin": "#7a4a32",
+     "hair": "#6a6a6a"
+    },
+    "opts": {
+     "bag": true
+    }
+   }
+  },
+  {
+   "name": "ext_child_boy__v02",
+   "base": "ext/child_boy",
+   "id": "v02",
+   "file": "models/variants/ext_child_boy__v02.voxel.json",
+   "sha256": "a1ef1d33ca62164e8eb3f253f0e31b5e7f20e6bb2e08f0451a46480a41fe97ce",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 221,
+   "spec": {
+    "seed": 856421,
+    "colors": {
+     "shirt": "#d97a2b",
+     "bottom": "#2a3550",
+     "skin": "#c99a74",
+     "hair": "#3a2a1e"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_child_boy__v03",
+   "base": "ext/child_boy",
+   "id": "v03",
+   "file": "models/variants/ext_child_boy__v03.voxel.json",
+   "sha256": "bd65d0bc4174455c7d75d894bb1fcaf4178f9a45bb29b151517814ecde69fd54",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 222,
+   "spec": {
+    "seed": 731063,
+    "colors": {
+     "shirt": "#e8c23a",
+     "bottom": "#2a3550",
+     "skin": "#a8704e"
+    },
+    "opts": {
+     "bag": true
+    }
+   }
+  },
+  {
+   "name": "ext_child_boy__v04",
+   "base": "ext/child_boy",
+   "id": "v04",
+   "file": "models/variants/ext_child_boy__v04.voxel.json",
+   "sha256": "3a9ddf9fc16fd0b4476af3c30ce91990469e39903ad029715448d3693b45cbdf",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 221,
+   "spec": {
+    "seed": 936500,
+    "colors": {
+     "bottom": "#6b2d8a",
+     "hair": "#3a2a1e"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_child_girl__v01",
+   "base": "ext/child_girl",
+   "id": "v01",
+   "file": "models/variants/ext_child_girl__v01.voxel.json",
+   "sha256": "7c5b9acbbf459e6d26d15b1e91d996f0cd119286915b4c6aa9430841663d846e",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 238,
+   "spec": {
+    "seed": 75040,
+    "colors": {
+     "shirt": "#d83030",
+     "bottom": "#3a3a40",
+     "skin": "#8d5a3b",
+     "hair": "#8a8a8a",
+     "ribbon": "#e8c23a"
+    },
+    "opts": {
+     "pigtails": true
+    }
+   }
+  },
+  {
+   "name": "ext_child_girl__v02",
+   "base": "ext/child_girl",
+   "id": "v02",
+   "file": "models/variants/ext_child_girl__v02.voxel.json",
+   "sha256": "471abe5a14a0321ece4fbbe63cc400f732e7843046c2052c456686272ac13af1",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 238,
+   "spec": {
+    "seed": 378203,
+    "colors": {
+     "shirt": "#d97a2b",
+     "bottom": "#2e7d79",
+     "skin": "#7a4a32",
+     "hair": "#2a2118",
+     "ribbon": "#e8c23a"
+    },
+    "opts": {
+     "bag": true,
+     "pigtails": true
+    }
+   }
+  },
+  {
+   "name": "ext_child_girl__v03",
+   "base": "ext/child_girl",
+   "id": "v03",
+   "file": "models/variants/ext_child_girl__v03.voxel.json",
+   "sha256": "24b5dba8b492235360aa020c2816f01c71b2ca3f74cc8c82a0a94ccef2d6835c",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 230,
+   "spec": {
+    "seed": 470566,
+    "colors": {
+     "shirt": "#2e7d79",
+     "bottom": "#3a3a40",
+     "skin": "#c99a74",
+     "hair": "#3a2a1e",
+     "ribbon": "#e8c23a"
+    },
+    "opts": {
+     "bag": true
+    }
+   }
+  },
+  {
+   "name": "ext_child_girl__v04",
+   "base": "ext/child_girl",
+   "id": "v04",
+   "file": "models/variants/ext_child_girl__v04.voxel.json",
+   "sha256": "70070a1f2d5a1e810a5311059383cb88adf083336b61ca235cc26f8e9d07fa1f",
+   "size": [
+    5,
+    7,
+    15
+   ],
+   "voxels": 238,
+   "spec": {
+    "seed": 340739,
+    "colors": {
+     "shirt": "#e8c23a",
+     "bottom": "#2a3550",
+     "skin": "#d1a580",
+     "hair": "#2a2118",
+     "ribbon": "#2f7d4f"
+    },
+    "opts": {
+     "bag": true,
+     "pigtails": true
+    }
+   }
+  },
+  {
+   "name": "ext_vendor_woman__v01",
+   "base": "ext/vendor_woman",
+   "id": "v01",
+   "file": "models/variants/ext_vendor_woman__v01.voxel.json",
+   "sha256": "f818dbea14ab17cf380607b6b9bd5e26358a966ff0358e79b50f3c109be8b725",
+   "size": [
+    5,
+    9,
+    25
+   ],
+   "voxels": 408,
+   "spec": {
+    "seed": 197343,
+    "colors": {
+     "shirt": "#c23b6f",
+     "pants": "#3a3a40",
+     "skin": "#7a4a32"
+    },
+    "opts": {
+     "height": 1,
+     "hairStyle": "bun"
+    }
+   }
+  },
+  {
+   "name": "ext_vendor_woman__v02",
+   "base": "ext/vendor_woman",
+   "id": "v02",
+   "file": "models/variants/ext_vendor_woman__v02.voxel.json",
+   "sha256": "b54447807750cce0f7a3c519a819366ae6f04821e5b5b2150d67e5301ca8f61a",
+   "size": [
+    5,
+    9,
+    23
+   ],
+   "voxels": 404,
+   "spec": {
+    "seed": 70267,
+    "colors": {
+     "pants": "#3a4258",
+     "skin": "#b67e57"
+    },
+    "opts": {
+     "height": -1,
+     "bag": "satchel",
+     "border": true
+    }
+   }
+  },
+  {
+   "name": "ext_vendor_woman__v03",
+   "base": "ext/vendor_woman",
+   "id": "v03",
+   "file": "models/variants/ext_vendor_woman__v03.voxel.json",
+   "sha256": "fc24905634a009abff8b706d355713a72443acfa06810ca7625663a0d9cc45d9",
+   "size": [
+    5,
+    9,
+    23
+   ],
+   "voxels": 372,
+   "spec": {
+    "seed": 970766,
+    "colors": {
+     "shirt": "#2f5f8f",
+     "pants": "#3a4258",
+     "skin": "#c99a74"
+    },
+    "opts": {
+     "height": -1,
+     "border": true
+    }
+   }
+  },
+  {
+   "name": "ext_vendor_woman__v04",
+   "base": "ext/vendor_woman",
+   "id": "v04",
+   "file": "models/variants/ext_vendor_woman__v04.voxel.json",
+   "sha256": "150448894e9c95d1056f06c22cd67c02e4bca4fc14b6668e43a36931a423632f",
+   "size": [
+    5,
+    9,
+    25
+   ],
+   "voxels": 402,
+   "spec": {
+    "seed": 181093,
+    "colors": {
+     "shirt": "#2e7d79",
+     "pants": "#2a3550",
+     "skin": "#b67e57",
+     "hair": "#6a6a6a"
+    },
+    "opts": {
+     "height": 1
+    }
+   }
+  },
+  {
+   "name": "ext_veg_cart__v01",
+   "base": "ext/veg_cart",
+   "id": "v01",
+   "file": "models/variants/ext_veg_cart__v01.voxel.json",
+   "sha256": "c3f6e606da0a396ffa1d754fe8e5acb27fd01cba99c0341728bb1147291f60a7",
+   "size": [
+    40,
+    20,
+    36
+   ],
+   "voxels": 2465,
+   "spec": {
+    "seed": 359991,
+    "colors": {
+     "tarp": "#8b3a62",
+     "wood": "#8a6a44",
+     "tarp2": "#e9e3d2"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_veg_cart__v02",
+   "base": "ext/veg_cart",
+   "id": "v02",
+   "file": "models/variants/ext_veg_cart__v02.voxel.json",
+   "sha256": "d853f3212fa0ce2fe4f090afe7921d52b5c0ff1d580aa630fbc86c5d4db13c6a",
+   "size": [
+    40,
+    20,
+    36
+   ],
+   "voxels": 2465,
+   "spec": {
+    "seed": 251755,
+    "colors": {
+     "tarp": "#c23b2e",
+     "wood": "#8a6a44",
+     "tarp2": "#e9e3d2"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_veg_cart__v03",
+   "base": "ext/veg_cart",
+   "id": "v03",
+   "file": "models/variants/ext_veg_cart__v03.voxel.json",
+   "sha256": "0c31c18ae75494dc6cc3c1787889f276a160affe274a90715b31a912ffa035ce",
+   "size": [
+    40,
+    20,
+    36
+   ],
+   "voxels": 2465,
+   "spec": {
+    "seed": 76626,
+    "colors": {
+     "tarp": "#2f7d4f",
+     "tarp2": "#e9e3d2"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_veg_cart__v04",
+   "base": "ext/veg_cart",
+   "id": "v04",
+   "file": "models/variants/ext_veg_cart__v04.voxel.json",
+   "sha256": "b4aa063d84c9f88c9aa73143355849f7b69b15f722186da68fbbe33e0382528a",
+   "size": [
+    40,
+    20,
+    36
+   ],
+   "voxels": 2465,
+   "spec": {
+    "seed": 8220,
+    "colors": {
+     "tarp": "#e8c23a",
+     "wood": "#8a6a44",
+     "tarp2": "#fff3c4"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_flower_stall__v01",
+   "base": "ext/flower_stall",
+   "id": "v01",
+   "file": "models/variants/ext_flower_stall__v01.voxel.json",
+   "sha256": "b7f5fdb76146409d9c08addebc87a4cf29a1efe6df0e860a7eebaf3faf6ff79d",
+   "size": [
+    38,
+    20,
+    36
+   ],
+   "voxels": 6644,
+   "spec": {
+    "seed": 730635,
+    "colors": {
+     "tarp": "#8b3a62",
+     "wood": "#6b4a2f",
+     "tarp2": "#fff3c4"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_flower_stall__v02",
+   "base": "ext/flower_stall",
+   "id": "v02",
+   "file": "models/variants/ext_flower_stall__v02.voxel.json",
+   "sha256": "f4721dcf5078a05e741d29f47258c64015f8a83ec60af7fa66c7b78cd0bf6b35",
+   "size": [
+    38,
+    20,
+    36
+   ],
+   "voxels": 6644,
+   "spec": {
+    "seed": 384456,
+    "colors": {
+     "tarp": "#8b3a62",
+     "wood": "#8a6a44"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_flower_stall__v03",
+   "base": "ext/flower_stall",
+   "id": "v03",
+   "file": "models/variants/ext_flower_stall__v03.voxel.json",
+   "sha256": "66e7bbdd4239e92dc903f2efc7a806d99f84c955c6303e0c0a0724153b0315f3",
+   "size": [
+    38,
+    20,
+    36
+   ],
+   "voxels": 6644,
+   "spec": {
+    "seed": 796606,
+    "colors": {
+     "tarp": "#c23b2e",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_flower_stall__v04",
+   "base": "ext/flower_stall",
+   "id": "v04",
+   "file": "models/variants/ext_flower_stall__v04.voxel.json",
+   "sha256": "9135ad056b334348e4f593fed1e2a3da482b7033d60a2c8d5c38eb5f51842167",
+   "size": [
+    38,
+    20,
+    36
+   ],
+   "voxels": 6644,
+   "spec": {
+    "seed": 548556,
+    "colors": {
+     "tarp": "#c23b2e",
+     "wood": "#6b4a2f",
+     "tarp2": "#e9e3d2"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_samosa_stall__v01",
+   "base": "ext/samosa_stall",
+   "id": "v01",
+   "file": "models/variants/ext_samosa_stall__v01.voxel.json",
+   "sha256": "00d872bb2adb4fe4b48eb2ed01513cad9267521f3e585bbc598dee03c9050977",
+   "size": [
+    38,
+    22,
+    38
+   ],
+   "voxels": 7840,
+   "spec": {
+    "seed": 125080,
+    "colors": {
+     "tarp": "#2f6fb2",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_samosa_stall__v02",
+   "base": "ext/samosa_stall",
+   "id": "v02",
+   "file": "models/variants/ext_samosa_stall__v02.voxel.json",
+   "sha256": "3727543a1c4e16d040ab3e23fb2f952c619655c21588783289d9ceb14b74c697",
+   "size": [
+    38,
+    22,
+    38
+   ],
+   "voxels": 7840,
+   "spec": {
+    "seed": 248196,
+    "colors": {
+     "tarp": "#2f7d4f",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_samosa_stall__v03",
+   "base": "ext/samosa_stall",
+   "id": "v03",
+   "file": "models/variants/ext_samosa_stall__v03.voxel.json",
+   "sha256": "d2541e69a10d43298bb12c10c153860f48c51d359a06c04b24d9feef25acc65d",
+   "size": [
+    38,
+    22,
+    38
+   ],
+   "voxels": 7840,
+   "spec": {
+    "seed": 725149,
+    "colors": {
+     "wood": "#6b4a2f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_samosa_stall__v04",
+   "base": "ext/samosa_stall",
+   "id": "v04",
+   "file": "models/variants/ext_samosa_stall__v04.voxel.json",
+   "sha256": "05c03e12a2799871ba8280220a53b477492f40d0b397d7265d82324278514c5e",
+   "size": [
+    38,
+    22,
+    38
+   ],
+   "voxels": 7840,
+   "spec": {
+    "seed": 343696,
+    "colors": {
+     "tarp": "#2f7d4f",
+     "wood": "#6b4a2f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_chai_stall__v01",
+   "base": "ext/chai_stall",
+   "id": "v01",
+   "file": "models/variants/ext_chai_stall__v01.voxel.json",
+   "sha256": "ef6b08dc949411d3256e46f02609cc0078f804439dbeb7d639dba454b2a7961a",
+   "size": [
+    38,
+    22,
+    36
+   ],
+   "voxels": 6672,
+   "spec": {
+    "seed": 355673,
+    "colors": {
+     "tarp": "#e8c23a",
+     "wood": "#5a4636",
+     "tarp2": "#fff3c4"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_chai_stall__v02",
+   "base": "ext/chai_stall",
+   "id": "v02",
+   "file": "models/variants/ext_chai_stall__v02.voxel.json",
+   "sha256": "f08e37aaed73cd202609bf63f064ff787fdd163b758614bc8794b61edfd93353",
+   "size": [
+    38,
+    22,
+    36
+   ],
+   "voxels": 6672,
+   "spec": {
+    "seed": 430151,
+    "colors": {
+     "tarp": "#e8c23a",
+     "wood": "#6b4a2f"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_chai_stall__v03",
+   "base": "ext/chai_stall",
+   "id": "v03",
+   "file": "models/variants/ext_chai_stall__v03.voxel.json",
+   "sha256": "80a9721f9984d0f39fe5c0b1e109cba0d1791e9b51c9ff9ada85d30c1195b74a",
+   "size": [
+    38,
+    22,
+    36
+   ],
+   "voxels": 6672,
+   "spec": {
+    "seed": 189288,
+    "colors": {},
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_chai_stall__v04",
+   "base": "ext/chai_stall",
+   "id": "v04",
+   "file": "models/variants/ext_chai_stall__v04.voxel.json",
+   "sha256": "468b20a56c71b242a05ff1ad9d6467eebea204558e921afcbf863a05bb26b24c",
+   "size": [
+    38,
+    22,
+    36
+   ],
+   "voxels": 6672,
+   "spec": {
+    "seed": 890625,
+    "colors": {
+     "tarp": "#c23b2e",
+     "tarp2": "#fff3c4"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_panipuri_cart__v01",
+   "base": "ext/panipuri_cart",
+   "id": "v01",
+   "file": "models/variants/ext_panipuri_cart__v01.voxel.json",
+   "sha256": "2ee248ccae0555c7041782e20d285eb5ace392cc2cf5f28af53aa5f697add457",
+   "size": [
+    32,
+    20,
+    34
+   ],
+   "voxels": 3932,
+   "spec": {
+    "seed": 449751,
+    "colors": {
+     "tarp": "#d97a2b",
+     "wood": "#5a4636",
+     "tarp2": "#e9e3d2"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_panipuri_cart__v02",
+   "base": "ext/panipuri_cart",
+   "id": "v02",
+   "file": "models/variants/ext_panipuri_cart__v02.voxel.json",
+   "sha256": "0873ecd7cf5bbaa307c08b1c0a6427220488350f47a48fe36170b8af8aee08b7",
+   "size": [
+    32,
+    20,
+    34
+   ],
+   "voxels": 3932,
+   "spec": {
+    "seed": 768737,
+    "colors": {
+     "tarp": "#e8c23a",
+     "wood": "#5a4636",
+     "tarp2": "#fff3c4"
+    },
+    "opts": {}
+   }
+  },
+  {
+   "name": "ext_panipuri_cart__v03",
+   "base": "ext/panipuri_cart",
+   "id": "v03",
+   "file": "models/variants/ext_panipuri_cart__v03.voxel.json",
+   "sha256": "138fd4a6244238fecb625fb5e5b99c7bf9e937c95b7483399c6541c40a094468",
+   "size": [
+    32,
+    20,
+    34
+   ],
+   "voxels": 3932,
+   "spec": {
+    "seed": 896242,
+    "colors": {
+     "tarp": "#2f6fb2",
+     "wood": "#6b4a2f",
+     "tarp2": "#e9e3d2"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "name": "ext_panipuri_cart__v04",
+   "base": "ext/panipuri_cart",
+   "id": "v04",
+   "file": "models/variants/ext_panipuri_cart__v04.voxel.json",
+   "sha256": "2fac5de69f436f3efe563af4abbf21ab6f323b630b14cc2827e48a796e7884b5",
+   "size": [
+    32,
+    20,
+    34
+   ],
+   "voxels": 3932,
+   "spec": {
+    "seed": 961216,
+    "colors": {
+     "tarp": "#e8c23a",
+     "wood": "#5a4636",
+     "tarp2": "#e9e3d2"
+    },
+    "opts": {}
+   }
+  }
+ ],
  "ext": [
   {
    "name": "dog_standing",

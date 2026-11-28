@@ -67,6 +67,7 @@ manifest.scenes.push({ name: scene.name, file: 'scenes/street_diorama.scene.json
 // Variants (additive; v1 entries above are never touched)
 const VB = require('./variants/build');
 manifest.variants = VB.buildAll(root);
+manifest.variantsExt = require('./variants/ext').buildAll(root);
 manifest.scenes.push(VB.sheetScene(manifest.variants, scenesDir));
 manifest.ext = require('./ext/build').buildAll(root);
 

@@ -1,0 +1,1260 @@
+{
+ "format": "voxkit-variants/1",
+ "randomiserSeed": 20261129,
+ "note": "Stored specs for ext models. Re-roll only on purpose: node gen/variants/ext.js --reroll",
+ "entries": [
+  {
+   "id": "v01",
+   "base": "bus",
+   "spec": {
+    "seed": 528244,
+    "colors": {
+     "body": "#6b2d8a",
+     "trim": "#fff3c4",
+     "accent": "#1f1f22"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "bus",
+   "spec": {
+    "seed": 376264,
+    "colors": {
+     "body": "#6b2d8a",
+     "trim": "#f2ead7",
+     "accent": "#2e7d4f"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "bus",
+   "spec": {
+    "seed": 952446,
+    "colors": {
+     "body": "#2e7d4f",
+     "trim": "#fff3c4",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "bus",
+   "spec": {
+    "seed": 839709,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "bus",
+   "spec": {
+    "seed": 2461,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "bus",
+   "spec": {
+    "seed": 698927,
+    "colors": {
+     "body": "#e8c23a",
+     "trim": "#d9d2c0",
+     "accent": "#2e7d4f"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "truck",
+   "spec": {
+    "seed": 586386,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#d9d2c0",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "truck",
+   "spec": {
+    "seed": 635281,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#e9e3d2",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "truck",
+   "spec": {
+    "seed": 512051,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#f2ead7",
+     "accent": "#2e7d4f"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "truck",
+   "spec": {
+    "seed": 428254,
+    "colors": {
+     "body": "#2f5f8f",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "truck",
+   "spec": {
+    "seed": 473550,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#1f1f22"
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "truck",
+   "spec": {
+    "seed": 721489,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "water_tanker",
+   "spec": {
+    "seed": 866179,
+    "colors": {
+     "body": "#e9e3d2",
+     "trim": "#fff3c4",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "water_tanker",
+   "spec": {
+    "seed": 678810,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#d9d2c0",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "water_tanker",
+   "spec": {
+    "seed": 890775,
+    "colors": {
+     "body": "#2f5f8f",
+     "trim": "#f2ead7",
+     "accent": "#2f5f8f"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "water_tanker",
+   "spec": {
+    "seed": 531564,
+    "colors": {
+     "body": "#2e7d4f",
+     "trim": "#e9e3d2",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "tractor_trolley",
+   "spec": {
+    "seed": 220990,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#fff3c4",
+     "accent": "#1f1f22"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "tractor_trolley",
+   "spec": {
+    "seed": 222223,
+    "colors": {
+     "body": "#2e7d4f",
+     "trim": "#fff3c4",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "tractor_trolley",
+   "spec": {
+    "seed": 590305,
+    "colors": {
+     "body": "#2f5f8f",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "tractor_trolley",
+   "spec": {
+    "seed": 30053,
+    "colors": {
+     "body": "#e07a2b",
+     "trim": "#f2ead7",
+     "accent": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "jeep",
+   "spec": {
+    "seed": 147964,
+    "colors": {
+     "body": "#e9e3d2",
+     "trim": "#e9e3d2",
+     "accent": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "jeep",
+   "spec": {
+    "seed": 538432,
+    "colors": {
+     "body": "#6b7b4b",
+     "trim": "#f2ead7",
+     "accent": "#2f5f8f"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "jeep",
+   "spec": {
+    "seed": 631498,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#fff3c4",
+     "accent": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "jeep",
+   "spec": {
+    "seed": 776309,
+    "colors": {
+     "body": "#b5382e",
+     "trim": "#e9e3d2",
+     "accent": "#1f1f22"
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "jeep",
+   "spec": {
+    "seed": 389081,
+    "colors": {
+     "body": "#2f5f8f",
+     "trim": "#d9d2c0",
+     "accent": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "scooter",
+   "spec": {
+    "seed": 380269,
+    "colors": {
+     "body": "#2f6fb2",
+     "seat": "#2e3a4f",
+     "shirt": "#8b3a62",
+     "pants": "#3a3a40",
+     "skin": "#d1a580",
+     "hair": "#3a2a1e",
+     "helmet": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "scooter",
+   "spec": {
+    "seed": 102388,
+    "colors": {
+     "body": "#8a8e94",
+     "seat": "#3c5a3a",
+     "shirt": "#b84a2e",
+     "pants": "#3a3a40",
+     "skin": "#a8704e",
+     "hair": "#2a2118",
+     "helmet": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "scooter",
+   "spec": {
+    "seed": 28346,
+    "colors": {
+     "body": "#2e7d4f",
+     "seat": "#1f1f22",
+     "shirt": "#8b3a62",
+     "pants": "#3a3a40",
+     "skin": "#b67e57",
+     "hair": "#3a2a1e",
+     "helmet": "#f5f0e6"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "scooter",
+   "spec": {
+    "seed": 930218,
+    "colors": {
+     "body": "#e2531f",
+     "seat": "#3c5a3a",
+     "shirt": "#b84a2e",
+     "pants": "#3a4258",
+     "skin": "#d1a580",
+     "hair": "#6a6a6a",
+     "helmet": "#d83030"
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "scooter",
+   "spec": {
+    "seed": 26517,
+    "colors": {
+     "body": "#e2531f",
+     "seat": "#1f1f22",
+     "shirt": "#c9a227",
+     "pants": "#5a4636",
+     "skin": "#c99a74",
+     "hair": "#2a2118",
+     "helmet": "#f5f0e6"
+    }
+   }
+  },
+  {
+   "id": "v06",
+   "base": "scooter",
+   "spec": {
+    "seed": 881427,
+    "colors": {
+     "body": "#2f6fb2",
+     "seat": "#2e3a4f",
+     "shirt": "#2e5e8c",
+     "pants": "#3a4258",
+     "skin": "#b67e57",
+     "hair": "#6a6a6a",
+     "helmet": "#1f1f22"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "cruiser_bike",
+   "spec": {
+    "seed": 405444,
+    "colors": {
+     "tank": "#e2531f",
+     "fender": "#8a8e94",
+     "shirt": "#2e5e8c",
+     "pants": "#2a3550",
+     "skin": "#7a4a32",
+     "hair": "#2a2118",
+     "helmet": "#f5f0e6"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "cruiser_bike",
+   "spec": {
+    "seed": 620989,
+    "colors": {
+     "tank": "#2f6fb2",
+     "fender": "#e2531f",
+     "shirt": "#2e5e8c",
+     "pants": "#2a3550",
+     "skin": "#7a4a32",
+     "hair": "#2a2118",
+     "helmet": "#1f1f22"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "cruiser_bike",
+   "spec": {
+    "seed": 33135,
+    "colors": {
+     "tank": "#8a8e94",
+     "fender": "#b0302b",
+     "shirt": "#3a3a40",
+     "pants": "#3a3a40",
+     "skin": "#d1a580",
+     "hair": "#8a8a8a",
+     "helmet": "#2f6fb2"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "cruiser_bike",
+   "spec": {
+    "seed": 983437,
+    "colors": {
+     "tank": "#2e7d4f",
+     "fender": "#2f6fb2",
+     "shirt": "#2e5e8c",
+     "pants": "#5a4636",
+     "skin": "#a8704e",
+     "hair": "#2a2118",
+     "helmet": "#e8c23a"
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "cruiser_bike",
+   "spec": {
+    "seed": 307994,
+    "colors": {
+     "tank": "#8a8e94",
+     "fender": "#1f1f22",
+     "shirt": "#6b8f4a",
+     "pants": "#2a3550",
+     "skin": "#8d5a3b",
+     "hair": "#6a6a6a",
+     "helmet": "#f5f0e6"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "bicycle",
+   "spec": {
+    "seed": 38569,
+    "colors": {
+     "frame": "#e2531f",
+     "shirt": "#b84a2e",
+     "pants": "#4a4030",
+     "skin": "#7a4a32",
+     "hair": "#2a2118"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "bicycle",
+   "spec": {
+    "seed": 751631,
+    "colors": {
+     "frame": "#2f6fb2",
+     "shirt": "#6b8f4a",
+     "pants": "#3a4258",
+     "skin": "#b67e57",
+     "hair": "#3a2a1e"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "bicycle",
+   "spec": {
+    "seed": 404159,
+    "colors": {
+     "frame": "#1f1f22",
+     "shirt": "#d9d2c0",
+     "pants": "#4a4030",
+     "skin": "#8d5a3b",
+     "hair": "#3a2a1e"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "bicycle",
+   "spec": {
+    "seed": 37176,
+    "colors": {
+     "frame": "#b0302b",
+     "shirt": "#d9d2c0",
+     "pants": "#3a3a40",
+     "skin": "#c99a74",
+     "hair": "#3a2a1e"
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "bicycle",
+   "spec": {
+    "seed": 576238,
+    "colors": {
+     "frame": "#2f6fb2",
+     "shirt": "#d9d2c0",
+     "pants": "#5a4636",
+     "skin": "#d1a580",
+     "hair": "#1e1713"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "cow_standing",
+   "spec": {
+    "seed": 656612,
+    "colors": {
+     "coat": "#d9c7a0",
+     "patch": "#2a2118"
+    },
+    "opts": {
+     "patches": 0,
+     "humped": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "cow_standing",
+   "spec": {
+    "seed": 942182,
+    "colors": {
+     "coat": "#d9c7a0",
+     "patch": "#a8703e"
+    },
+    "opts": {
+     "patches": 0.2,
+     "humped": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "cow_standing",
+   "spec": {
+    "seed": 585234,
+    "colors": {
+     "coat": "#d9c7a0",
+     "patch": "#8a8a86"
+    },
+    "opts": {
+     "patches": 0.4,
+     "humped": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "cow_standing",
+   "spec": {
+    "seed": 485480,
+    "colors": {
+     "coat": "#e8e2d2",
+     "patch": "#2a2118"
+    },
+    "opts": {
+     "patches": 0.6,
+     "humped": false
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "cow_standing",
+   "spec": {
+    "seed": 206907,
+    "colors": {
+     "coat": "#e8e2d2",
+     "patch": "#7a5a3a"
+    },
+    "opts": {
+     "patches": 0.4,
+     "humped": true
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "cow_resting",
+   "spec": {
+    "seed": 12628,
+    "colors": {
+     "coat": "#e8e2d2",
+     "patch": "#8a8a86"
+    },
+    "opts": {
+     "patches": 0,
+     "humped": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "cow_resting",
+   "spec": {
+    "seed": 139033,
+    "colors": {
+     "coat": "#b0b0aa",
+     "patch": "#8a8a86"
+    },
+    "opts": {
+     "patches": 0.6,
+     "humped": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "cow_resting",
+   "spec": {
+    "seed": 500007,
+    "colors": {
+     "coat": "#b0b0aa",
+     "patch": "#7a5a3a"
+    },
+    "opts": {
+     "patches": 0,
+     "humped": true
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "cow_resting",
+   "spec": {
+    "seed": 268605,
+    "colors": {
+     "coat": "#c79a62",
+     "patch": "#2a2118"
+    },
+    "opts": {
+     "patches": 0.6,
+     "humped": true
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "dog_standing",
+   "spec": {
+    "seed": 647462,
+    "colors": {
+     "coat": "#8a6a44",
+     "tail": "#7f623f",
+     "ear": "#534029"
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "dog_standing",
+   "spec": {
+    "seed": 333829,
+    "colors": {
+     "coat": "#b0b0aa",
+     "tail": "#a2a29c",
+     "ear": "#6a6a66"
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "dog_standing",
+   "spec": {
+    "seed": 619393,
+    "colors": {
+     "coat": "#b0b0aa",
+     "tail": "#a2a29c",
+     "ear": "#6a6a66"
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "dog_standing",
+   "spec": {
+    "seed": 897717,
+    "colors": {
+     "coat": "#1e1713",
+     "tail": "#1c1511",
+     "ear": "#120e0b"
+    }
+   }
+  },
+  {
+   "id": "v05",
+   "base": "dog_standing",
+   "spec": {
+    "seed": 507235,
+    "colors": {
+     "coat": "#c79a62",
+     "tail": "#b78e5a",
+     "ear": "#775c3b"
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "child_boy",
+   "spec": {
+    "seed": 918604,
+    "colors": {
+     "shirt": "#d83030",
+     "bottom": "#4a4030",
+     "skin": "#7a4a32",
+     "hair": "#6a6a6a"
+    },
+    "opts": {
+     "bag": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "child_boy",
+   "spec": {
+    "seed": 856421,
+    "colors": {
+     "shirt": "#d97a2b",
+     "bottom": "#2a3550",
+     "skin": "#c99a74",
+     "hair": "#3a2a1e"
+    },
+    "opts": {
+     "bag": false
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "child_boy",
+   "spec": {
+    "seed": 731063,
+    "colors": {
+     "shirt": "#e8c23a",
+     "bottom": "#2a3550",
+     "skin": "#a8704e",
+     "hair": "#1e1713"
+    },
+    "opts": {
+     "bag": true
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "child_boy",
+   "spec": {
+    "seed": 936500,
+    "colors": {
+     "shirt": "#3c6ea5",
+     "bottom": "#6b2d8a",
+     "skin": "#b67e57",
+     "hair": "#3a2a1e"
+    },
+    "opts": {
+     "bag": false
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "child_girl",
+   "spec": {
+    "seed": 75040,
+    "colors": {
+     "shirt": "#d83030",
+     "bottom": "#3a3a40",
+     "skin": "#8d5a3b",
+     "hair": "#8a8a8a",
+     "ribbon": "#e8c23a"
+    },
+    "opts": {
+     "bag": false,
+     "pigtails": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "child_girl",
+   "spec": {
+    "seed": 378203,
+    "colors": {
+     "shirt": "#d97a2b",
+     "bottom": "#2e7d79",
+     "skin": "#7a4a32",
+     "hair": "#2a2118",
+     "ribbon": "#e8c23a"
+    },
+    "opts": {
+     "bag": true,
+     "pigtails": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "child_girl",
+   "spec": {
+    "seed": 470566,
+    "colors": {
+     "shirt": "#2e7d79",
+     "bottom": "#3a3a40",
+     "skin": "#c99a74",
+     "hair": "#3a2a1e",
+     "ribbon": "#e8c23a"
+    },
+    "opts": {
+     "bag": true,
+     "pigtails": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "child_girl",
+   "spec": {
+    "seed": 340739,
+    "colors": {
+     "shirt": "#e8c23a",
+     "bottom": "#2a3550",
+     "skin": "#d1a580",
+     "hair": "#2a2118",
+     "ribbon": "#2f7d4f"
+    },
+    "opts": {
+     "bag": true,
+     "pigtails": true
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "vendor_woman",
+   "spec": {
+    "seed": 197343,
+    "colors": {
+     "shirt": "#c23b6f",
+     "pants": "#3a3a40",
+     "skin": "#7a4a32",
+     "hair": "#1e1713"
+    },
+    "opts": {
+     "height": 1,
+     "hairStyle": "bun",
+     "bag": "none",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "vendor_woman",
+   "spec": {
+    "seed": 70267,
+    "colors": {
+     "shirt": "#d9a21b",
+     "pants": "#3a4258",
+     "skin": "#b67e57",
+     "hair": "#1e1713"
+    },
+    "opts": {
+     "height": -1,
+     "hairStyle": "default",
+     "bag": "satchel",
+     "border": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "vendor_woman",
+   "spec": {
+    "seed": 970766,
+    "colors": {
+     "shirt": "#2f5f8f",
+     "pants": "#3a4258",
+     "skin": "#c99a74",
+     "hair": "#1e1713"
+    },
+    "opts": {
+     "height": -1,
+     "hairStyle": "default",
+     "bag": "none",
+     "border": true
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "vendor_woman",
+   "spec": {
+    "seed": 181093,
+    "colors": {
+     "shirt": "#2e7d79",
+     "pants": "#2a3550",
+     "skin": "#b67e57",
+     "hair": "#6a6a6a"
+    },
+    "opts": {
+     "height": 1,
+     "hairStyle": "default",
+     "bag": "none",
+     "border": false
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "veg_cart",
+   "spec": {
+    "seed": 359991,
+    "colors": {
+     "tarp": "#8b3a62",
+     "tarp2": "#e9e3d2",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "veg_cart",
+   "spec": {
+    "seed": 251755,
+    "colors": {
+     "tarp": "#c23b2e",
+     "tarp2": "#e9e3d2",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "veg_cart",
+   "spec": {
+    "seed": 76626,
+    "colors": {
+     "tarp": "#2f7d4f",
+     "tarp2": "#e9e3d2",
+     "wood": "#7a5a3a"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "veg_cart",
+   "spec": {
+    "seed": 8220,
+    "colors": {
+     "tarp": "#e8c23a",
+     "tarp2": "#fff3c4",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "flower_stall",
+   "spec": {
+    "seed": 730635,
+    "colors": {
+     "tarp": "#8b3a62",
+     "tarp2": "#fff3c4",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "flower_stall",
+   "spec": {
+    "seed": 384456,
+    "colors": {
+     "tarp": "#8b3a62",
+     "tarp2": "#f2ead7",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "flower_stall",
+   "spec": {
+    "seed": 796606,
+    "colors": {
+     "tarp": "#c23b2e",
+     "tarp2": "#f2ead7",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "flower_stall",
+   "spec": {
+    "seed": 548556,
+    "colors": {
+     "tarp": "#c23b2e",
+     "tarp2": "#e9e3d2",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "samosa_stall",
+   "spec": {
+    "seed": 125080,
+    "colors": {
+     "tarp": "#2f6fb2",
+     "tarp2": "#f2ead7",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "samosa_stall",
+   "spec": {
+    "seed": 248196,
+    "colors": {
+     "tarp": "#2f7d4f",
+     "tarp2": "#f2ead7",
+     "wood": "#8a6a44"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "samosa_stall",
+   "spec": {
+    "seed": 725149,
+    "colors": {
+     "tarp": "#c23b2e",
+     "tarp2": "#f2ead7",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "samosa_stall",
+   "spec": {
+    "seed": 343696,
+    "colors": {
+     "tarp": "#2f7d4f",
+     "tarp2": "#f2ead7",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "chai_stall",
+   "spec": {
+    "seed": 355673,
+    "colors": {
+     "tarp": "#e8c23a",
+     "tarp2": "#fff3c4",
+     "wood": "#5a4636"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "chai_stall",
+   "spec": {
+    "seed": 430151,
+    "colors": {
+     "tarp": "#e8c23a",
+     "tarp2": "#f2ead7",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "chai_stall",
+   "spec": {
+    "seed": 189288,
+    "colors": {
+     "tarp": "#2f7d4f",
+     "tarp2": "#f2ead7",
+     "wood": "#7a5a3a"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "chai_stall",
+   "spec": {
+    "seed": 890625,
+    "colors": {
+     "tarp": "#c23b2e",
+     "tarp2": "#fff3c4",
+     "wood": "#7a5a3a"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v01",
+   "base": "panipuri_cart",
+   "spec": {
+    "seed": 449751,
+    "colors": {
+     "tarp": "#d97a2b",
+     "tarp2": "#e9e3d2",
+     "wood": "#5a4636"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v02",
+   "base": "panipuri_cart",
+   "spec": {
+    "seed": 768737,
+    "colors": {
+     "tarp": "#e8c23a",
+     "tarp2": "#fff3c4",
+     "wood": "#5a4636"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  },
+  {
+   "id": "v03",
+   "base": "panipuri_cart",
+   "spec": {
+    "seed": 896242,
+    "colors": {
+     "tarp": "#2f6fb2",
+     "tarp2": "#e9e3d2",
+     "wood": "#6b4a2f"
+    },
+    "opts": {
+     "striped": false
+    }
+   }
+  },
+  {
+   "id": "v04",
+   "base": "panipuri_cart",
+   "spec": {
+    "seed": 961216,
+    "colors": {
+     "tarp": "#e8c23a",
+     "tarp2": "#e9e3d2",
+     "wood": "#5a4636"
+    },
+    "opts": {
+     "striped": true
+    }
+   }
+  }
+ ]
+}
