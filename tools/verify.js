@@ -141,5 +141,7 @@ ok(AC.compile(bad).errors.length >= 1, 'a muddy/residential lane crossing the hi
 const rd = id => a1.roads.find(r => r.id === id).samples;
 let mg = 0; for (const id of ['orr_fly', 'loop_ne', 'loop_sw']) { const sa = rd(id); for (let i = 1; i < sa.length; i++) mg = Math.max(mg, Math.abs(sa[i][4] - sa[i - 1][4]) / Math.max(1e-6, sa[i][3] - sa[i - 1][3])); }
 ok(mg <= 0.16, 'flyover and loop ramp grade stays under 16% (max ' + (mg * 100).toFixed(1) + '%)');
+const rs = a1.rail.samples, bz = rs.reduce((m, r) => Math.hypot(r[0] - a1.rail.bridgeAt[0], r[1] - a1.rail.bridgeAt[1]) < Math.hypot(m[0] - a1.rail.bridgeAt[0], m[1] - a1.rail.bridgeAt[1]) ? r : m)[4];
+ok(bz - 7 - Math.min(...rd('panathur').map(x => x[4])) >= 44, 'rail bridge clears the underpass road by 44+ voxels (tallest vehicle 42)');
 console.log(fail ? '\n' + fail + ' check(s) FAILED' : '\nall checks passed');
 process.exit(fail ? 1 : 0);

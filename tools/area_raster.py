@@ -71,11 +71,12 @@ for p in nsp:
         gd.ellipse([p[0] - r, Y(p[1]) - r, p[0] + r, Y(p[1]) + r], fill=c); hd.ellipse([p[0] - r, Y(p[1]) - r, p[0] + r, Y(p[1]) + r], fill=h)
     kd.ellipse([p[0] - nw - 14, Y(p[1]) - nw - 14, p[0] + nw + 14, Y(p[1]) + nw + 14], fill=255)
 # ---------- rail embankment ----------
-rl = D['rail']; rsp = spline(rl['pts']); rw = rl['width']
+rl = D['rail']; rsp = [r[:2] for r in rl['samples']]; rz = [r[4] for r in rl['samples']]; rw = rl['width']
 for i in range(len(rsp) - 1):
     a, b = rsp[i], rsp[i + 1]; th = math.atan2(b[1] - a[1], b[0] - a[0]); nx, ny = -math.sin(th), math.cos(th)
-    for off0, off1, col, h in ((-rw / 2, rw / 2, (96, 90, 84), G + 4), (-6, 6, (74, 70, 66), G + 5)):
-        poly(gd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], col); poly(hd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], h)
+    zz = (rz[i] + rz[i + 1]) / 2
+    for off0, off1, col, h in ((-rw / 2 - zz * 0.9, rw / 2 + zz * 0.9, (150, 128, 96), G + zz * 0.5), (-rw / 2, rw / 2, (96, 90, 84), G + zz), (-6, 6, (74, 70, 66), G + zz + 1)):
+        poly(gd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], col); poly(hd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], int(round(h)))
     if i % 2 == 0:
         for sd in (-1, 1): poly(gd, [(a[0] + nx * (sd * 3.2 - 0.5), a[1] + ny * (sd * 3.2 - 0.5)), (a[0] + nx * (sd * 3.2 + 0.5), a[1] + ny * (sd * 3.2 + 0.5)), (b[0] + nx * (sd * 3.2 + 0.5), b[1] + ny * (sd * 3.2 + 0.5)), (b[0] + nx * (sd * 3.2 - 0.5), b[1] + ny * (sd * 3.2 - 0.5))], (190, 192, 198))
         poly(gd, [(a[0] - 1 + nx * -5, a[1] + ny * -5), (a[0] + 1 + nx * -5, a[1] + ny * -5), (a[0] + 1 + nx * 5, a[1] + ny * 5), (a[0] - 1 + nx * 5, a[1] + ny * 5)], (84, 62, 44))

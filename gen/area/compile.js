@@ -1,6 +1,20 @@
 'use strict';
 // Area compiler: a connected road network (spline roads with typed sections, overlay flyovers, loop ramps) -> samples, elevation, junctions, validation.
 const fs = require('fs'), path = require('path');
+
+// rail line profile: embankment rises to a bridge deck high enough for road traffic to pass beneath (clearance >= 40 voxels)
+function railSamples(rl) {
+  const P = [rl.pts[0], ...rl.pts, rl.pts[rl.pts.length - 1]], pts = [];
+  for (let i = 1; i < P.length - 2; i++) for (let j = 0; j < 30; j++) { const t = j / 30, t2 = t * t, t3 = t2 * t, [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    pts.push([0, 1].map(a => 0.5 * (2 * p1[a] + (-p0[a] + p2[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t2 + (-p0[a] + 3 * p1[a] - 3 * p2[a] + p3[a]) * t3))); }
+  pts.push(rl.pts[rl.pts.length - 1]);
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  let sb = 0, bd = 1e9; pts.forEach((p, i) => { const d = Math.hypot(p[0] - rl.bridgeAt[0], p[1] - rl.bridgeAt[1]); if (d < bd) { bd = d; sb = cum[i]; } });
+  const sm = t => t * t * (3 - 2 * t), base = 4, top = rl.deckRise || 30, plateau = 75, downLen = 300;
+  return pts.map((p, i) => { const s = cum[i], d = s - sb; let f; if (Math.abs(d) <= plateau) f = 1; else if (d < 0) f = sm(Math.max(0, 1 - (-d - plateau) / Math.max(1, sb - plateau))); else f = sm(Math.max(0, 1 - (d - plateau) / downLen));
+    const th = i < pts.length - 1 ? Math.atan2(pts[i + 1][1] - p[1], pts[i + 1][0] - p[0]) : Math.atan2(p[1] - pts[i - 1][1], p[0] - pts[i - 1][0]);
+    return [+p[0].toFixed(2), +p[1].toFixed(2), +th.toFixed(4), +s.toFixed(2), +(base + (top - base) * f).toFixed(2)]; });
+}
 const { can } = require('../stage/joins');
 const { PROFILES } = require('../ext/roads');
 const RP = require('../ext/ramps');
@@ -62,7 +76,8 @@ function compile(cfg) {
       const j = { a: A.id, b: B.id, x: +cl.x.toFixed(0), y: +cl.y.toFixed(0), typeA: ta, typeB: tb, kind, dz: +dz.toFixed(1), rule: kind === 'grade_separated' ? 'separated by height or depth' : 'at grade: types must be in the join matrix' };
       if (kind !== 'grade_separated' && !can(ta, tb)) errors.push(`junction ${A.id} x ${B.id} at (${j.x},${j.y}): ${ta} cannot meet ${tb} at grade`);
       junctions.push(j); } }
-  return { name: cfg.name, seed: cfg.seed, size: cfg.size, groundLevel: cfg.groundLevel, errors, roads, junctions, rail: cfg.rail, metro: cfg.metro, nala: cfg.nala, lake: cfg.lake, regions: cfg.regions, landmarks: cfg.landmarks, profiles: Object.fromEntries(Object.entries(PROFILES).map(([k, v]) => [k, v.bands])) };
+  const railOut = Object.assign({}, cfg.rail, { samples: railSamples(cfg.rail) });
+  return { name: cfg.name, seed: cfg.seed, size: cfg.size, groundLevel: cfg.groundLevel, errors, roads, junctions, rail: railOut, metro: cfg.metro, nala: cfg.nala, lake: cfg.lake, regions: cfg.regions, landmarks: cfg.landmarks, profiles: Object.fromEntries(Object.entries(PROFILES).map(([k, v]) => [k, v.bands])) };
 }
 if (require.main === module) {
   const f = process.argv[2] || path.join(__dirname, '../../data/areas/utopia_bagmane.area.json'), out = compile(JSON.parse(fs.readFileSync(f, 'utf8')));
