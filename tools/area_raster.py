@@ -168,5 +168,9 @@ hm = np.asarray(hmap, dtype=np.float32) + mound; hmap = Image.fromarray(np.clip(
 gn = np.asarray(ground, dtype=np.float32); gr = noise(3, 9) * 0.10 + noise(24, 11) * 0.10; gn = np.clip(gn * (0.92 + gr[..., None]), 0, 255); ground = Image.fromarray(gn.astype(np.uint8))
 surf.save(outd + '/surface.png')
 ground.save(outd + '/ground.png'); hmap.save(outd + '/height.png'); keep.save(outd + '/keep.png')
+# Gameplay copies of the height and surface maps as raw gzipped bytes (one uint8 per voxel, rows top to bottom like the PNGs).
+# The game must not decode these through a canvas: browsers may add anti-fingerprinting noise to canvas read-back (Safari does), which made every road lumpy.
+import gzip as _gz
+for _im, _n in ((hmap, 'height'), (surf, 'surface')): open(outd + '/' + _n + '.bin.gz', 'wb').write(_gz.compress(np.asarray(_im.convert('L'), dtype=np.uint8).tobytes(), 9, mtime=0))
 print('ground', ground.size)
 ground.convert('RGB').save(outd + '/ground.jpg', quality=92)     # texture the viewer loads (ground.png is the lossless source, not committed)

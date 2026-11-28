@@ -1,20 +1,19 @@
 // World builder shared by the viewer (index.html) and the ride prototype (ride.html): loads the compiled area, builds terrain,
 // structures, water, voxel instances, traffic and trains. No UI, camera or input in here.
-import {fresh} from './build.js';
+import {fresh, loadBytes} from './build.js';
 export async function buildWorld(THREE, scene, opts = {}) {
 const D = opts.dataDir || './data/', W = 3600, H = 2600, G = 24;
 const P = (x, y, z) => new THREE.Vector3(x, z, -y);          // world (x, y, z-up) -> three
 // ---------- load ----------
-const [area, objs, lib, groundTex, heightBmp, packBuf] = await Promise.all([
+const [area, objs, lib, groundTex, hd, packBuf] = await Promise.all([
   fetch(fresh(D + 'compiled.json')).then(r => r.json()), fetch(fresh(D + 'objects.json')).then(r => r.json()), fetch(fresh(D + 'library.json')).then(r => r.json()),
-  new THREE.TextureLoader().loadAsync(fresh(D + 'ground.jpg')), fetch(fresh(D + 'height.png')).then(r => r.blob()).then(b => createImageBitmap(b, {colorSpaceConversion: 'none'})),
+  new THREE.TextureLoader().loadAsync(fresh(D + 'ground.jpg')), loadBytes(D + 'height.bin.gz'),
   fetch(fresh(D + 'models.pack.b64.txt')).then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream())]);
 const pack = await new Response(packBuf.pipeThrough(new DecompressionStream('gzip'))).json();
 const cows = opts.dynamicCows ? objs.objects.filter(o => o.m.startsWith('ext/cow')) : [];     // the ride animates cows itself; the static viewer keeps them in the chunks
 if (cows.length) objs.objects = objs.objects.filter(o => !o.m.startsWith('ext/cow'));
-const hc = document.createElement('canvas'); hc.width = W; hc.height = H; const hx = hc.getContext('2d', {willReadFrequently: true}); hx.drawImage(heightBmp, 0, 0);
-const hd = hx.getImageData(0, 0, W, H).data;
-const hAt = (x, y) => hd[((H - 1 - Math.max(0, Math.min(H - 1, y | 0))) * W + Math.max(0, Math.min(W - 1, x | 0))) * 4];
+if (hd.length !== W * H) throw new Error('height map size ' + hd.length);
+const hAt = (x, y) => hd[((H - 1 - Math.max(0, Math.min(H - 1, y | 0))) * W + Math.max(0, Math.min(W - 1, x | 0)))];
 // ---------- terrain (tiled so distant tiles can be culled; analytic normals so tile seams light evenly) ----------
 const STEP = 5, NX = W / STEP, NY = H / STEP, TILE = 80, tiles = [];
 groundTex.colorSpace = THREE.SRGBColorSpace; groundTex.magFilter = THREE.NearestFilter; groundTex.minFilter = THREE.LinearMipmapLinearFilter; groundTex.anisotropy = 8;

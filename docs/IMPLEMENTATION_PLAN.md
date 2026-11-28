@@ -145,3 +145,10 @@ Feedback: roads still felt rugged everywhere; wanted ordinary roads with some br
 - Rider: NPCs always keep clear of the rider (never in a waiting-cycle break), queue behind and honk; honks near cows go to `cows.honk`.
 - Density: `DENS` in `tools/area_objects.py` (169 vehicles); long vehicles keep to outer lanes (`lane_maxl`).
 - Checks (`tools/verify.js` via `tools/verify_traffic.mjs`): headless 10-minute run is deterministic, never gridlocks (under 75% stopped at once; typically 15-35%), and NPC bodies rarely touch (under 8 touching pairs per minute across the map; about 3 now). Known remaining contact: brief touches where a joining vehicle merges or when a waiting cycle is broken.
+
+### D32 Lumpy roads on iPhone: gameplay maps no longer pass through a canvas
+Ravi's phone screenshot showed every road lumpy (bent lane dashes, uneven shading) while desktop tests were flat. Cause: the height and surface maps were PNGs decoded by drawing them onto a canvas and reading the pixels back. Safari adds anti-fingerprinting noise to canvas read-back, so the phone got random heights (lumpy terrain mesh and bike height) and random surface classes (asphalt read as open ground, mud or ruts, so the ride was rough everywhere). Reproduced on desktop by adding the same kind of noise: asphalt height 22-29 and about 30% of road samples misread.
+- Fix (data format, not a workaround): `tools/area_raster.py` also writes `height.bin.gz` and `surface.bin.gz` (one raw byte per voxel, gzipped, same row order as the PNGs). The game loads them with `loadBytes` (`area/js/build.js`) through `DecompressionStream`, so the values are exact on every browser. The PNGs remain for previews and tools only.
+- Rule: never decode gameplay data through a canvas (`getImageData`). Display-only images (ground texture, minimap) may use images.
+- Build stamp `2026-11-28 r4.1`.
+- Still open from the round-4 review: smooth motion between steps for the bike, camera and traffic; a gentler camera reaction to bumps; solid objects in lanes (flyover pier on Varthur Road, roadside props, NPCs blind to static objects); stepped ramp heights in the underpass.
