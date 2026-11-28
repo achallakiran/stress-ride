@@ -1,29 +1,31 @@
 // World builder shared by the viewer (index.html) and the ride prototype (ride.html): loads the compiled area, builds terrain,
 // structures, water, voxel instances, traffic and trains. No UI, camera or input in here.
 import {fresh, loadBytes} from './build.js';
+import {loadRoadVox, buildRoadVoxMeshes} from './roadvox.js';
 export async function buildWorld(THREE, scene, opts = {}) {
 const D = opts.dataDir || './data/', W = 3600, H = 2600, G = 24;
 const P = (x, y, z) => new THREE.Vector3(x, z, -y);          // world (x, y, z-up) -> three
 // ---------- load ----------
-const [area, objs, lib, groundTex, hd, packBuf] = await Promise.all([
+const [area, objs, lib, groundTex, hd, packBuf, rv] = await Promise.all([
   fetch(fresh(D + 'compiled.json')).then(r => r.json()), fetch(fresh(D + 'objects.json')).then(r => r.json()), fetch(fresh(D + 'library.json')).then(r => r.json()),
   new THREE.TextureLoader().loadAsync(fresh(D + 'ground.jpg')), loadBytes(D + 'height.bin.b64.txt'),
-  fetch(fresh(D + 'models.pack.b64.txt')).then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream())]);
+  fetch(fresh(D + 'models.pack.b64.txt')).then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream()), loadRoadVox(D)]);
 const pack = await new Response(packBuf.pipeThrough(new DecompressionStream('gzip'))).json();
 const cows = opts.dynamicCows ? objs.objects.filter(o => o.m.startsWith('ext/cow')) : [];     // the ride animates cows itself; the static viewer keeps them in the chunks
 if (cows.length) objs.objects = objs.objects.filter(o => !o.m.startsWith('ext/cow'));
 if (hd.length !== W * H) throw new Error('height map size ' + hd.length);
-const hAt = (x, y) => hd[((H - 1 - Math.max(0, Math.min(H - 1, y | 0))) * W + Math.max(0, Math.min(W - 1, x | 0)))];
+const hPaint = (x, y) => hd[((H - 1 - Math.max(0, Math.min(H - 1, y | 0))) * W + Math.max(0, Math.min(W - 1, x | 0)))];
+const hAt = rv ? (x, y) => rv.h(x, y) || hPaint(x, y) : hPaint;      // voxel roads are the ground truth where they exist
 // ---------- terrain (tiled so distant tiles can be culled; analytic normals so tile seams light evenly) ----------
-const STEP = 5, NX = W / STEP, NY = H / STEP, TILE = 80, tiles = [];
+const RV_SINK = 4, STEP = 5, NX = W / STEP, NY = H / STEP, TILE = 80, tiles = [];
 groundTex.colorSpace = THREE.SRGBColorSpace; groundTex.magFilter = THREE.NearestFilter; groundTex.minFilter = THREE.LinearMipmapLinearFilter; groundTex.anisotropy = 8;
 const tmat = new THREE.MeshLambertMaterial({map: groundTex});
 for (let tj = 0; tj < NY; tj += TILE) for (let ti = 0; ti < NX; ti += TILE) {
   const nx = Math.min(TILE, NX - ti), ny = Math.min(TILE, NY - tj), vn = (nx + 1) * (ny + 1);
   const pos = new Float32Array(vn * 3), nor = new Float32Array(vn * 3), uv = new Float32Array(vn * 2), idx = new Uint32Array(nx * ny * 6);
   for (let j = 0, v = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, v++) {
-    const x = (ti + i) * STEP, y = (tj + j) * STEP, hx = (hAt(x + STEP, y) - hAt(x - STEP, y)) / (2 * STEP), hy = (hAt(x, y + STEP) - hAt(x, y - STEP)) / (2 * STEP), l = Math.hypot(hx, 1, hy);
-    pos.set([x, hAt(x, y), -y], v * 3); nor.set([-hx / l, 1 / l, hy / l], v * 3); uv.set([x / W, y / H], v * 2);
+    const x = (ti + i) * STEP, y = (tj + j) * STEP, hx = (hPaint(x + STEP, y) - hPaint(x - STEP, y)) / (2 * STEP), hy = (hPaint(x, y + STEP) - hPaint(x, y - STEP)) / (2 * STEP), l = Math.hypot(hx, 1, hy);
+    pos.set([x, rv && rv.covers(x, y) ? Math.min(hPaint(x, y), G) - RV_SINK : hAt(x, y), -y], v * 3); nor.set([-hx / l, 1 / l, hy / l], v * 3); uv.set([x / W, y / H], v * 2);      // the painted ground sinks out of sight under voxel roads
   }
   for (let j = 0, k = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx.set([a, b, c, b, d, c], k); k += 6; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(new THREE.BufferAttribute(idx, 1));
@@ -209,7 +211,8 @@ function stepTraffic(dt, cx = 0, cy = 0, radius = Infinity) {
         if (state.trafficOn) { t.s += t.v * t.k * dt; if (t.s > t.b) t.s = t.a; else if (t.s < t.a) t.s = t.b; }
         const [x, y, th, z] = sampleAt(t.sa, t.s), nn = [-Math.sin(th), Math.cos(th)]; t.px = x + nn[0] * t.lane; t.py = y + nn[1] * t.lane; t.pz = G + z; t.th = th + (t.v < 0 ? Math.PI : 0); }
       if ((t.px - cx) ** 2 + (t.py - cy) ** 2 > r2) continue;
-      dummy.position.set(t.px, t.pz + 0.3, -t.py); dummy.rotation.set(0, t.th, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.setMatrixAt(n++, dummy.matrix); }
+      let x = t.px, y = t.py, th = t.th; if (state.net && t.ox !== undefined) { const a = state.net.alpha || 0, dth = Math.atan2(Math.sin(t.th - t.oth), Math.cos(t.th - t.oth)); x = t.ox + (t.px - t.ox) * a; y = t.oy + (t.py - t.oy) * a; th = t.oth + dth * a; }      // between traffic ticks
+      dummy.position.set(x, t.pz + 0.3, -y); dummy.rotation.set(0, th, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.setMatrixAt(n++, dummy.matrix); }
     im.count = n; im.instanceMatrix.needsUpdate = true; }
 }
 // ---------- trains ----------
@@ -220,6 +223,8 @@ const metroPts = metroSeg.map(s => [s[0], s[1]]);
 function placeTrain(tr, pts, cum, s, zf) { tr.cars.forEach((c, i) => { const ss = s - i * tr.gap; if (ss < 0 || ss > cum[cum.length - 1]) { c.visible = false; return; } c.visible = true; const [x, y, a] = onPoly(pts, cum, ss); c.position.copy(P(x, y, zf(ss))); c.rotation.y = a; }); }
 function stepTrains(t) { placeTrain(rt, railPts, railLen, (t * 40) % (railLen[railLen.length - 1] + 400), ss => G + railZAt(ss) + 1.2);
   placeTrain(mt, metroPts, metroCum, (t * 46) % (metroCum[metroCum.length - 1] + 300), () => G + area.metro.z + .5); }
-const cull = (cx, cy, dist) => { const d2 = dist * dist; for (const m of chunks) { const c = m.userData.c; m.visible = (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < (d2 + 250 * 250); } for (const m of tiles) { const c = m.userData.c; m.visible = (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < (d2 + 420 * 420); } };
-return {cows, cut, structObs, THREE, area, objs, lib, pack, W, H, G, P, hAt, R, flood, waters, state, stepTraffic, stepTrains, tv, tiles, chunks, cull, geoOf, vmat, HS, onPoly, dummy, hd, spline, nrm, deckZ};
+// ---------- voxel roads (built after the voxel-model material exists; culled with the model chunks) ----------
+const roadMat = new THREE.MeshLambertMaterial({vertexColors: true}), roadChunks = rv ? buildRoadVoxMeshes(THREE, rv, roadMat, P) : []; for (const m of roadChunks) scene.add(m);      // own material, no camera cut-away: the road under the rider is never dithered out
+const cull = (cx, cy, dist) => { const d2 = dist * dist; for (const m of roadChunks) { const c = m.userData.c; m.visible = (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < (d2 + 200 * 200); } for (const m of chunks) { const c = m.userData.c; m.visible = (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < (d2 + 250 * 250); } for (const m of tiles) { const c = m.userData.c; m.visible = (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < (d2 + 420 * 420); } };
+return {rv, roadChunks, cows, cut, structObs, THREE, area, objs, lib, pack, W, H, G, P, hAt, hPaint, R, flood, waters, state, stepTraffic, stepTrains, tv, tiles, chunks, cull, geoOf, vmat, HS, onPoly, dummy, hd, spline, nrm, deckZ};
 }

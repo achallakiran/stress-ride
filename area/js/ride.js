@@ -33,8 +33,10 @@ const lanes = new TrafficNet(world); world.state.net = lanes;      // lanes + ro
 const lm = Object.fromEntries(area.landmarks.map(l => [l.label, l.at])), ut = area.roads.find(r => r.id === 'utopia').samples;
 let si = 0, sd = 1e9; ut.forEach((s, i) => { const d = Math.hypot(s[0] - lm['BRIGADE UTOPIA'][0], s[1] - lm['BRIGADE UTOPIA'][1]); if (d < sd) { sd = d; si = i; } });
 const toEnd = ut.length - 1 - si > si ? 1 : -1, sp = ut[si + 6 * toEnd] || ut[si], th0 = Math.atan2(sp[1] - ut[si][1], sp[0] - ut[si][0]) + (toEnd < 0 ? 0 : 0);
-const spawnAt = (s, psi, road) => { const sg = Math.cos(wrap(psi - s[2])) > 0 ? 1 : -1, L = road ? lanes.pickLane(road, sg, s[3]) : null, off = L ? L.lane : sg * 9; return {x: s[0] - Math.sin(s[2]) * off, y: s[1] + Math.cos(s[2]) * off, psi}; };   // start in the lane traffic of that direction uses (keep left)
-const bike = new Bike(S, hAt, W, H, spawnAt(ut[si], th0, 'utopia')), input = new Input(document), snd = new Sound();
+const spawnAt = (s, psi, road) => { const sg = Math.cos(wrap(psi - s[2])) > 0 ? 1 : -1, L = road ? lanes.pickLane(road, sg, s[3], null, N => -Math.abs(N.lane)) : null, off = L ? L.lane : sg * 9; return {x: s[0] - Math.sin(s[2]) * off, y: s[1] + Math.cos(s[2]) * off, psi}; };   // start in the kerb-side lane of that direction (keep left; two-wheelers ride along the kerb)
+const startRoad = new URLSearchParams(location.search).get('start'), sr = startRoad && area.roads.find(r => r.id === startRoad);      // ?start=<road id>: begin a third of the way along that road
+const sp0 = sr ? (s => spawnAt(s, s[2], sr.id))(sr.samples[Math.floor(sr.samples.length / 3)]) : spawnAt(ut[si], th0, 'utopia');
+const bike = new Bike(S, hAt, W, H, sp0), input = new Input(document), snd = new Sound();
 const cows = new Cows(world, S, scene), cowHint = new WeakSet();
 const mesh = new THREE.Mesh(geoOf('bike_rider'), new THREE.MeshLambertMaterial({vertexColors: true})); mesh.castShadow = true; mesh.rotation.order = 'YZX'; scene.add(mesh);
 // ---- splash particles
@@ -55,7 +57,7 @@ function respawn() { let best = null, bd = 1e9; for (const r of area.roads) { if
 let view = 0; $('bView').onclick = () => { view = 1 - view; $('bView').textContent = view ? 'High' : 'Chase'; }; $('bReset').onclick = respawn;
 let camYaw = bike.psi, camPos = new THREE.Vector3(), started = false, finished = false, acc = 0, tClock = performance.now(), fpsE = 60, lowT = 0, cullT = 0, now = 0;
 $('go').textContent = 'Tap to ride'; lt.textContent = ''; $('go').onclick = () => { started = true; $('start').style.display = 'none'; snd.init(); if (snd.ctx) snd.ctx.resume(); };
-const near = [];
+const near = [], prev = {x: bike.x, y: bike.y, z: bike.z, psi: bike.psi, pitch: 0, lean: 0}, rp = {...prev};
 function frame() {
   requestAnimationFrame(frame); const t1 = performance.now(), dt = Math.min(.05, (t1 - tClock) / 1000); tClock = t1; now += dt;
   fpsE += (1 / Math.max(dt, 1e-3) - fpsE) * .05; lowT = fpsE < 26 ? lowT + dt : 0; if (lowT > 4 && q > 0) { q--; applyQuality(); toast('Quality: ' + QUAL[q].n, 1200); lowT = 0; }
@@ -65,7 +67,9 @@ function frame() {
   if (input.honk) { input.honk = false; snd.horn(.3, 1.15); toast('HONK!', 500); cows.honk(bike.x, bike.y, now); }
   acc += dt; near.length = 0; for (const t of tv) { const dx = t.px - bike.x, dy = t.py - bike.y; if (dx * dx + dy * dy < 220 * 220) near.push(t); }
   for (const c of cows.list) { const dx = c.px - bike.x, dy = c.py - bike.y; if (dx * dx + dy * dy < 220 * 220) near.push(c); }
-  while (acc >= 1 / 60) { bike.step(1 / 60, inp, near); acc -= 1 / 60; }
+  while (acc >= 1 / 60) { prev.x = bike.x; prev.y = bike.y; prev.z = bike.z + (bike.zVis || 0); prev.psi = bike.psi; prev.pitch = bike.pitch; prev.lean = bike.lean; bike.step(1 / 60, inp, near); acc -= 1 / 60; }
+  // draw the bike between its last two physics steps, so motion is smooth at any screen rate (60, 90, 120 Hz)
+  const al = acc * 60, lp = (a, b) => a + (b - a) * al; rp.x = lp(prev.x, bike.x); rp.y = lp(prev.y, bike.y); rp.z = lp(prev.z, bike.z + (bike.zVis || 0)); rp.psi = prev.psi + wrap(bike.psi - prev.psi) * al; rp.pitch = lp(prev.pitch, bike.pitch); rp.lean = lp(prev.lean, bike.lean);
   cows.update(dt, bike); lanes.update(dt, bike, cows.list); cows.draw(bike.x, bike.y, Q.draw); world.stepTraffic(dt, bike.x, bike.y, Q.tr); world.stepTrains(now);
   for (const e of lanes.events) { snd.horn(Math.max(0, .22 * (1 - e.d / 170)), e.big ? .7 : 1.05 + Math.random() * .1); if (e.cow) cows.honk(e.x, e.y, now); }
   for (const e of bike.events) { if (e.t === 'hit') { snd.thud(Math.min(1, e.impact / 80)); toast(e.soft ? 'Careful!' : 'BUMP!', 600); splash(6, .5, 0x9a8a70); } else if (e.t === 'pothole') { snd.pothole(e.k); toast('POTHOLE!', 700); splash(10, .8 + e.k, 0x5a4a3a); } else if (e.t === 'splash') { snd.splash(Math.min(1, e.v / 90)); splash(5, Math.min(1.6, e.v / 60), 0x8a6540); } else if (e.t === 'vehicle') toast('Watch it!', 600); }
@@ -76,14 +80,14 @@ function frame() {
   // particles
   for (let i = 0; i < NP; i++) { if (plife[i] <= 0) { ppos[i * 3 + 1] = -1e5; continue; } plife[i] -= dt; pvel[i * 3 + 1] -= 90 * dt; for (let k = 0; k < 3; k++) ppos[i * 3 + k] += pvel[i * 3 + k] * dt; } pg.attributes.position.needsUpdate = true;
   // bike mesh
-  mesh.position.set(bike.x, bike.z + (bike.zVis || 0), -bike.y); mesh.rotation.set(bike.lean, bike.psi, bike.pitch, 'YZX');
+  mesh.position.set(rp.x, rp.z, -rp.y); mesh.rotation.set(rp.lean, rp.psi, rp.pitch, 'YZX');
   // camera
-  camYaw += wrap(bike.psi - camYaw) * Math.min(1, dt * (view ? 2 : 3.2)); const sh = bike.shake;
-  if (!view) { const dist = 88 + Math.min(40, Math.abs(bike.v) * .22), h = 46 + Math.min(26, Math.abs(bike.v) * .12); camPos.set(bike.x - Math.cos(camYaw) * dist, bike.z + h, -(bike.y - Math.sin(camYaw) * dist));
+  camYaw += wrap(rp.psi - camYaw) * Math.min(1, dt * (view ? 2 : 3.2)); const sh = bike.shake;
+  if (!view) { const dist = 88 + Math.min(40, Math.abs(bike.v) * .22), h = 46 + Math.min(26, Math.abs(bike.v) * .12); camPos.set(rp.x - Math.cos(camYaw) * dist, rp.z + h, -(rp.y - Math.sin(camYaw) * dist));
     camera.position.lerp(camPos, Math.min(1, dt * 9)); camera.position.y = Math.max(camera.position.y, hAt(camera.position.x, -camera.position.z) + 12); camera.fov += ((58 + Math.min(14, Math.abs(bike.v) * .09)) - camera.fov) * .1;
-    camera.lookAt(bike.x + Math.cos(camYaw) * 36, bike.z + 12, -(bike.y + Math.sin(camYaw) * 36)); }
-  else { camera.position.lerp(new THREE.Vector3(bike.x + 260, bike.z + 300, -bike.y + 260), Math.min(1, dt * 4)); camera.fov += (34 - camera.fov) * .1; camera.lookAt(bike.x, bike.z, -bike.y); }
-  if (sh > 0) camera.position.add(new THREE.Vector3((Math.random() - .5) * sh * 4, (Math.random() - .5) * sh * 4, (Math.random() - .5) * sh * 4)); camera.updateProjectionMatrix();
+    camera.lookAt(rp.x + Math.cos(camYaw) * 36, rp.z + 12, -(rp.y + Math.sin(camYaw) * 36)); }
+  else { camera.position.lerp(new THREE.Vector3(rp.x + 260, rp.z + 300, -rp.y + 260), Math.min(1, dt * 4)); camera.fov += (34 - camera.fov) * .1; camera.lookAt(rp.x, rp.z, -rp.y); }
+  if (sh > 0) { const k = sh * sh * 2.2; camera.position.x += Math.sin(now * 31) * k; camera.position.y += Math.sin(now * 43 + 1) * k * .7; camera.position.z += Math.sin(now * 37 + 2) * k; } camera.updateProjectionMatrix();      // a short damped wobble, not random jumps
   // camera cut-away tube: anything between the camera and the rider dithers out
   world.cut.cam.copy(camera.position); world.cut.tgt.set(bike.x, bike.z + 8, -bike.y); world.cut.r = view ? 26 : 34;
   // sun + culling follow the bike

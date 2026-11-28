@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic object placement for a compiled area -> area/data/objects.json
 Usage: area_objects.py compiled.json area/data"""
-import sys, json, math, random
+import os, sys, json, math, random
 import numpy as np
 from PIL import Image
 cp, outd = sys.argv[1], sys.argv[2]
@@ -138,10 +138,16 @@ VEH = {'bike': ['bike_rider', 'ext/scooter', 'ext/cruiser_bike', 'ext/bicycle'],
 # Lanes are physical: neighbouring lanes are spaced so the widest vehicle allowed in each still clears its neighbour by LANE_CLEAR voxels (NPCs are real vehicles that cannot overlap).
 LANES = {'broad_arterial': [-42, -14, 14, 42], 'metro_road': [-42, -14, 14, 42], 'highway': [-58, -30, 30, 58], 'flyover': [-14, 14], 'canopy_avenue': [-15, 15], 'market_street': [-15, 15], 'underpass_road': [-14, 14], 'residential_lane': [-9.5, 9.5], 'muddy_lane': [-14, 12]}
 LANE_CLEAR = 3
+LANE_W = {}      # (type, lane) -> widest vehicle, where the profile says so
+# Road types drawn in voxels take their lanes from the profile (gen/area/roadvox.js -> profiles.json), so traffic always sits inside the drawn carriageway.
+if os.path.exists(outd + '/profiles.json'):
+    for _t, _p in json.load(open(outd + '/profiles.json')).items(): LANES[_t] = [l['off'] for l in _p['lanes']]; LANE_W.update({(_t, l['off']): l['maxw'] for l in _p['lanes']})
 def lane_maxw(t, lane):
+    if (t, lane) in LANE_W: return LANE_W[(t, lane)]
     ls = sorted(LANES[t]); i = ls.index(lane); sp = [abs(ls[j] - lane) for j in (i - 1, i + 1) if 0 <= j < len(ls)]
     return min(sp) - LANE_CLEAR if sp else 99
-def lane_maxl(t, lane):      # long vehicles keep to the outer lane: a turnaround plaza's inner ring is too tight for their rigid bodies
+def lane_maxl(t, lane):      # long vehicles keep to the outer lane: a turnaround plaza's inner ring is too tight for their rigid bodies (profiled roads size lanes by width instead)
+    if (t, lane) in LANE_W: return 999
     same = [l for l in LANES[t] if (l > 0) == (lane > 0)]
     return 62 if abs(lane) <= min(abs(l) for l in same) else 999
 MIX = {'broad_arterial': (.35, .2, .25, .2), 'flyover': (.15, .15, .4, .3), 'market_street': (.4, .35, .15, .1), 'underpass_road': (.3, .3, .2, .2), 'canopy_avenue': (.4, .2, .3, .1), 'metro_road': (.2, .2, .4, .2), 'highway': (.1, .1, .4, .4), 'residential_lane': (.7, .2, .1, 0), 'muddy_lane': (.5, .2, .1, .2)}
@@ -197,9 +203,36 @@ def _under(o):
 nb0 = len(O); O = [o for o in O if not _under(o)]; print('removed under decks:', nb0 - len(O))
 # nothing solid (trees, poles, stalls, props, people) stands on the carriageway: a rider must always be able to enter a junction. Cows are exempt (they are the road hazard).
 _sf = (lambda a: a if a.ndim == 2 else a[:, :, 0])(np.asarray(Image.open(outd + '/surface.png')))
+# voxel roads: the carriageway is the profile's asphalt + kerb (everything inside the footpath bands), measured from the real centreline
+_VR = []
+if os.path.exists(outd + '/profiles.json'):
+    _PF = json.load(open(outd + '/profiles.json'))
+    for _id in json.load(open(cp.replace('.compiled.json', '.area.json'))).get('voxelRoads', []) if os.path.exists(cp.replace('.compiled.json', '.area.json')) else []:
+        _r = next(r for r in D['roads'] if r['id'] == _id); _p = _PF.get(_r['sections'][0]['norm'])
+        if _p: _VR.append((_r['samples'], _p['width'] / 2 - _p['bands'][0][1], _p['width'] / 2))
+def _vr_off(x, y):      # (|lateral offset|, carriageway half width, road half width, signed offset, nearest sample) for the nearest voxel road, or None
+    best = None
+    for sa_, cw, hw_ in _VR:
+        q = min(sa_, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2)
+        if math.hypot(q[0] - x, q[1] - y) > hw_ + 40 or q is sa_[0] or q is sa_[-1]: continue
+        sd = -(x - q[0]) * math.sin(q[2]) + (y - q[1]) * math.cos(q[2])
+        if best is None or abs(sd) < best[0]: best = (abs(sd), cw, hw_, sd, q)
+    return best
+# roadside items on a voxel road stand on its footpath band: anything placed reaching over the kerb is moved back onto the footpath (keeping its place along the road)
+for o in O:
+    if o.get('k') in ('b', 'c', None) or o.get('z') is not None: continue
+    v = _vr_off(o['x'], o['y'])
+    if not v or v[0] >= v[2]: continue
+    r_ = min(6, max(L[o['m']]['size'][:2]) / 2) if o['m'] in L else 4; d, cw, hw_, sd, q = v
+    if d - r_ >= cw + 1: continue
+    nd = min(hw_ - 1, cw + 1 + r_) * (1 if sd >= 0 else -1); dx, dy = -math.sin(q[2]), math.cos(q[2])
+    o['x'] = round(o['x'] + dx * (nd - sd), 1); o['y'] = round(o['y'] + dy * (nd - sd), 1)
 def _onroad(o):
     if o.get('k') in ('b', 'c', None): return False
-    x, y = int(o['x']), int(o['y']); return 0 <= x < W and 0 <= y < H and _sf[H - 1 - y, x] in (1, 2)
+    x, y = int(o['x']), int(o['y'])
+    v = _vr_off(o['x'], o['y'])
+    if v and v[0] < v[2]: r_ = max(L[o['m']]['size'][:2]) / 2 if o['m'] in L else 4; return v[0] - min(r_, 6) < v[1]      # on a voxel road: anything reaching onto asphalt or kerb goes
+    return 0 <= x < W and 0 <= y < H and _sf[H - 1 - y, x] in (1, 2)
 nb0 = len(O); O = [o for o in O if not _onroad(o)]; print('removed from carriageway:', nb0 - len(O))
 json.dump({'objects': O, 'traffic': T, 'lanes': LN, 'bld': nb}, open(outd + '/objects.json', 'w'), separators=(',', ':'))
 from collections import Counter

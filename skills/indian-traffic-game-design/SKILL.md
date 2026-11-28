@@ -60,6 +60,7 @@ One composed height field per chunk; road, kerb, drain, footpath, patches, holes
 - NPC ride response: every NPC vehicle gets a cheap suspension reading the same surface lookup so bounce is clearly visible; pedestrians get a visible walk bob. Tiny sub-centimetre bob is not enough.
 - Road character (Ravi, rounds 3-4): only muddy lanes are rugged everywhere. Every other road is mostly smooth asphalt with some broken stretches, lone potholes and the odd ditch, visible on every main road (placed clear of junctions).
 - Gameplay maps (height, surface class) ship as raw gzipped bytes and are never decoded through a canvas: Safari adds anti-fingerprinting noise to canvas read-back, which made every road lumpy on iPhone (D32).
+- Roads are voxels, never a painted texture (D33): each road type's profile is laid along the curve voxel by voxel into one composed height field with real kerbs, medians and potholes; the renderer, the bike and surface classes all read that field. Lanes come from the profile (main lane + kerb-side two-wheeler strip on arterials). Roadside items stand on the footpath band.
 - Hole and damage families, not circles: irregular potholes, elongated trenches, manholes, edge crumble, patched rectangles, ruts, open drains, broken slabs. They blend into the road as the user liked. Physics reads heights, so any shape works.
 - Materials: asphalt, patched, cracked, dirt, mud (slip, deep ruts, puddles).
 

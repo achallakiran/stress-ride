@@ -37,7 +37,8 @@ export class TrafficNet {
   nearestS(road, x, y) { let bd = 1e18, bs = 0; for (const s of this.R[road].samples) { const d = (s[0] - x) ** 2 + (s[1] - y) ** 2; if (d < bd) { bd = d; bs = s[3]; } } return bs; }
   endOf(road, s) { const sa = this.R[road].samples, len = sa[sa.length - 1][3]; return s < 70 ? 0 : s > len - 70 ? 1 : null; }
   pickLane(road, sign, s, only, cost) { const c = (only || this.byRoad.get(road) || []).filter(L => L.sign === sign); if (!c.length) return null; let best = [], bd = 1e18; for (const L of c) { const d = s < L.a ? L.a - s : s > L.b ? s - L.b : 0; if (d < bd - 1e-6) { bd = d; best = [L]; } else if (Math.abs(d - bd) < 1e-6) best.push(L); } if (cost) { let m = 1e18; for (const L of best) m = Math.min(m, cost(L)); best = best.filter(L => cost(L) <= m + 1e-6); } return best[Math.floor(this.rnd() * best.length)]; }
-  publish(t, a) { const c = t.c; t.px = c.x; t.py = c.y; t.th = c.psi; t.pz = (a || t.q[0].p.at(t.q[0].u)).z; t.level = t.q[0].level; t.v = c.v; t.vx = Math.cos(c.psi) * c.v; t.vy = Math.sin(c.psi) * c.v; }
+  publish(t, a) { const c = t.c; const f = t.pub; t.ox = f ? t.px : c.x; t.oy = f ? t.py : c.y; t.oth = f ? t.th : c.psi; t.pub = 1;      // last published pose, so the renderer can draw between ticks
+    t.px = c.x; t.py = c.y; t.th = c.psi; t.pz = (a || t.q[0].p.at(t.q[0].u)).z; t.level = t.q[0].level; t.v = c.v; t.vx = Math.cos(c.psi) * c.v; t.vy = Math.sin(c.psi) * c.v; }
   // ---------- planning ----------
   // Try to build lane -> connector -> lane starting near uEnd on the vehicle's last lane segment. sTf(A) gives the road s to aim at on lane L2 for a connector leaving pose A.
   connect(t, last, uEnd, L2, sTf, kind, mk) {
@@ -99,7 +100,7 @@ export class TrafficNet {
   // ---------- per-tick ----------
   update(dt, rider, cows) {
     this.events.length = 0; const r = this.rb; r.px = rider.x; r.py = rider.y; r.th = rider.psi; r.pz = rider.z; r.level = rider.deck ? 1 : 0; r.v = Math.abs(rider.v); r.vx = Math.cos(rider.ang) * rider.v; r.vy = Math.sin(rider.ang) * rider.v; this.cows = cows;
-    this.acc += Math.min(dt, .1); while (this.acc >= NET.step) { this.acc -= NET.step; this.time += NET.step; this.tick(NET.step); }
+    this.acc += Math.min(dt, .1); while (this.acc >= NET.step) { this.acc -= NET.step; this.time += NET.step; this.tick(NET.step); } this.alpha = this.acc / NET.step;
   }
   // Waiting cycles (A waits for B, B for A, or longer rings round a junction box) cannot clear on their own. In each one, exactly one member, the highest in a single strict order
   // (priority, then lower id), stops counting the vehicle it waits for for a moment and moves on; everyone else keeps waiting. Its own sensing still sees everyone else.

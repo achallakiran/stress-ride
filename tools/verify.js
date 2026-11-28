@@ -147,6 +147,12 @@ ok(bz - 7 - Math.min(...rd('panathur').map(x => x[4])) >= 44, 'rail bridge clear
 { const out = a1, R = out.roads.filter(r => !r.overlay && !r.id.startsWith('loop')); let open = [];
   for (const r of R) for (const [end, e] of [['start', r.samples[0]], ['end', r.samples[r.samples.length - 1]]]) { const touches = out.roads.some(o => o !== r && o.samples.some(t => Math.hypot(t[0] - e[0], t[1] - e[1]) < 60 && Math.abs(t[4] - e[4]) < 20)); const plaza = (out.plazas || []).some(p => p.road === r.id && p.end === end); if (!touches && !plaza) open.push(r.id + ':' + end); }
   ok(open.length === 0, 'no dead ends: every road end joins a road or has a turnaround plaza' + (open.length ? ' (open: ' + open.join(', ') + ')' : ' (' + (out.plazas || []).length + ' plazas)')); }
+// ---------- voxel roads (gen/area/roadvox.js) ----------
+{ const f = path.join(__dirname, '../area/data/roadvox.bin.b64.txt'), h = () => fs.existsSync(f) ? crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') : null, a = h();
+  cp.execFileSync(process.execPath, [path.join(__dirname, '../gen/area/roadvox.js')], {encoding: 'utf8'});
+  ok(a && a === h(), 'voxel roads regenerate byte-identical (deterministic)');
+  const pf = JSON.parse(fs.readFileSync(path.join(__dirname, '../area/data/profiles.json'), 'utf8'));
+  ok(Object.values(pf).every(p => p.lanes.every(l => Math.abs(l.off) + l.maxw / 2 < p.width / 2 - p.bands[0][1] - 2)), 'every profiled lane, with its widest vehicle, stays inside the drawn carriageway'); }
 // ---------- NPC traffic (headless run of the ride's TrafficNet on the generated area) ----------
 { let r = null; try { r = JSON.parse(cp.execFileSync(process.execPath, [path.join(__dirname, 'verify_traffic.mjs'), '600'], {encoding: 'utf8'}).trim().split('\n').pop()); } catch (e) { r = null; }
   ok(!!r, 'traffic simulation runs headless');

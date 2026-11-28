@@ -6,7 +6,7 @@ export const surfaceName = c => SURF_NAMES[c] || 'Ground';
 export async function createSurface(world, dataDir = './data/') {
   const {W, H, G, hAt, R, area, objs, lib, structObs} = world;
   const sd = await loadBytes(dataDir + 'surface.bin.b64.txt'); if (sd.length !== W * H) throw new Error('surface map size ' + sd.length);      // exact bytes, never via a canvas
-  const cls = (x, y) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return 99; return sd[(H - 1 - y) * W + x]; };
+  const rv = world.rv, cls = (x, y) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return 99; if (rv) { const c = rv.cls(x, y); if (c >= 0) return c; } return sd[(H - 1 - y) * W + x]; };      // voxel roads first: drawn surface = ridden surface
   // ---- decks (elevated roads) and nearest-road grids
   const CELL = 48, deckGrid = new Map(), roadGrid = new Map(), key = (i, j) => i * 4096 + j;
   for (const r of area.roads) {

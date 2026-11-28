@@ -23,4 +23,4 @@ Skills snapshot: skills/ holds read-only copies of the three Claude skills (as s
 
 
 ## Area map (M2 revision)
-`area/index.html` is the interactive connected map (Utopia -> Bagmane). Rebuild: `node gen/area/compile.js && node gen/area/library.js && python3 tools/area_raster.py data/areas/utopia_bagmane.compiled.json area/data && python3 tools/area_objects.py data/areas/utopia_bagmane.compiled.json area/data && cp data/areas/utopia_bagmane.compiled.json area/data/compiled.json`. Serve `area/` over http to view.
+`area/index.html` is the interactive connected map (Utopia -> Bagmane). Rebuild: `node gen/area/compile.js && node gen/area/library.js && python3 tools/area_raster.py data/areas/utopia_bagmane.compiled.json area/data && node gen/area/roadvox.js && python3 tools/area_objects.py data/areas/utopia_bagmane.compiled.json area/data && cp data/areas/utopia_bagmane.compiled.json area/data/compiled.json`. Serve `area/` over http to view.
