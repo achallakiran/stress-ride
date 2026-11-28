@@ -35,6 +35,7 @@ export async function createSurface(world, dataDir = './data/') {
     const zb = o.z ?? hAt(o.x, o.y); addBox({x: o.x, y: o.y, a: o.a, hw, hd, soft, r: Math.hypot(hw, hd), kind: o.k, zBot: zb, zTop: zb + (TREE.test(o.m) ? 30 : L.size[2])});
   }
   for (const p of structObs) addBox({x: p.x, y: p.y, a: 0, hw: p.r, hd: p.r, soft: false, r: p.r * 1.5, kind: 'pier', zTop: p.top});
+  for (const p of area.plazas || []) { const r = p.ri * .9; addBox({x: p.x, y: p.y, a: 0, hw: r * .8, hd: r * .8, soft: false, r: r * 1.2, kind: 'island'}); addBox({x: p.x, y: p.y, a: Math.PI / 4, hw: r * .8, hd: r * .8, soft: false, r: r * 1.2, kind: 'island'}); }    // turnaround islands
   // circle (px,py,r) vs oriented box -> contact {nx, ny, depth} or null
   function circleBox(px, py, r, b) { const c = Math.cos(b.a), s = Math.sin(b.a), dx = px - b.x, dy = py - b.y, lx = dx * c + dy * s, ly = -dx * s + dy * c;
     const qx = Math.max(-b.hw, Math.min(b.hw, lx)), qy = Math.max(-b.hd, Math.min(b.hd, ly)), ex = lx - qx, ey = ly - qy, d2 = ex * ex + ey * ey;

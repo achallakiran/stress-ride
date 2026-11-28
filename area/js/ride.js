@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import {buildWorld} from './world.js';
 import {createSurface, surfaceName} from './surface.js';
 import {Bike, SURF} from './bike.js';
-import {NpcReactions, LaneKeeping} from './npc.js';
+import {NpcReactions} from './npc.js';
+import {TrafficNet} from './traffic.js';
 import {Cows} from './cows.js';
 import {Input} from './input.js';
 import {Sound} from './audio.js';
@@ -25,13 +26,15 @@ const lt = $('lt'); lt.textContent = 'Loading map data…';
 const world = await buildWorld(THREE, scene, {chunk: 450, dynamicCows: true});
 lt.textContent = 'Building surfaces…';
 const S = await createSurface(world), {area, hAt, tv, W, H, G, geoOf, vmat} = world;
+const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+const lanes = new TrafficNet(world); world.state.net = lanes;      // lanes + routing exist before anything is placed
 // ---- spawn at Brigade Utopia, facing the ORR end of the Utopia road
 const lm = Object.fromEntries(area.landmarks.map(l => [l.label, l.at])), ut = area.roads.find(r => r.id === 'utopia').samples;
 let si = 0, sd = 1e9; ut.forEach((s, i) => { const d = Math.hypot(s[0] - lm['BRIGADE UTOPIA'][0], s[1] - lm['BRIGADE UTOPIA'][1]); if (d < sd) { sd = d; si = i; } });
 const toEnd = ut.length - 1 - si > si ? 1 : -1, sp = ut[si + 6 * toEnd] || ut[si], th0 = Math.atan2(sp[1] - ut[si][1], sp[0] - ut[si][0]) + (toEnd < 0 ? 0 : 0);
-const spawnAt = (s, psi) => ({x: s[0] + Math.cos(psi + Math.PI / 2) * 9, y: s[1] + Math.sin(psi + Math.PI / 2) * 9, psi});     // left-hand traffic: keep to the left of the heading
-const bike = new Bike(S, hAt, W, H, spawnAt(ut[si], th0)), input = new Input(document), npc = new NpcReactions(), snd = new Sound();
-const cows = new Cows(world, S, scene), lanes = new LaneKeeping(tv), cowHint = new WeakSet();
+const spawnAt = (s, psi, road) => { const sg = Math.cos(wrap(psi - s[2])) > 0 ? 1 : -1, L = road ? lanes.pickLane(road, sg, s[3]) : null, off = L ? L.lane : sg * 9; return {x: s[0] - Math.sin(s[2]) * off, y: s[1] + Math.cos(s[2]) * off, psi}; };   // start in the lane traffic of that direction uses (keep left)
+const bike = new Bike(S, hAt, W, H, spawnAt(ut[si], th0, 'utopia')), input = new Input(document), npc = new NpcReactions(), snd = new Sound();
+const cows = new Cows(world, S, scene), cowHint = new WeakSet();
 const mesh = new THREE.Mesh(geoOf('bike_rider'), new THREE.MeshLambertMaterial({vertexColors: true})); mesh.castShadow = true; mesh.rotation.order = 'YZX'; scene.add(mesh);
 // ---- splash particles
 const NP = 220, ppos = new Float32Array(NP * 3), pvel = new Float32Array(NP * 3), plife = new Float32Array(NP); let pi = 0;
@@ -46,9 +49,8 @@ const mini = $('mini'), mx = mini.getContext('2d'), base = document.createElemen
 const goal = lm['BAGMANE TECH PARK'];
 // ---- helpers
 let toastT = 0; const toast = (t, ms = 900) => { const e = $('toast'); e.textContent = t; e.style.opacity = 1; toastT = ms / 1000; };
-const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
-function respawn() { let best = null, bd = 1e9; for (const r of area.roads) { if (r.id === 'orr_fly' || r.id.startsWith('loop')) continue; for (let i = 0; i < r.samples.length - 1; i++) { const s = r.samples[i], d = Math.hypot(s[0] - bike.x, s[1] - bike.y); if (d < bd) { bd = d; best = [s, r.samples[i + 1]]; } } }
-  const s = best[0], psi = Math.cos(wrap(s[2] - bike.psi)) > 0 ? s[2] : s[2] + Math.PI, p = spawnAt(s, psi); Object.assign(bike, {x: p.x, y: p.y, psi, ang: psi, v: 0, lean: 0, zOff: 0, zOffV: 0}); bike.z = S.driveZ(p.x, p.y, hAt(p.x, p.y)).z; toast('Reset'); }
+function respawn() { let best = null, bd = 1e9; for (const r of area.roads) { if (r.id === 'orr_fly' || r.id.startsWith('loop')) continue; for (let i = 0; i < r.samples.length - 1; i++) { const s = r.samples[i], d = Math.hypot(s[0] - bike.x, s[1] - bike.y); if (d < bd) { bd = d; best = [s, r.samples[i + 1], r.id]; } } }
+  const s = best[0], psi = Math.cos(wrap(s[2] - bike.psi)) > 0 ? s[2] : s[2] + Math.PI, p = spawnAt(s, psi, best[2]); Object.assign(bike, {x: p.x, y: p.y, psi, ang: psi, v: 0, lean: 0, zOff: 0, zOffV: 0}); bike.z = S.driveZ(p.x, p.y, hAt(p.x, p.y)).z; toast('Reset'); }
 let view = 0; $('bView').onclick = () => { view = 1 - view; $('bView').textContent = view ? 'High' : 'Chase'; }; $('bReset').onclick = respawn;
 let camYaw = bike.psi, camPos = new THREE.Vector3(), started = false, finished = false, acc = 0, tClock = performance.now(), fpsE = 60, lowT = 0, cullT = 0, now = 0;
 $('go').textContent = 'Tap to ride'; lt.textContent = ''; $('go').onclick = () => { started = true; $('start').style.display = 'none'; snd.init(); if (snd.ctx) snd.ctx.resume(); };
@@ -96,5 +98,5 @@ function frame() {
   if (!finished && dg < 130 && started) { finished = true; const s = bike.stats; $('res').innerHTML = `Time ${Math.floor(s.time / 60)}:${String(Math.floor(s.time % 60)).padStart(2, '0')} · Distance ${(s.dist * .08 / 1000).toFixed(1)} km<br>Bumps ${s.hits} · Close calls ${s.soft} · Potholes ${s.potholes}`; $('end').style.display = 'flex'; }
   renderer.render(scene, camera);
 }
-window.__ride = {bike, input, S, world, cows, lanes, npc, setQ: n => { q = n; applyQuality(); }, start: () => $('go').click(), respawn, frame};
+window.__ride = {spawnAt, bike, input, S, world, cows, lanes, npc, setQ: n => { q = n; applyQuality(); }, start: () => $('go').click(), respawn, frame};
 frame();

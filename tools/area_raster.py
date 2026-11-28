@@ -93,6 +93,9 @@ for road in ground_roads:           # carriageways last so junctions merge into 
     for pts, kind, h, a in road_faces(road):
         if kind in CARR: poly(gd, pts, COL.get(kind, (150, 150, 150))); poly(hd, pts, max(0, h)); poly(SRF, pts, SC.get(kind, 4))
 JX = [(j['x'], j['y']) for j in D['junctions'] if j['kind'] != 'grade_separated']
+PLZ = D.get('plazas', []); JX += [(p['x'], p['y']) for p in PLZ]
+for p in PLZ:       # turnaround plaza: asphalt disc (class 1), keep-out margin
+    c = (p['x'], Y(p['y'])); R_ = p['r']; gd.ellipse([c[0] - R_, c[1] - R_, c[0] + R_, c[1] + R_], fill=COL.get('asphalt', (62, 62, 68))); SRF.ellipse([c[0] - R_, c[1] - R_, c[0] + R_, c[1] + R_], fill=1); kd.ellipse([c[0] - R_ - 14, c[1] - R_ - 14, c[0] + R_ + 14, c[1] + R_ + 14], fill=255)
 def near_jx(x, y, r): return any(math.hypot(x - a, y - b) < r for a, b in JX)
 for road in ground_roads:           # keepout: carriageway + generous margin
     sa = road['samples']
@@ -113,27 +116,39 @@ def blob(cx, cy, rx, ry, k, ring, fill, spec=True):
     if spec:
         gd.polygon([(cx + (p[0] - cx) * 0.45 - 1, Y(cy) + (p[1] - Y(cy)) * 0.45 - 1) for p in pts], fill=(196, 150, 100))   # lighter puddle centre
         for _ in range(int(rx * ry / 5)): px = cx + rnd.uniform(-rx * 1.3, rx * 1.3); py = Y(cy) + rnd.uniform(-ry * 1.3, ry * 1.3); gd.point((px, py), fill=(52, 50, 54))
-DENS = {'muddy_lane': 1.0, 'residential_lane': 0.55, 'market_street': 0.4, 'underpass_road': 0.5, 'canopy_avenue': 0.2, 'broad_arterial': 0.12, 'metro_road': 0.12, 'highway': 0.04}
+# Damage character (design rule): muddy lanes are rugged everywhere; every other road is smooth with RARE broken stretches (clustered potholes) and occasional ditches.
+BAD = {'residential_lane': .5, 'market_street': .4, 'underpass_road': .25, 'canopy_avenue': .25, 'broad_arterial': .2, 'metro_road': .15, 'highway': .08}
+CW = {'muddy_lane': 28, 'residential_lane': 14, 'market_street': 22, 'underpass_road': 22, 'canopy_avenue': 22, 'broad_arterial': 40, 'metro_road': 38, 'highway': 60}
 for road in ground_roads:
-    sa = road['samples']
+    sa = road['samples']; L_ = sa[-1][3]; stretches = []; ditches = []
+    if not road['id'].startswith('muddy'):
+        c0 = rnd.uniform(120, 420)
+        while c0 < L_ - 80:
+            tt = sa[min(range(len(sa)), key=lambda q: abs(sa[q][3] - c0))][5]; tn = road['sections'][tt]['norm']
+            if rnd.random() < BAD.get(tn, .2): stretches.append((c0, c0 + rnd.uniform(40, 90)))
+            if rnd.random() < BAD.get(tn, .2) * .5: ditches.append(c0 + rnd.uniform(150, 300))
+            c0 += rnd.uniform(380, 760)
     for i in range(3, len(sa) - 3, 1):
         s = sa[i]; sec = road['sections'][s[5]]; t = sec['norm']; px, py, th = s[:3]; nx, ny = -math.sin(th), math.cos(th)
         # lane markings
         if t in ('market_street', 'canopy_avenue', 'broad_arterial', 'metro_road', 'underpass_road', 'highway') and (i % 6) < 3 and not near_jx(px, py, sec['width'] / 2 + 12):
             offs = {'market_street': [0], 'canopy_avenue': [0], 'underpass_road': [0], 'broad_arterial': [-22, 22], 'metro_road': [-20, 20], 'highway': [-34, 34]}[t]
             for o in offs: poly(gd, [(px + nx * o - 0.8 * nx, py + ny * o - 0.8 * ny), (px + nx * o + 0.8 * nx, py + ny * o + 0.8 * ny), (px + nx * o + 0.8 * nx + math.cos(th) * 5, py + ny * o + 0.8 * ny + math.sin(th) * 5), (px + nx * o - 0.8 * nx + math.cos(th) * 5, py + ny * o - 0.8 * ny + math.sin(th) * 5)], (236, 228, 208))
-        if t == 'highway' or t == 'broad_arterial':
-            for o in (-(sec['width'] / 2 - 18), sec['width'] / 2 - 18): pass
         if i % 5: continue
-        if rnd.random() < DENS.get(t, 0.1) * 0.7 and not s[6]:
-            cw = {'muddy_lane': 28, 'residential_lane': 14, 'market_street': 22, 'underpass_road': 22, 'canopy_avenue': 22, 'broad_arterial': 40, 'metro_road': 38, 'highway': 60}.get(t, 20)
+        cw = CW.get(t, 20); inb = any(a0 <= s[3] <= a1 for a0, a1 in stretches); dit = any(abs(s[3] - d0) < 10 for d0 in ditches)
+        pr = 1.0 * .7 if t == 'muddy_lane' else (.55 if inb else .006)
+        if (rnd.random() < pr and not s[6] and not near_jx(px, py, 60)):
             o = rnd.uniform(-cw, cw); rx = rnd.choice([4, 6, 9, 13, 18]) * (1.6 if t == 'muddy_lane' else 1); ry = rnd.choice([4, 6, 10, 5, 8]) * (1.4 if t in ('muddy_lane', 'residential_lane') else 1); wet = rnd.random() < 0.65
-            blob(px + nx * o, py + ny * o, rx, ry, rnd.uniform(0, 6), (46, 46, 50), (150, 106, 66) if wet else (58, 56, 60)) if not near_jx(px, py, 60) else None
+            blob(px + nx * o, py + ny * o, rx, ry, rnd.uniform(0, 6), (46, 46, 50), (150, 106, 66) if wet else (58, 56, 60))
+        if dit and not s[6] and not near_jx(px, py, 60) and abs(s[3] - min(ditches, key=lambda d0: abs(s[3] - d0))) < 6:   # ditch: a wide trench across the lane
+            blob(px, py, 3.5, min(cw * .85, 36), rnd.uniform(0, 6), (40, 40, 44), (58, 56, 60), spec=False)
         if t == 'muddy_lane' and i % 2 == 0:
             for o in (-14, 12):
                 oo = o + math.sin(i / 5) * 3; gd.line([(px + nx * oo, Y(py + ny * oo)), (px + nx * oo + math.cos(th) * 8, Y(py + ny * oo + math.sin(th) * 8))], fill=(86, 60, 38), width=4); SRF.line([(px + nx * oo, Y(py + ny * oo)), (px + nx * oo + math.cos(th) * 8, Y(py + ny * oo + math.sin(th) * 8))], fill=7, width=4)
         if t in ('market_street', 'residential_lane', 'broad_arterial', 'underpass_road') and rnd.random() < 0.03:  # patched tar
             o = rnd.uniform(-18, 18); poly(gd, [(px + nx * o, py + ny * o), (px + nx * (o + 10) + math.cos(th) * 14, py + ny * (o + 10) + math.sin(th) * 14), (px + nx * (o + 10) + math.cos(th) * 16, py + ny * (o + 10) + math.sin(th) * 16), (px + nx * o + math.cos(th) * 8, py + ny * o + math.sin(th) * 8)], (44, 44, 48))
+for p in PLZ:       # island: kerbed paver disc (class 4) in the middle of each plaza
+    c = (p['x'], Y(p['y'])); ri = p['ri']; gd.ellipse([c[0] - ri - 3, c[1] - ri - 3, c[0] + ri + 3, c[1] + ri + 3], fill=(196, 188, 168)); gd.ellipse([c[0] - ri, c[1] - ri, c[0] + ri, c[1] + ri], fill=(118, 142, 84)); SRF.ellipse([c[0] - ri - 3, c[1] - ri - 3, c[0] + ri + 3, c[1] + ri + 3], fill=4)
 # earth mounds beside nala / muddy lanes (height bumps + colour)
 mound = np.zeros((H, W), np.float32)
 def add_mound(cx, cy, r, hgt):

@@ -123,3 +123,11 @@ G1 (variant review) approved after the ext variants (87, `gen/variants/ext.js`) 
 - Contacts: head-on hits still cost most speed, glancing scrapes cost little and slide the bike along the obstacle; hit/pothole/vehicle events have cooldowns; mud/ruts/open ground/puddle grip raised so slow surfaces stay rideable.
 - NPCs (`NPC` in npc.js): brake early for the rider's current and predicted (0.9 s) position, freeze if overlapped, honk, release quickly; contact no longer freezes the vehicle ahead.
 - Traffic never pops in view: a vehicle drives 50 voxels past its lane end, is hidden, and re-enters at the lane start only when that point is more than 280 voxels from the rider and clear (`t.off`).
+
+### D30 Ride feedback round 3 (road character, no dead ends, real traffic network, levels, spawn)
+- Road damage rule (`tools/area_raster.py`): muddy lanes are rugged everywhere; every other road is smooth with rare clustered broken stretches (per-type `BAD` odds) and occasional ditches, instead of a pothole every few tens of voxels.
+- No dead ends: the compiler adds a turnaround plaza (asphalt disc + kerbed island with a tree, radius from road width) at every road end that touches no other road, including map edges (`plazas` in the compiled area; verified by `tools/verify.js`). The island is a solid obstacle in `surface.js`.
+- Traffic is a lane network (`area/js/traffic.js`, tunables in `NET`): followers brake for leaders; vehicles continue onto the road they meet, onto the flyover deck, or U-turn at plazas; through traffic may turn off at junctions (seeded, capacity-limited so densities stay near design). Nothing vanishes or spawns in view; this replaces the earlier hide-and-respawn approach.
+- NPC behaviour (`npc.js`): stop at `NPC.stop` voxels short of the rider instead of creeping into them, ignore riders on another level, never push.
+- Levels: vehicles and cows more than 10 voxels above/below the rider are ignored for collisions and reactions (flyover vs road beneath).
+- Spawn/respawn: placed in the lane traffic of that heading uses (keep left), not a fixed offset from the centreline.

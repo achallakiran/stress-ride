@@ -40,7 +40,7 @@ export class Bike {
     const fx = Math.cos(this.psi), fy = Math.sin(this.psi), out = [];
     for (const k of [-8, 8]) { out.length = 0; S.contacts(this.x + fx * k, this.y + fy * k, T.radius, out, this.z + 2);
       for (const c of out) this.resolve(c.nx, c.ny, c.depth, c.soft, ev); }
-    if (vehicles) for (let pass = 0; pass < 2; pass++) for (const t of vehicles) { const dx = t.px - this.x, dy = t.py - this.y; if (dx * dx + dy * dy > 6400) continue; const box = {x: t.px, y: t.py, a: t.th, hw: t.len / 2 - 1, hd: t.wid / 2 - 1, soft: false};
+    if (vehicles) for (let pass = 0; pass < 2; pass++) for (const t of vehicles) { const dx = t.px - this.x, dy = t.py - this.y; if (dx * dx + dy * dy > 6400 || Math.abs((t.pz ?? t.z ?? this.z) - this.z) > 10) continue; const box = {x: t.px, y: t.py, a: t.th, hw: t.len / 2 - 1, hd: t.wid / 2 - 1, soft: false};
       for (const k of [-8, 8]) { const c = S.circleBox(this.x + fx * k, this.y + fy * k, T.radius, box); if (c) { this.resolve(c.nx, c.ny, c.depth, false, ev); if (this.vehCd <= 0) { this.vehCd = .5; ev.push({t: 'vehicle', v: t}); } } } }
     // ground, deck, pitch
     const d = S.driveZ(this.x, this.y, this.z); this.deck = d.deck; const tz = d.z; this.z += (tz - this.z) * Math.min(1, dt * 18);

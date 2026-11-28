@@ -46,7 +46,7 @@ function compile(cfg) {
     const sm = withHeading(xy), secs = []; let from = 0;
     r.sections.forEach((sc, k) => { const to = sc.until ? nearestIdx(sm, sc.until, from) : sm.length - 1; secs.push({ type: sc.type, norm: norm(sc.type), from, to, width: widthOf(sc.type) }); from = to; });
     if (r.loop) secs.forEach(s => { s.width = 44; });
-    const road = { id: r.id, name: r.name, overlay: !!r.follow, samples: [], sections: secs };
+    const road = { id: r.id, name: r.name, overlay: !!r.follow, host: r.follow ? r.follow.road : undefined, samples: [], sections: secs };
     // elevation (voxels above ground level) and blend info per sample
     for (let i = 0; i < sm.length; i++) {
       const si = secs.findIndex((s, k) => i >= s.from && (i < s.to || k === secs.length - 1)), sec = secs[si], prev = si > 0 ? secs[si - 1] : null;
@@ -76,8 +76,15 @@ function compile(cfg) {
       const j = { a: A.id, b: B.id, x: +cl.x.toFixed(0), y: +cl.y.toFixed(0), typeA: ta, typeB: tb, kind, dz: +dz.toFixed(1), rule: kind === 'grade_separated' ? 'separated by height or depth' : 'at grade: types must be in the join matrix' };
       if (kind !== 'grade_separated' && !can(ta, tb)) errors.push(`junction ${A.id} x ${B.id} at (${j.x},${j.y}): ${ta} cannot meet ${tb} at grade`);
       junctions.push(j); } }
+  // No dead ends: every road end that touches no other road (open ground or map edge) gets a circular turnaround plaza with a central island, tangent to the old end.
+  const plazas = [];
+  for (const r of roads) { if (r.overlay || r.loopSpec) continue;
+    for (const end of ['start', 'end']) { const sa = r.samples, e = end === 'start' ? sa[0] : sa[sa.length - 1], q = end === 'start' ? sa[Math.min(sa.length - 1, 5)] : sa[Math.max(0, sa.length - 6)];
+      if (roads.some(o => o !== r && o.samples.some(t => Math.hypot(t[0] - e[0], t[1] - e[1]) < 60 && Math.abs(t[4] - e[4]) < 20))) continue;
+      const rad = Math.max(46, r.sections[e[5]].width / 2 + 16), ux = q[0] - e[0], uy = q[1] - e[1], m = Math.hypot(ux, uy) || 1;
+      plazas.push({ road: r.id, end, x: +(e[0] + ux / m * rad).toFixed(1), y: +(e[1] + uy / m * rad).toFixed(1), r: +rad.toFixed(1), ri: +(rad * 0.3).toFixed(1), ex: +e[0].toFixed(1), ey: +e[1].toFixed(1) }); } }
   const railOut = Object.assign({}, cfg.rail, { samples: railSamples(cfg.rail) });
-  return { name: cfg.name, seed: cfg.seed, size: cfg.size, groundLevel: cfg.groundLevel, errors, roads, junctions, rail: railOut, metro: cfg.metro, nala: cfg.nala, lake: cfg.lake, regions: cfg.regions, landmarks: cfg.landmarks, profiles: Object.fromEntries(Object.entries(PROFILES).map(([k, v]) => [k, v.bands])) };
+  return { name: cfg.name, seed: cfg.seed, size: cfg.size, groundLevel: cfg.groundLevel, errors, roads, junctions, plazas, rail: railOut, metro: cfg.metro, nala: cfg.nala, lake: cfg.lake, regions: cfg.regions, landmarks: cfg.landmarks, profiles: Object.fromEntries(Object.entries(PROFILES).map(([k, v]) => [k, v.bands])) };
 }
 if (require.main === module) {
   const f = process.argv[2] || path.join(__dirname, '../../data/areas/utopia_bagmane.area.json'), out = compile(JSON.parse(fs.readFileSync(f, 'utf8')));

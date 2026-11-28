@@ -143,5 +143,9 @@ let mg = 0; for (const id of ['orr_fly', 'loop_ne', 'loop_sw']) { const sa = rd(
 ok(mg <= 0.16, 'flyover and loop ramp grade stays under 16% (max ' + (mg * 100).toFixed(1) + '%)');
 const rs = a1.rail.samples, bz = rs.reduce((m, r) => Math.hypot(r[0] - a1.rail.bridgeAt[0], r[1] - a1.rail.bridgeAt[1]) < Math.hypot(m[0] - a1.rail.bridgeAt[0], m[1] - a1.rail.bridgeAt[1]) ? r : m)[4];
 ok(bz - 7 - Math.min(...rd('panathur').map(x => x[4])) >= 44, 'rail bridge clears the underpass road by 44+ voxels (tallest vehicle 42)');
+// no dead ends: every road end touches another road or has a turnaround plaza
+{ const out = a1, R = out.roads.filter(r => !r.overlay && !r.id.startsWith('loop')); let open = [];
+  for (const r of R) for (const [end, e] of [['start', r.samples[0]], ['end', r.samples[r.samples.length - 1]]]) { const touches = out.roads.some(o => o !== r && o.samples.some(t => Math.hypot(t[0] - e[0], t[1] - e[1]) < 60 && Math.abs(t[4] - e[4]) < 20)); const plaza = (out.plazas || []).some(p => p.road === r.id && p.end === end); if (!touches && !plaza) open.push(r.id + ':' + end); }
+  ok(open.length === 0, 'no dead ends: every road end joins a road or has a turnaround plaza' + (open.length ? ' (open: ' + open.join(', ') + ')' : ' (' + (out.plazas || []).length + ' plazas)')); }
 console.log(fail ? '\n' + fail + ' check(s) FAILED' : '\nall checks passed');
 process.exit(fail ? 1 : 0);

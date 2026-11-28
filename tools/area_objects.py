@@ -149,7 +149,8 @@ for road in D['roads']:
     for s_ in sa: by.setdefault(road['sections'][s_[5]]['norm'], []).append(s_)
     for t, ss in by.items():
         if t not in LANES: continue
-        s0, s1 = ss[0][3] + 70, ss[-1][3] - 70
+        _pz = {q['end']: q for q in D.get('plazas', []) if q['road'] == road['id']}      # traffic turns round before a plaza island
+        s0 = ss[0][3] + (1.7 * _pz['start']['r'] if 'start' in _pz and ss[0][3] < 1 else 70); s1 = ss[-1][3] - (1.7 * _pz['end']['r'] if 'end' in _pz and ss[-1][3] > sa[-1][3] - 1 else 70)
         if s1 - s0 < 120: continue
         for lane in LANES[t]:
             v = SPD[t] * rnd.uniform(.8, 1.15) * (1 if lane > 0 else -1); x = s0 + rnd.uniform(0, GAP[t][1])
@@ -161,6 +162,7 @@ for road in D['roads']:
                 if _p and math.hypot(_p[0][0] - SPAWN[0], _p[0][1] - SPAWN[1]) < 280: x += ln / 2 + 12; continue
                 T.append({'m': m, 'road': road['id'], 's': round(x, 1), 'lane': lane + rnd.uniform(-2, 2) * (kind == 'bike'), 'v': round(v * (1.25 if kind == 'bike' else 1), 1), 'a': round(s0, 1), 'b': round(s1, 1)})
                 x += ln / 2 + rnd.uniform(*GAP[t])
+for _p in D.get('plazas', []): add('ext/tree_rain_tree', _p['x'], _p['y'], rnd.uniform(0, 6), k='t')      # tree on every plaza island
 # nothing stands under an elevated deck (poles and trunks would poke through it)
 _dk = np.array([[q[0], q[1], r['sections'][q[5]]['width'] / 2 + 6 + (22 if True else 0)] for r in D['roads'] if r['id'] == 'orr_fly' or r['id'].startswith('loop') for q in r['samples'] if q[4] > 6])
 def _under(o):
