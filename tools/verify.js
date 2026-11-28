@@ -109,5 +109,22 @@ const prof = JSON.parse(fs.readFileSync(path.join(root, 'data/mobility_profiles.
 ok(EB.REG.filter(r => r[0] === 'vehicles' || r[0] === 'animals').every(r => prof[ld(r[1]).meta.mobilityProfile]), 'every vehicle/animal model names a mobility profile that exists');
 ok(throws(() => BD.building({ type: 'house', floors: 9 })) && throws(() => BD.building({ type: 'tower', width: 500 })) && throws(() => BD.building({ style: 'gothic' })), 'building spec limits are enforced');
 ok(vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 4 })) === vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 4 })) && vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 4 })) !== vk.encodeModel(BD.building({ type: 'apartment', width: 100, floors: 6, seed: 5 })), 'same building spec+seed is identical, a new seed differs');
+
+// 9. stages (M2): join rules, auto bridge, deterministic compile, transitions
+const SC = require('../gen/stage/compile'), JN = require('../gen/stage/joins');
+const stageCfg = JSON.parse(fs.readFileSync(path.join(root, 'data/stages/bangalore_run.json'), 'utf8'));
+const c1 = SC.compile(stageCfg), c2 = SC.compile(stageCfg);
+ok(c1.errors.length === 0, 'bangalore_run stage compiles with no join errors');
+ok(JSON.stringify(c1) === JSON.stringify(c2), 'stage compile is deterministic');
+ok(JSON.stringify(c1) === fs.readFileSync(path.join(root, 'data/stages/bangalore_run.compiled.json'), 'utf8'), 'compiled stage on disk matches config');
+ok(SC.compile({ main: [{ type: 'muddy_lane', length: 200 }, { type: 'highway', length: 200 }] }).errors.length === 1, 'muddy lane directly to highway is rejected');
+ok(SC.compile({ main: [{ type: 'muddy_lane', length: 200 }, { type: 'broad_arterial', length: 200 }] }).errors.length === 1, 'muddy lane directly to arterial is rejected');
+ok(SC.compile({ main: [{ type: 'metro_road', length: 200 }, { type: 'market_street', length: 200 }] }).errors.length === 1, 'metro road directly to market street is rejected');
+const ab = SC.compile({ autoBridge: true, main: [{ type: 'muddy_lane', length: 200 }, { type: 'highway', length: 200 }] });
+ok(ab.errors.length === 0 && ab.main.map(s => s.type).join() === 'muddy_lane,residential_lane,market_street,broad_arterial,highway', 'autoBridge inserts residential, market and arterial between muddy lane and highway');
+ok(Object.keys(JN.JOIN).every(a => JN.JOIN[a].every(b => JN.JOIN[b].includes(a))), 'join matrix is symmetric');
+let contin = true; for (const sg of c1.main.slice(1)) { const i = c1.main.indexOf(sg), pr = c1.main[i - 1].samples, a = pr[pr.length - 1], b = sg.samples[0]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 6 || Math.abs(a[2] - b[2]) > 0.02) contin = false; }
+ok(contin, 'consecutive segments meet with matching position and heading (no kink)');
+ok(c1.main.slice(1).every(sg => sg.transitionIn && sg.transitionIn.length === 48), 'every join has a 48 voxel transition zone');
 console.log(fail ? '\n' + fail + ' check(s) FAILED' : '\nall checks passed');
 process.exit(fail ? 1 : 0);

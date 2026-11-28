@@ -92,3 +92,7 @@ Milestone effect: M2 (road slices) prototype exists in `gen/ext/roads.js`; M3/M4
 
 ## D25 Graded and curved spans (flyover / underpass)
 `gen/ext/ramps.js`: plan curve (constant curvature, config radius) x elevation profile (smoothstep ramp, plateau, ramp; zero slope at both ends so it meets level road with no kink). Ramp length is derived from `maxGrade` (peak slope = 1.5 x rise / length), default 14%. Flyover: embankment below 12 voxels, slab on piers above, parapets. Underpass: retaining walls that rise as the road drops, rail bridge at the dip. Loop ramp = one eased climb along a circular arc. Models over 256 voxels are JSON-only. Game side: SurfaceQuery uses the continuous z(s); voxel stair-steps are only the visual approximation. Joins: a span meets level road only at z = ground, slope 0.
+
+## M2 status: stage layout and joins (built, awaiting gate G2)
+- `gen/stage/joins.js` (matrix + autoBridge), `gen/stage/compile.js` (map as config, curves by signed radius, branches), `data/stages/bangalore_run.json` (12 segments + 2 branches, about 9,200 voxels), `tools/render_stage_top.py` -> `previews/stage_top_view.png`.
+- Not yet in M2: voxel-model assembly of a whole stage into the engine, per-sample height field across joins (blend rules recorded, geometry not yet composed), loop-ramp junction placement, NPC spawning from `zone`.

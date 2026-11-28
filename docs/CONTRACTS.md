@@ -126,3 +126,9 @@ G0: approve this document (folder layout, interfaces, events, stage config, join
 
 ## Span spec (gen/ext/ramps.js)
 `{kind: flyover|underpass, rise 12-60, maxGrade 0.06-0.22, plateau, width 30-90, radius 0 (straight) or >= max(1.6*width, 60), loop}`; anchors `start`, `end`, `ground_level`; `meta.grade.peak`.
+
+## Stage config and join matrix (M2, final)
+Stage = `data/stages/<name>.json`: `{name, seed, startHeading, autoBridge, main: [{type, length, radius (signed, 0 straight), zone, span?}], branches: [{fromSegment, at, side, segments}], landmarks}`. `node gen/stage/compile.js` writes `<name>.compiled.json` (centreline samples every 4 voxels, per-segment width, transitions, profiles).
+Join matrix (symmetric, enforced by gen/stage/joins.js and verify.js): muddy_lane: residential_lane. residential_lane: muddy_lane, market_street. market_street: residential_lane, canopy_avenue, broad_arterial, underpass_road. canopy_avenue: market_street, broad_arterial, underpass_road. broad_arterial: market_street, canopy_avenue, metro_road, underpass_road, highway, flyover. metro_road: broad_arterial. underpass_road: market_street, canopy_avenue, broad_arterial. highway: broad_arterial, flyover. flyover: broad_arterial, highway.
+Anything else is a compile error; with `autoBridge: true` the shortest chain of allowed types is inserted (muddy_lane to highway becomes muddy_lane, residential_lane, market_street, broad_arterial, highway).
+Transition: 48 voxels at the start of every segment whose type differs from the previous one: width, surface colour and edge kit blend, band set switches at 50%. Segments meet with matching position and heading.

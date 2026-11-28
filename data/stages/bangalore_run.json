@@ -1,0 +1,124 @@
+{
+ "name": "Bangalore run: home lane to the tech park",
+ "seed": 20261128,
+ "startHeading": 0,
+ "autoBridge": false,
+ "main": [
+  {
+   "type": "residential_lane",
+   "length": 520,
+   "radius": 0,
+   "zone": "old_homes"
+  },
+  {
+   "type": "market_street",
+   "length": 820,
+   "radius": 700,
+   "zone": "market"
+  },
+  {
+   "type": "broad_arterial",
+   "length": 1000,
+   "radius": 0,
+   "zone": "orr"
+  },
+  {
+   "type": "metro_road",
+   "length": 900,
+   "radius": -800,
+   "zone": "metro"
+  },
+  {
+   "type": "broad_arterial",
+   "length": 500,
+   "radius": 0,
+   "zone": "orr"
+  },
+  {
+   "type": "flyover_span",
+   "length": 0,
+   "radius": 0,
+   "span": {
+    "rise": 36,
+    "plateau": 140
+   },
+   "zone": "flyover"
+  },
+  {
+   "type": "broad_arterial",
+   "length": 500,
+   "radius": 500,
+   "zone": "orr"
+  },
+  {
+   "type": "canopy_avenue",
+   "length": 900,
+   "radius": 650,
+   "zone": "hal_canopy"
+  },
+  {
+   "type": "underpass_road",
+   "length": 620,
+   "radius": 0,
+   "zone": "rail_underpass"
+  },
+  {
+   "type": "broad_arterial",
+   "length": 600,
+   "radius": -500,
+   "zone": "orr"
+  },
+  {
+   "type": "highway",
+   "length": 1300,
+   "radius": -600,
+   "zone": "highway"
+  },
+  {
+   "type": "broad_arterial",
+   "length": 600,
+   "radius": 0,
+   "zone": "tech_park"
+  }
+ ],
+ "branches": [
+  {
+   "fromSegment": 0,
+   "at": 300,
+   "side": "left",
+   "segments": [
+    {
+     "type": "muddy_lane",
+     "length": 560,
+     "radius": -500,
+     "zone": "muddy"
+    }
+   ]
+  },
+  {
+   "fromSegment": 1,
+   "at": 380,
+   "side": "right",
+   "segments": [
+    {
+     "type": "residential_lane",
+     "length": 420,
+     "radius": 600,
+     "zone": "old_homes"
+    }
+   ]
+  }
+ ],
+ "landmarks": [
+  {
+   "label": "HOME",
+   "segment": 0,
+   "at": 40
+  },
+  {
+   "label": "TECH PARK",
+   "segment": 11,
+   "at": 560
+  }
+ ]
+}
