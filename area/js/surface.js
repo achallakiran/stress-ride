@@ -23,7 +23,7 @@ export async function createSurface(world, dataDir = './data/') {
   function driveZ(x, y, zHint) { const g = hAt(x, y), d = deckAt(x, y, zHint);
     if (d) { const dd = Math.abs(d.z - zHint); if (dd <= Math.abs(g - zHint) + 0.01 || (d.z - g < 5 && dd < 5)) return {z: d.z, deck: d}; }   // ramps start flush with the road, so a rider at ramp level is carried onto the deck
     return {z: g, deck: null}; }
-  function nearestRoad(x, y) { let best = null, bd = 1e9; near(roadGrid, x, y, 60, e => { const d = Math.hypot(e.x - x, e.y - y); if (d < bd) { bd = d; best = e; } }); return best ? {id: best.road.id, name: best.road.name, type: best.type, label: TYPE_NAMES[best.type] || best.type, d: bd, hw: best.hw} : null; }
+  function nearestRoad(x, y) { let best = null, bd = 1e9; near(roadGrid, x, y, 60, e => { const d = Math.hypot(e.x - x, e.y - y); if (d < bd) { bd = d; best = e; } }); return best ? {id: best.road.id, name: best.road.name, type: best.type, label: TYPE_NAMES[best.type] || best.type, d: bd, hw: best.hw, x: best.x, y: best.y, th: best.th} : null; }
   // ---- solid obstacles: oriented boxes in a spatial hash
   const OC = 80, ob = new Map(), okey = (i, j) => i * 4096 + j, all = [];
   const SOFT = /^(pedestrian|vendor|ext\/child|ext\/vendor|street_dog|ext\/dog)/, TREE = /tree|palm/;

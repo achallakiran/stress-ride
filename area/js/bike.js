@@ -24,7 +24,7 @@ export class Bike {
     this.v += a * dt; if (Math.abs(this.v) < .4 && inp.throttle === 0) this.v = 0;
     // steering: bicycle model; slip makes the travel direction lag the heading on low grip
     this.steer += (inp.steer - this.steer) * Math.min(1, dt * T.steerRate);
-    const delta = this.steer * T.maxSteer / (1 + Math.abs(this.v) / 80), yaw = this.v * Math.tan(delta) / T.wheelbase;
+    const delta = this.steer * T.maxSteer / (1 + Math.abs(this.v) / 80), yaw = -Math.abs(this.v) * Math.tan(delta) / T.wheelbase;   // right input = nose turns right on screen, forwards or reversing
     this.psi = wrap(this.psi + yaw * dt); this.ang = wrap(this.ang + wrap(this.psi - this.ang) * Math.min(1, P.grip * 9 * dt));
     const v = this.v; let nx = this.x + Math.cos(this.ang) * v * dt, ny = this.y + Math.sin(this.ang) * v * dt, blocked = false;
     const c2 = S.cls(nx, ny);
@@ -40,7 +40,7 @@ export class Bike {
     const fx = Math.cos(this.psi), fy = Math.sin(this.psi), out = [];
     for (const k of [-8, 8]) { out.length = 0; S.contacts(this.x + fx * k, this.y + fy * k, T.radius, out, this.z + 2);
       for (const c of out) this.resolve(c.nx, c.ny, c.depth, c.soft, ev); }
-    if (vehicles) for (const t of vehicles) { const dx = t.px - this.x, dy = t.py - this.y; if (dx * dx + dy * dy > 6400) continue; const box = {x: t.px, y: t.py, a: t.th, hw: t.len / 2 - 1, hd: t.wid / 2 - 1, soft: false};
+    if (vehicles) for (let pass = 0; pass < 2; pass++) for (const t of vehicles) { const dx = t.px - this.x, dy = t.py - this.y; if (dx * dx + dy * dy > 6400) continue; const box = {x: t.px, y: t.py, a: t.th, hw: t.len / 2 - 1, hd: t.wid / 2 - 1, soft: false};
       for (const k of [-8, 8]) { const c = S.circleBox(this.x + fx * k, this.y + fy * k, T.radius, box); if (c) { this.resolve(c.nx, c.ny, c.depth, false, ev); t.hold = .7; ev.push({t: 'vehicle', v: t}); } } }
     // ground, deck, pitch
     const d = S.driveZ(this.x, this.y, this.z); this.deck = d.deck; const tz = d.z; this.z += (tz - this.z) * Math.min(1, dt * 18);
@@ -52,7 +52,7 @@ export class Bike {
     this.splashT -= dt; if ((this.cls === 6 || this.cls === 8) && Math.abs(this.v) > 20 && this.splashT <= 0) { ev.push({t: 'splash', v: Math.abs(this.v)}); this.splashT = .09; }
     this.travel += Math.abs(this.v) * dt; const vib = P.rough * (Math.sin(this.travel * .37) + .7 * Math.sin(this.travel * .91 + 1)) * Math.min(1, Math.abs(this.v) / 60) * .6;
     this.zOffV += (-260 * this.zOff - 16 * this.zOffV) * dt; this.zOff += this.zOffV * dt; this.zVis = this.zOff + vib;
-    const lt = Math.max(-.55, Math.min(.55, this.v * yaw / 520)); this.lean += (lt - this.lean) * Math.min(1, dt * 8);
+    const lt = Math.max(-.55, Math.min(.55, -Math.abs(this.v) * yaw / 520)); this.lean += (lt - this.lean) * Math.min(1, dt * 8);
     this.shake = Math.max(0, this.shake - dt * 2.5); this.stats.dist += Math.abs(this.v) * dt; this.stats.time += dt;
   }
   resolve(nx, ny, depth, soft, ev) {

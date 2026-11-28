@@ -110,3 +110,10 @@ G1 (variant review) approved after the ext variants (87, `gen/variants/ext.js`) 
 - `area/ride.html` + `area/js/`: `world.js` (shared world builder, chunked + culled), `surface.js` (surface class map `surface.png`, drivable height incl. decks, obstacles), `bike.js` (physics; all tunables in `TUNE` and `SURF`), `npc.js` (traffic slows and honks), `input.js` (keyboard + touch stick), `audio.js`, `ride.js` (camera, HUD, quality tiers with auto step-down).
 - Surface classes come from `tools/area_raster.py` (`surface.png`): asphalt, concrete, mud, footpath, pothole, puddle, ruts, nala water, lake, rail. Potholes jolt and slow, puddles splash, mud and ruts cut grip (travel direction lags heading).
 - Known limits: decks lift a rider at ramp level (flyover centre lanes force onto the deck); pedestrians and cows are solid; no lane-aware NPC steering yet.
+
+### D28 Ride feedback round 1 (controls, cows, collisions, camera)
+- Controls: touch = horizontal steering stick (left) + GAS and BRAKE/BACK (brakes, then reverses) + HORN/CRUISE. Steering is screen-consistent: right input always turns the nose right, forwards or reversing (`bike.js`).
+- Cows are living obstacles (`area/js/cows.js`, tunables in `COW`): rest until honked at twice within 3 s from within 120 voxels, then stand up, walk to the nearest free roadside and wander along it away from the rider. They collide like traffic bodies.
+- Collisions: dynamic bodies (traffic, cows) resolved in two passes; `LaneKeeping` (npc.js) makes followers brake for leaders per lane+direction+section, so NPCs never overlap, and vehicles re-enter at a road end only when the entry is clear.
+- Camera: `world.cut` dithers out anything between the chase camera and the rider (shader tube, radius `cut.r`); the rider mesh uses its own material.
+- Generator: nothing solid (trees, poles, stalls, props, people) is placed on carriageway surface classes 1/2; cows are exempt.

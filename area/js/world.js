@@ -9,6 +9,8 @@ const [area, objs, lib, groundTex, heightBmp, packBuf] = await Promise.all([
   new THREE.TextureLoader().loadAsync(D + 'ground.jpg'), fetch(D + 'height.png').then(r => r.blob()).then(b => createImageBitmap(b, {colorSpaceConversion: 'none'})),
   fetch(D + 'models.pack.b64.txt').then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream())]);
 const pack = await new Response(packBuf.pipeThrough(new DecompressionStream('gzip'))).json();
+const cows = opts.dynamicCows ? objs.objects.filter(o => o.m.startsWith('ext/cow')) : [];     // the ride animates cows itself; the static viewer keeps them in the chunks
+if (cows.length) objs.objects = objs.objects.filter(o => !o.m.startsWith('ext/cow'));
 const hc = document.createElement('canvas'); hc.width = W; hc.height = H; const hx = hc.getContext('2d', {willReadFrequently: true}); hx.drawImage(heightBmp, 0, 0);
 const hd = hx.getImageData(0, 0, W, H).data;
 const hAt = (x, y) => hd[((H - 1 - Math.max(0, Math.min(H - 1, y | 0))) * W + Math.max(0, Math.min(W - 1, x | 0))) * 4];
@@ -172,7 +174,16 @@ function buildGeo(part, palette, origin) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   geo.setIndex(pos.length / 3 > 65000 ? new THREE.Uint32BufferAttribute(ind, 1) : new THREE.Uint16BufferAttribute(ind, 1)); return geo;
 }
-const vmat = new THREE.MeshLambertMaterial({vertexColors: true}), geos = {};
+// Camera cut-away: fragments of anything standing between the chase camera and the rider dither out inside a tube (radius cut.r; 0 = off), so buildings and tree crowns never block the view.
+const cut = {cam: new THREE.Vector3(), tgt: new THREE.Vector3(), r: 0};
+function withCut(m) { m.onBeforeCompile = sh => { sh.uniforms.uCam = {value: cut.cam}; sh.uniforms.uTgt = {value: cut.tgt}; sh.uniforms.uCutR = {get value() { return cut.r; }};
+  sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying vec3 vWP;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 wp = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nwp = instanceMatrix * wp;\n#endif\nvWP = (modelMatrix * wp).xyz; }');
+  sh.fragmentShader = sh.fragmentShader.replace('void main() {', `varying vec3 vWP; uniform vec3 uCam; uniform vec3 uTgt; uniform float uCutR;
+void main() { if (uCutR > 0.0) { vec3 d = uTgt - uCam; float L = length(d); vec3 n = d / L; float t = dot(vWP - uCam, n);
+  if (t > 0.0 && t < L - 14.0) { float q = length(vWP - (uCam + n * t)); float R = uCutR * (0.3 + 0.7 * smoothstep(0.0, L, t)); float cov = 1.0 - smoothstep(R * 0.35, R, q);
+    vec2 f = floor(mod(gl_FragCoord.xy, 4.0)); float th = (mod(f.x * 7.0 + f.y * 13.0 + f.x * f.y * 3.0, 16.0) + 0.5) / 16.0; if (cov > th) discard; } }`); };
+  return m; }
+const vmat = withCut(new THREE.MeshLambertMaterial({vertexColors: true})), geos = {};
 function geoOf(name) { if (geos[name]) return geos[name]; const m = pack[name], p = m.parts[0]; return geos[name] = buildGeo(p, m.palette, [m.size[0] / 2, m.size[1] / 2, 0]); }
 const chunks = []; const CH = opts.chunk || 1e9, chunkMap = new Map(), dummy = new THREE.Object3D(), tint = new THREE.Color();
 for (const o of objs.objects) { if (!pack[o.m]) continue; const key = Math.floor(o.x / CH) + ',' + Math.floor(o.y / CH) + ',' + o.m; if (!chunkMap.has(key)) chunkMap.set(key, []); chunkMap.get(key).push(o); }
@@ -194,7 +205,7 @@ function stepTraffic(dt, cx = 0, cy = 0, radius = Infinity) {
   const r2 = radius * radius;
   for (const [name, list] of Object.entries(tby)) { const im = tms[name]; let n = 0;
     for (const t of list) {
-      if (state.trafficOn) { t.s += t.v * t.k * dt; if (t.s > t.b) t.s = t.a; if (t.s < t.a) t.s = t.b; }
+      if (state.trafficOn) { t.s += t.v * t.k * (t.kl ?? 1) * dt; if (t.s > t.b || t.s < t.a) { if (!t.canWrap || t.canWrap()) t.s = t.v > 0 ? t.a : t.b; else t.s = t.v > 0 ? t.b : t.a; } }   // re-enter at the far end only when the entry point is clear
       const [x, y, th, z] = sampleAt(t.sa, t.s), nn = [-Math.sin(th), Math.cos(th)];
       t.px = x + nn[0] * t.lane; t.py = y + nn[1] * t.lane; t.pz = G + z; t.th = th + (t.v < 0 ? Math.PI : 0);
       if ((t.px - cx) ** 2 + (t.py - cy) ** 2 > r2) continue;
@@ -210,5 +221,5 @@ function placeTrain(tr, pts, cum, s, zf) { tr.cars.forEach((c, i) => { const ss 
 function stepTrains(t) { placeTrain(rt, railPts, railLen, (t * 40) % (railLen[railLen.length - 1] + 400), ss => G + railZAt(ss) + 1.2);
   placeTrain(mt, metroPts, metroCum, (t * 46) % (metroCum[metroCum.length - 1] + 300), () => G + area.metro.z + .5); }
 const cull = (cx, cy, dist) => { const d2 = dist * dist; for (const m of chunks) { const c = m.userData.c; m.visible = (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < (d2 + 250 * 250); } for (const m of tiles) { const c = m.userData.c; m.visible = (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < (d2 + 420 * 420); } };
-return {structObs, THREE, area, objs, lib, pack, W, H, G, P, hAt, R, flood, waters, state, stepTraffic, stepTrains, tv, tiles, chunks, cull, geoOf, vmat, HS, onPoly, dummy, hd, spline, nrm, deckZ};
+return {cows, cut, structObs, THREE, area, objs, lib, pack, W, H, G, P, hAt, R, flood, waters, state, stepTraffic, stepTrains, tv, tiles, chunks, cull, geoOf, vmat, HS, onPoly, dummy, hd, spline, nrm, deckZ};
 }

@@ -168,6 +168,12 @@ def _under(o):
     rr = _dk[:, 2] - (0 if o.get('k') == 't' else 22)      # trees keep 22 voxels clear of a deck edge so the chase camera is never inside a crown
     return bool(((_dk[:, 0] - o['x']) ** 2 + (_dk[:, 1] - o['y']) ** 2 < rr ** 2).any())
 nb0 = len(O); O = [o for o in O if not _under(o)]; print('removed under decks:', nb0 - len(O))
+# nothing solid (trees, poles, stalls, props, people) stands on the carriageway: a rider must always be able to enter a junction. Cows are exempt (they are the road hazard).
+_sf = (lambda a: a if a.ndim == 2 else a[:, :, 0])(np.asarray(Image.open(outd + '/surface.png')))
+def _onroad(o):
+    if o.get('k') in ('b', 'c', None): return False
+    x, y = int(o['x']), int(o['y']); return 0 <= x < W and 0 <= y < H and _sf[H - 1 - y, x] in (1, 2)
+nb0 = len(O); O = [o for o in O if not _onroad(o)]; print('removed from carriageway:', nb0 - len(O))
 json.dump({'objects': O, 'traffic': T, 'bld': nb}, open(outd + '/objects.json', 'w'), separators=(',', ':'))
 from collections import Counter
 print(len(O), 'objects', Counter(o['k'] for o in O if 'k' in o), len(T), 'vehicles')

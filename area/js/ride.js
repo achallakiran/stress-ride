@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import {buildWorld} from './world.js';
 import {createSurface, surfaceName} from './surface.js';
 import {Bike, SURF} from './bike.js';
-import {NpcReactions} from './npc.js';
+import {NpcReactions, LaneKeeping} from './npc.js';
+import {Cows} from './cows.js';
 import {Input} from './input.js';
 import {Sound} from './audio.js';
 const $ = id => document.getElementById(id), coarse = matchMedia('(pointer:coarse)').matches; if (coarse) document.body.classList.add('touch');
@@ -21,7 +22,7 @@ applyQuality();
 $('bQual').onclick = () => { q = (q + 1) % QUAL.length; applyQuality(); };
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 const lt = $('lt'); lt.textContent = 'Loading map data…';
-const world = await buildWorld(THREE, scene, {chunk: 450});
+const world = await buildWorld(THREE, scene, {chunk: 450, dynamicCows: true});
 lt.textContent = 'Building surfaces…';
 const S = await createSurface(world), {area, hAt, tv, W, H, G, geoOf, vmat} = world;
 // ---- spawn at Brigade Utopia, facing the ORR end of the Utopia road
@@ -30,7 +31,8 @@ let si = 0, sd = 1e9; ut.forEach((s, i) => { const d = Math.hypot(s[0] - lm['BRI
 const toEnd = ut.length - 1 - si > si ? 1 : -1, sp = ut[si + 6 * toEnd] || ut[si], th0 = Math.atan2(sp[1] - ut[si][1], sp[0] - ut[si][0]) + (toEnd < 0 ? 0 : 0);
 const spawnAt = (s, psi) => ({x: s[0] + Math.cos(psi + Math.PI / 2) * -9, y: s[1] + Math.sin(psi + Math.PI / 2) * -9, psi});     // left-hand traffic: keep to the left of the heading
 const bike = new Bike(S, hAt, W, H, spawnAt(ut[si], th0)), input = new Input(document), npc = new NpcReactions(), snd = new Sound();
-const mesh = new THREE.Mesh(geoOf('bike_rider'), vmat); mesh.castShadow = true; mesh.rotation.order = 'YZX'; scene.add(mesh);
+const cows = new Cows(world, S, scene), lanes = new LaneKeeping(tv), cowHint = new WeakSet();
+const mesh = new THREE.Mesh(geoOf('bike_rider'), new THREE.MeshLambertMaterial({vertexColors: true})); mesh.castShadow = true; mesh.rotation.order = 'YZX'; scene.add(mesh);
 // ---- splash particles
 const NP = 220, ppos = new Float32Array(NP * 3), pvel = new Float32Array(NP * 3), plife = new Float32Array(NP); let pi = 0;
 const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(ppos, 3)); const pts = new THREE.Points(pg, new THREE.PointsMaterial({color: 0x8a6540, size: 3.2, sizeAttenuation: true})); pts.frustumCulled = false; scene.add(pts); ppos.fill(-1e5);
@@ -57,13 +59,16 @@ function frame() {
   const Q = QUAL[q], inp = input.poll(); if (!started || finished) { inp.throttle = 0; inp.steer = 0; }
   if (input.reset) { input.reset = false; respawn(); }
   // honk: the player's horn also makes nearby riders and pedestrians hesitate (handled by npc.t.hold)
-  if (input.honk) { input.honk = false; snd.horn(.3, 1.15); toast('HONK!', 500); }
+  if (input.honk) { input.honk = false; snd.horn(.3, 1.15); toast('HONK!', 500); cows.honk(bike.x, bike.y, now); }
   acc += dt; near.length = 0; for (const t of tv) { const dx = t.px - bike.x, dy = t.py - bike.y; if (dx * dx + dy * dy < 220 * 220) near.push(t); }
+  for (const c of cows.list) { const dx = c.px - bike.x, dy = c.py - bike.y; if (dx * dx + dy * dy < 220 * 220) near.push(c); }
   while (acc >= 1 / 60) { bike.step(1 / 60, inp, near); acc -= 1 / 60; }
-  world.stepTraffic(dt, bike.x, bike.y, Q.tr); world.stepTrains(now);
+  lanes.update(dt); cows.update(dt, bike); cows.draw(bike.x, bike.y, Q.draw); world.stepTraffic(dt, bike.x, bike.y, Q.tr); world.stepTrains(now);
   for (const e of npc.update(dt, bike, tv, now)) snd.horn(Math.max(0, .22 * (1 - e.d / 170)), e.big ? .7 : 1.05 + Math.random() * .1);
   for (const e of bike.events) { if (e.t === 'hit') { snd.thud(Math.min(1, e.impact / 80)); toast(e.soft ? 'Careful!' : 'BUMP!', 600); splash(6, .5, 0x9a8a70); } else if (e.t === 'pothole') { snd.pothole(e.k); toast('POTHOLE!', 700); splash(10, .8 + e.k, 0x5a4a3a); } else if (e.t === 'splash') { snd.splash(Math.min(1, e.v / 90)); splash(5, Math.min(1.6, e.v / 60), 0x8a6540); } else if (e.t === 'vehicle') toast('Watch it!', 600); }
   bike.events.length = 0;
+  for (const e of cows.events) toast('The cow gets up…', 1200); cows.events.length = 0;
+  for (const c of cows.list) if (c.st === 'rest' && !cowHint.has(c) && Math.hypot(c.x - bike.x, c.y - bike.y) < 70) { cowHint.add(c); toast('Cow ahead — honk twice', 1600); }
   snd.engine(bike.v, inp.throttle);
   // particles
   for (let i = 0; i < NP; i++) { if (plife[i] <= 0) { ppos[i * 3 + 1] = -1e5; continue; } plife[i] -= dt; pvel[i * 3 + 1] -= 90 * dt; for (let k = 0; k < 3; k++) ppos[i * 3 + k] += pvel[i * 3 + k] * dt; } pg.attributes.position.needsUpdate = true;
@@ -76,6 +81,8 @@ function frame() {
     camera.lookAt(bike.x + Math.cos(camYaw) * 36, bike.z + 12, -(bike.y + Math.sin(camYaw) * 36)); }
   else { camera.position.lerp(new THREE.Vector3(bike.x + 260, bike.z + 300, -bike.y + 260), Math.min(1, dt * 4)); camera.fov += (34 - camera.fov) * .1; camera.lookAt(bike.x, bike.z, -bike.y); }
   if (sh > 0) camera.position.add(new THREE.Vector3((Math.random() - .5) * sh * 4, (Math.random() - .5) * sh * 4, (Math.random() - .5) * sh * 4)); camera.updateProjectionMatrix();
+  // camera cut-away tube: anything between the camera and the rider dithers out
+  world.cut.cam.copy(camera.position); world.cut.tgt.set(bike.x, bike.z + 8, -bike.y); world.cut.r = view ? 26 : 34;
   // sun + culling follow the bike
   const dir = new THREE.Vector3(-.55, .8, .45).normalize(); sun.target.position.set(bike.x, bike.z, -bike.y); sun.position.copy(sun.target.position).addScaledVector(dir, 1200);
   cullT -= dt; if (cullT <= 0) { world.cull(bike.x, bike.y, Q.draw); cullT = .25; }
@@ -89,5 +96,5 @@ function frame() {
   if (!finished && dg < 130 && started) { finished = true; const s = bike.stats; $('res').innerHTML = `Time ${Math.floor(s.time / 60)}:${String(Math.floor(s.time % 60)).padStart(2, '0')} · Distance ${(s.dist * .08 / 1000).toFixed(1)} km<br>Bumps ${s.hits} · Close calls ${s.soft} · Potholes ${s.potholes}`; $('end').style.display = 'flex'; }
   renderer.render(scene, camera);
 }
-window.__ride = {bike, input, S, world, setQ: n => { q = n; applyQuality(); }, start: () => $('go').click(), respawn, frame};
+window.__ride = {bike, input, S, world, cows, lanes, setQ: n => { q = n; applyQuality(); }, start: () => $('go').click(), respawn, frame};
 frame();

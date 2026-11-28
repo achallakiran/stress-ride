@@ -20,12 +20,12 @@ button.pill{cursor:pointer}button.pill.on{background:#e8742c;color:#fff}
 #nav{display:flex;align-items:center;gap:8px}#arrow{display:inline-block;width:22px;height:22px;transition:transform .1s}
 #toast{left:50%;top:26%;transform:translateX(-50%);font-weight:900;font-size:28px;color:#fff;text-shadow:0 2px 8px #000b;opacity:0;letter-spacing:.04em;white-space:nowrap}
 #hint{left:0;right:0;bottom:8px;text-align:center;font-size:12px;opacity:.75}
-#stick{left:20px;bottom:calc(26px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(255,248,235,.45);border:2px solid #fff9;pointer-events:auto;touch-action:none;display:none}
-#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(232,116,44,.9)}
-#btns{right:16px;bottom:calc(26px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:12px;pointer-events:auto}
+#stick{left:18px;bottom:calc(30px + env(safe-area-inset-bottom));width:210px;height:84px;border-radius:42px;background:rgba(255,248,235,.45);border:2px solid #fff9;pointer-events:auto;touch-action:none;display:none}
+#knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:rgba(232,116,44,.9)}#stick:before,#stick:after{content:'◀';position:absolute;top:50%;left:14px;transform:translateY(-50%);font-size:16px;color:#fffc}#stick:after{content:'▶';left:auto;right:14px}
+#btns{right:16px;bottom:calc(26px + env(safe-area-inset-bottom));display:none;grid-template-columns:auto auto;gap:10px;align-items:end;justify-items:end;pointer-events:auto}#btns .sm{width:56px;height:56px;font-size:11px}#btns .big{width:92px;height:92px;font-size:15px}#bGas{background:rgba(120,190,90,.92)!important}#bBack{background:rgba(224,96,70,.92)!important;color:#fff!important}
 #btns button{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,248,235,.85);font-weight:800;font-size:13px;color:#2a2118;touch-action:none}
 #btns button.on{background:#e8742c;color:#fff}
-.touch #stick{display:block}.touch #btns{display:flex}.touch #hint{display:none}
+.touch #right{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:5px;width:250px}.touch #mini{width:150px;height:108px;margin-left:100px}.touch .pill{padding:5px 10px;font-size:12px}.touch #btns .sm{width:50px;height:50px}.touch #stick{display:block}.touch #btns{display:grid}.touch #hint{display:none}
 #start,#end{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(240,214,168,.92);text-align:center;z-index:9;padding:20px;font-size:15px}
 #start h1,#end h1{margin:0;font-size:26px}#end{display:none}
 #start button,#end button{font-size:17px;padding:12px 28px;border-radius:999px;border:0;background:#e8742c;color:#fff;font-weight:800;cursor:pointer}
@@ -38,9 +38,9 @@ button.pill{cursor:pointer}button.pill.on{background:#e8742c;color:#fff}
   <div id="right"><canvas id="mini" width="340" height="246"></canvas><div id="nav" class="pill"><svg id="arrow" viewBox="0 0 24 24"><path d="M12 2 L20 20 L12 15 L4 20 Z" fill="#e8742c"/></svg><span id="dist">—</span></div>
     <button class="pill" id="bView">Chase</button><button class="pill" id="bQual">Quality</button><button class="pill" id="bReset">Reset</button></div>
   <div id="toast"></div>
-  <div id="hint">W/↑ throttle · S/↓ brake · A D/←→ steer · Space brake · H horn · C cruise · R reset</div>
+  <div id="hint">W/↑ gas · S/↓ brake/back · A D/←→ steer · Space brake · H horn (cows: honk twice) · C cruise · R reset</div>
   <div id="stick"><div id="knob"></div></div>
-  <div id="btns"><button id="bHonk">HORN</button><button id="bBrake">BRAKE</button><button id="bCruise">CRUISE</button></div>
+  <div id="btns"><button id="bHonk" class="sm">HORN</button><button id="bCruise" class="sm">CRUISE</button><button id="bBack" class="big">BRAKE<br>BACK</button><button id="bGas" class="big">GAS</button></div>
 </div>
 <div id="start"><h1>Utopia → Bagmane</h1><div>Ride from Brigade Utopia to Bagmane Tech Park.<br>Potholes, mud, puddles and Bengaluru traffic included.</div><button id="go">Loading…</button><div id="lt" style="font-size:12px;opacity:.7"></div></div>
 <div id="end"><h1>Reached Bagmane!</h1><div id="res"></div><button onclick="location.reload()">Ride again</button></div>
