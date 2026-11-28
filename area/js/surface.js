@@ -5,7 +5,7 @@ const TYPE_NAMES = {muddy_lane: 'Muddy lane', residential_lane: 'Residential lan
 export const surfaceName = c => SURF_NAMES[c] || 'Ground';
 export async function createSurface(world, dataDir = './data/') {
   const {W, H, G, hAt, R, area, objs, lib, structObs} = world;
-  const sd = await loadBytes(dataDir + 'surface.bin.gz'); if (sd.length !== W * H) throw new Error('surface map size ' + sd.length);      // exact bytes, never via a canvas
+  const sd = await loadBytes(dataDir + 'surface.bin.b64.txt'); if (sd.length !== W * H) throw new Error('surface map size ' + sd.length);      // exact bytes, never via a canvas
   const cls = (x, y) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return 99; return sd[(H - 1 - y) * W + x]; };
   // ---- decks (elevated roads) and nearest-road grids
   const CELL = 48, deckGrid = new Map(), roadGrid = new Map(), key = (i, j) => i * 4096 + j;

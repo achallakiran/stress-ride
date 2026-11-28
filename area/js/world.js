@@ -7,7 +7,7 @@ const P = (x, y, z) => new THREE.Vector3(x, z, -y);          // world (x, y, z-u
 // ---------- load ----------
 const [area, objs, lib, groundTex, hd, packBuf] = await Promise.all([
   fetch(fresh(D + 'compiled.json')).then(r => r.json()), fetch(fresh(D + 'objects.json')).then(r => r.json()), fetch(fresh(D + 'library.json')).then(r => r.json()),
-  new THREE.TextureLoader().loadAsync(fresh(D + 'ground.jpg')), loadBytes(D + 'height.bin.gz'),
+  new THREE.TextureLoader().loadAsync(fresh(D + 'ground.jpg')), loadBytes(D + 'height.bin.b64.txt'),
   fetch(fresh(D + 'models.pack.b64.txt')).then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream())]);
 const pack = await new Response(packBuf.pipeThrough(new DecompressionStream('gzip'))).json();
 const cows = opts.dynamicCows ? objs.objects.filter(o => o.m.startsWith('ext/cow')) : [];     // the ride animates cows itself; the static viewer keeps them in the chunks
