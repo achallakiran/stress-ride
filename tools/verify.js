@@ -147,5 +147,11 @@ ok(bz - 7 - Math.min(...rd('panathur').map(x => x[4])) >= 44, 'rail bridge clear
 { const out = a1, R = out.roads.filter(r => !r.overlay && !r.id.startsWith('loop')); let open = [];
   for (const r of R) for (const [end, e] of [['start', r.samples[0]], ['end', r.samples[r.samples.length - 1]]]) { const touches = out.roads.some(o => o !== r && o.samples.some(t => Math.hypot(t[0] - e[0], t[1] - e[1]) < 60 && Math.abs(t[4] - e[4]) < 20)); const plaza = (out.plazas || []).some(p => p.road === r.id && p.end === end); if (!touches && !plaza) open.push(r.id + ':' + end); }
   ok(open.length === 0, 'no dead ends: every road end joins a road or has a turnaround plaza' + (open.length ? ' (open: ' + open.join(', ') + ')' : ' (' + (out.plazas || []).length + ' plazas)')); }
+// ---------- NPC traffic (headless run of the ride's TrafficNet on the generated area) ----------
+{ let r = null; try { r = JSON.parse(cp.execFileSync(process.execPath, [path.join(__dirname, 'verify_traffic.mjs'), '600'], {encoding: 'utf8'}).trim().split('\n').pop()); } catch (e) { r = null; }
+  ok(!!r, 'traffic simulation runs headless');
+  if (r) { ok(r.deterministic, 'traffic is deterministic (two runs, identical positions)');
+    ok(r.maxStoppedShare < .75, `traffic never gridlocks over 10 minutes (most vehicles stopped at once: ${(100 * r.maxStoppedShare).toFixed(0)}% of ${r.vehicles})`);
+    ok(r.overlapPairs / 10 < 8, `NPC bodies rarely touch (${r.overlapPairs} touching pairs in 10 minutes across ${r.vehicles} vehicles)`); } }
 console.log(fail ? '\n' + fail + ' check(s) FAILED' : '\nall checks passed');
 process.exit(fail ? 1 : 0);

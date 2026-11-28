@@ -1,10 +1,11 @@
 // Ground truth for gameplay: surface class under any point, drivable height (ground or elevated deck), nearest road, solid obstacles.
+import {fresh} from './build.js';
 const SURF_NAMES = ['Open ground', 'Asphalt', 'Concrete lane', 'Mud', 'Footpath', 'Pothole', 'Puddle', 'Ruts', 'Nala water', 'Lake', 'Rail embankment'];
 const TYPE_NAMES = {muddy_lane: 'Muddy lane', residential_lane: 'Residential lane', market_street: 'Market street', canopy_avenue: 'Canopy avenue', broad_arterial: 'Broad arterial', metro_road: 'Metro road', underpass_road: 'Underpass', highway: 'Highway', flyover: 'Flyover'};
 export const surfaceName = c => SURF_NAMES[c] || 'Ground';
 export async function createSurface(world, dataDir = './data/') {
   const {W, H, G, hAt, R, area, objs, lib, structObs} = world;
-  const bmp = await fetch(dataDir + 'surface.png').then(r => r.blob()).then(b => createImageBitmap(b, {colorSpaceConversion: 'none'}));
+  const bmp = await fetch(fresh(dataDir + 'surface.png')).then(r => r.blob()).then(b => createImageBitmap(b, {colorSpaceConversion: 'none'}));
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(bmp, 0, 0);
   const sd = cx.getImageData(0, 0, W, H).data;
   const cls = (x, y) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return 99; return sd[((H - 1 - y) * W + x) * 4]; };

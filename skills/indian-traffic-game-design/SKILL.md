@@ -43,6 +43,8 @@ One composed height field per chunk; road, kerb, drain, footpath, patches, holes
 - Density bubble around the player, chunk streaming seeded by seed + road ID.
 - Pedestrians walk footpaths; vendors, dogs, carts are props or light NPCs. Pedestrians avoid each other and vendors, cross roads through gaps and react to bikes; they never pass through each other.
 - Vehicles never pass through each other: size-aware yielding, nudge, honk. NPC cars, autos and bikes overtake, change lanes, slow for holes and steer around them. (Early demo had fixed lanes and straight lines; that was a demo shortcut, not the design.)
+- Ride prototype (area map, rounds 3-4, docs D30-D31): NPCs drive like the player. Each is a kinematic-bicycle chassis with the player's three controls (steer, throttle, brake; finite steering lock, acceleration, braking), driven by pure-pursuit steering along planned lane/connector paths and IDM speed control. Perception sweeps the vehicle's own footprint along its path (rider, cows, NPCs, crossing traffic predicted in space and time). Left-hand traffic: turn-offs are left turns from the kerb lane at T junctions; crossroads are crossed straight on, one movement at a time in phases; a right turn at a T waits for a gap; nobody enters a junction box without room past it. Plazas are one-lane roundabouts. Waiting cycles are broken by one strict order. NPCs always keep clear of the rider, queue and honk. Never fix an NPC behaviour by teleporting, despawning or special-casing one spot; fix the rule in driver/traffic/junction.
+- Traffic acceptance (tools/verify.js runs tools/verify_traffic.mjs): deterministic, no gridlock over 10 minutes, NPC bodies rarely touch.
 
 ## 4. Vehicle feel (starting values, tune by feel)
 - Motion core: engine curve, drag, rolling resistance, brake, speed-dependent steering, bike lean.
@@ -56,6 +58,7 @@ One composed height field per chunk; road, kerb, drain, footpath, patches, holes
 - Hazards are telegraphed (dust, dark patches, shadows). Mobile joystick gets light auto-correction.
 - Feedback: camera shake, audio, haptics, dust.
 - NPC ride response: every NPC vehicle gets a cheap suspension reading the same surface lookup so bounce is clearly visible; pedestrians get a visible walk bob. Tiny sub-centimetre bob is not enough.
+- Road character (Ravi, rounds 3-4): only muddy lanes are rugged everywhere. Every other road is mostly smooth asphalt with some broken stretches, lone potholes and the odd ditch, visible on every main road (placed clear of junctions).
 - Hole and damage families, not circles: irregular potholes, elongated trenches, manholes, edge crumble, patched rectangles, ruts, open drains, broken slabs. They blend into the road as the user liked. Physics reads heights, so any shape works.
 - Materials: asphalt, patched, cracked, dirt, mud (slip, deep ruts, puddles).
 

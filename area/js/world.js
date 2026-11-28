@@ -1,13 +1,14 @@
 // World builder shared by the viewer (index.html) and the ride prototype (ride.html): loads the compiled area, builds terrain,
 // structures, water, voxel instances, traffic and trains. No UI, camera or input in here.
+import {fresh} from './build.js';
 export async function buildWorld(THREE, scene, opts = {}) {
 const D = opts.dataDir || './data/', W = 3600, H = 2600, G = 24;
 const P = (x, y, z) => new THREE.Vector3(x, z, -y);          // world (x, y, z-up) -> three
 // ---------- load ----------
 const [area, objs, lib, groundTex, heightBmp, packBuf] = await Promise.all([
-  fetch(D + 'compiled.json').then(r => r.json()), fetch(D + 'objects.json').then(r => r.json()), fetch(D + 'library.json').then(r => r.json()),
-  new THREE.TextureLoader().loadAsync(D + 'ground.jpg'), fetch(D + 'height.png').then(r => r.blob()).then(b => createImageBitmap(b, {colorSpaceConversion: 'none'})),
-  fetch(D + 'models.pack.b64.txt').then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream())]);
+  fetch(fresh(D + 'compiled.json')).then(r => r.json()), fetch(fresh(D + 'objects.json')).then(r => r.json()), fetch(fresh(D + 'library.json')).then(r => r.json()),
+  new THREE.TextureLoader().loadAsync(fresh(D + 'ground.jpg')), fetch(fresh(D + 'height.png')).then(r => r.blob()).then(b => createImageBitmap(b, {colorSpaceConversion: 'none'})),
+  fetch(fresh(D + 'models.pack.b64.txt')).then(r => r.text()).then(t => new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))]).stream())]);
 const pack = await new Response(packBuf.pipeThrough(new DecompressionStream('gzip'))).json();
 const cows = opts.dynamicCows ? objs.objects.filter(o => o.m.startsWith('ext/cow')) : [];     // the ride animates cows itself; the static viewer keeps them in the chunks
 if (cows.length) objs.objects = objs.objects.filter(o => !o.m.startsWith('ext/cow'));
@@ -205,12 +206,9 @@ function stepTraffic(dt, cx = 0, cy = 0, radius = Infinity) {
   const r2 = radius * radius;
   for (const [name, list] of Object.entries(tby)) { const im = tms[name]; let n = 0;
     for (const t of list) {
-      if (state.trafficOn) { const s0 = t.s; t.s += t.v * t.k * (t.kl ?? 1) * (t.wait ? 0 : 1) * dt;
-        if (state.net) state.net.after(t, s0); else if (t.s > t.b) t.s = t.a; else if (t.s < t.a) t.s = t.b; }    // no network (viewer): simple loop
-      const [x, y, th, z] = sampleAt(t.sa, t.s), nn = [-Math.sin(th), Math.cos(th)];
-      t.px = x + nn[0] * t.lane; t.py = y + nn[1] * t.lane; t.pz = G + z; t.th = th + (t.v < 0 ? Math.PI : 0);
-      if (t.bl) { const b = t.bl; b.t += dt / 1.2; const k = Math.min(1, b.t), e = k * k * (3 - 2 * k); let da = t.th - b.th; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
-        t.px = b.x + (t.px - b.x) * e; t.py = b.y + (t.py - b.y) * e; t.th = b.th + da * e; if (k >= 1) t.bl = null; }     // smooth glide after a transfer (turn / U-turn)
+      if (!state.net) {      // viewer without a traffic network: simple loop along the lane
+        if (state.trafficOn) { t.s += t.v * t.k * dt; if (t.s > t.b) t.s = t.a; else if (t.s < t.a) t.s = t.b; }
+        const [x, y, th, z] = sampleAt(t.sa, t.s), nn = [-Math.sin(th), Math.cos(th)]; t.px = x + nn[0] * t.lane; t.py = y + nn[1] * t.lane; t.pz = G + z; t.th = th + (t.v < 0 ? Math.PI : 0); }
       if ((t.px - cx) ** 2 + (t.py - cy) ** 2 > r2) continue;
       dummy.position.set(t.px, t.pz + 0.3, -t.py); dummy.rotation.set(0, t.th, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.setMatrixAt(n++, dummy.matrix); }
     im.count = n; im.instanceMatrix.needsUpdate = true; }

@@ -117,17 +117,18 @@ def blob(cx, cy, rx, ry, k, ring, fill, spec=True):
         gd.polygon([(cx + (p[0] - cx) * 0.45 - 1, Y(cy) + (p[1] - Y(cy)) * 0.45 - 1) for p in pts], fill=(196, 150, 100))   # lighter puddle centre
         for _ in range(int(rx * ry / 5)): px = cx + rnd.uniform(-rx * 1.3, rx * 1.3); py = Y(cy) + rnd.uniform(-ry * 1.3, ry * 1.3); gd.point((px, py), fill=(52, 50, 54))
 # Damage character (design rule): muddy lanes are rugged everywhere; every other road is smooth with RARE broken stretches (clustered potholes) and occasional ditches.
-BAD = {'residential_lane': .5, 'market_street': .4, 'underpass_road': .25, 'canopy_avenue': .25, 'broad_arterial': .2, 'metro_road': .15, 'highway': .08}
+BAD = {'residential_lane': .6, 'market_street': .55, 'underpass_road': .4, 'canopy_avenue': .4, 'broad_arterial': .4, 'metro_road': .35, 'highway': .2}      # chance that a stretch is broken (round 4: Ravi wants visible broken parts and potholes on ordinary roads, still mostly smooth)
 CW = {'muddy_lane': 28, 'residential_lane': 14, 'market_street': 22, 'underpass_road': 22, 'canopy_avenue': 22, 'broad_arterial': 40, 'metro_road': 38, 'highway': 60}
 for road in ground_roads:
     sa = road['samples']; L_ = sa[-1][3]; stretches = []; ditches = []
     if not road['id'].startswith('muddy'):
         c0 = rnd.uniform(120, 420)
         while c0 < L_ - 80:
-            tt = sa[min(range(len(sa)), key=lambda q: abs(sa[q][3] - c0))][5]; tn = road['sections'][tt]['norm']
+            q_ = sa[min(range(len(sa)), key=lambda q: abs(sa[q][3] - c0))]; tn = road['sections'][q_[5]]['norm']
+            if q_[6] or near_jx(q_[0], q_[1], 110): c0 += 60; continue      # broken stretches sit on plain road, clear of junctions and section changes, so they always show
             if rnd.random() < BAD.get(tn, .2): stretches.append((c0, c0 + rnd.uniform(40, 90)))
             if rnd.random() < BAD.get(tn, .2) * .5: ditches.append(c0 + rnd.uniform(150, 300))
-            c0 += rnd.uniform(380, 760)
+            c0 += rnd.uniform(260, 520)
     for i in range(3, len(sa) - 3, 1):
         s = sa[i]; sec = road['sections'][s[5]]; t = sec['norm']; px, py, th = s[:3]; nx, ny = -math.sin(th), math.cos(th)
         # lane markings
@@ -136,7 +137,7 @@ for road in ground_roads:
             for o in offs: poly(gd, [(px + nx * o - 0.8 * nx, py + ny * o - 0.8 * ny), (px + nx * o + 0.8 * nx, py + ny * o + 0.8 * ny), (px + nx * o + 0.8 * nx + math.cos(th) * 5, py + ny * o + 0.8 * ny + math.sin(th) * 5), (px + nx * o - 0.8 * nx + math.cos(th) * 5, py + ny * o - 0.8 * ny + math.sin(th) * 5)], (236, 228, 208))
         if i % 5: continue
         cw = CW.get(t, 20); inb = any(a0 <= s[3] <= a1 for a0, a1 in stretches); dit = any(abs(s[3] - d0) < 10 for d0 in ditches)
-        pr = 1.0 * .7 if t == 'muddy_lane' else (.55 if inb else .006)
+        pr = 1.0 * .7 if t == 'muddy_lane' else (.55 if inb else .02)      # muddy: everywhere; others: clustered in broken stretches plus the odd lone pothole
         if (rnd.random() < pr and not s[6] and not near_jx(px, py, 60)):
             o = rnd.uniform(-cw, cw); rx = rnd.choice([4, 6, 9, 13, 18]) * (1.6 if t == 'muddy_lane' else 1); ry = rnd.choice([4, 6, 10, 5, 8]) * (1.4 if t in ('muddy_lane', 'residential_lane') else 1); wet = rnd.random() < 0.65
             blob(px + nx * o, py + ny * o, rx, ry, rnd.uniform(0, 6), (46, 46, 50), (150, 106, 66) if wet else (58, 56, 60))

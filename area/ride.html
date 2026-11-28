@@ -19,6 +19,7 @@ button.pill{cursor:pointer}button.pill.on{background:#e8742c;color:#fff}
 #mini{width:170px;height:123px;border-radius:10px;background:#d9c9a4;border:2px solid #fff9}
 #nav{display:flex;align-items:center;gap:8px}#arrow{display:inline-block;width:22px;height:22px;transition:transform .1s}
 #toast{left:50%;top:26%;transform:translateX(-50%);font-weight:900;font-size:28px;color:#fff;text-shadow:0 2px 8px #000b;opacity:0;letter-spacing:.04em;white-space:nowrap}
+#build{right:8px;bottom:4px;font-size:10px;opacity:.55;font-weight:700}
 #hint{left:0;right:0;bottom:8px;text-align:center;font-size:12px;opacity:.75}
 #stick{left:18px;bottom:calc(30px + env(safe-area-inset-bottom));width:210px;height:84px;border-radius:42px;background:rgba(255,248,235,.45);border:2px solid #fff9;pointer-events:auto;touch-action:none;display:none}
 #knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:rgba(232,116,44,.9)}#stick:before,#stick:after{content:'◀';position:absolute;top:50%;left:14px;transform:translateY(-50%);font-size:16px;color:#fffc}#stick:after{content:'▶';left:auto;right:14px}
@@ -37,7 +38,7 @@ button.pill{cursor:pointer}button.pill.on{background:#e8742c;color:#fff}
   <div id="speed">0<small> km/h</small></div><div id="road">—</div><div id="surf">—</div>
   <div id="right"><canvas id="mini" width="340" height="246"></canvas><div id="nav" class="pill"><svg id="arrow" viewBox="0 0 24 24"><path d="M12 2 L20 20 L12 15 L4 20 Z" fill="#e8742c"/></svg><span id="dist">—</span></div>
     <button class="pill" id="bView">Chase</button><button class="pill" id="bQual">Quality</button><button class="pill" id="bReset">Reset</button></div>
-  <div id="toast"></div>
+  <div id="toast"></div><div id="build"></div>
   <div id="hint">W/↑ gas · S/↓ brake/back · A D/←→ steer · Space brake · H horn (cows: honk twice) · C cruise · R reset</div>
   <div id="stick"><div id="knob"></div></div>
   <div id="btns"><button id="bHonk" class="sm">HORN</button><button id="bCruise" class="sm">CRUISE</button><button id="bBack" class="big">BRAKE<br>BACK</button><button id="bGas" class="big">GAS</button></div>
