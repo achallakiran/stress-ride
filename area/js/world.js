@@ -205,7 +205,10 @@ function stepTraffic(dt, cx = 0, cy = 0, radius = Infinity) {
   const r2 = radius * radius;
   for (const [name, list] of Object.entries(tby)) { const im = tms[name]; let n = 0;
     for (const t of list) {
-      if (state.trafficOn) { t.s += t.v * t.k * (t.kl ?? 1) * dt; if (t.s > t.b || t.s < t.a) { if (!t.canWrap || t.canWrap()) t.s = t.v > 0 ? t.a : t.b; else t.s = t.v > 0 ? t.b : t.a; } }   // re-enter at the far end only when the entry point is clear
+      if (t.off) {   // out of sight: re-enter at the lane start only when it is far from the rider and clear
+        const es = t.v > 0 ? t.a : t.b, e = sampleAt(t.sa, es); if ((radius === Infinity || Math.hypot(e[0] - cx, e[1] - cy) > 280) && (!t.canWrap || t.canWrap())) { t.off = false; t.s = es; } else { t.px = t.py = 1e6; continue; } }
+      if (state.trafficOn) { t.s += t.v * t.k * (t.kl ?? 1) * dt;
+        if (((t.v > 0 ? t.s - t.b : t.a - t.s)) > 50) { t.off = true; t.s = t.v > 0 ? t.a : t.b; t.px = t.py = 1e6; continue; } }   // drives on past the lane end, then is removed; never pops in view
       const [x, y, th, z] = sampleAt(t.sa, t.s), nn = [-Math.sin(th), Math.cos(th)];
       t.px = x + nn[0] * t.lane; t.py = y + nn[1] * t.lane; t.pz = G + z; t.th = th + (t.v < 0 ? Math.PI : 0);
       if ((t.px - cx) ** 2 + (t.py - cy) ** 2 > r2) continue;

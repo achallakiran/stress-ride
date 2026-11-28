@@ -29,7 +29,7 @@ const S = await createSurface(world), {area, hAt, tv, W, H, G, geoOf, vmat} = wo
 const lm = Object.fromEntries(area.landmarks.map(l => [l.label, l.at])), ut = area.roads.find(r => r.id === 'utopia').samples;
 let si = 0, sd = 1e9; ut.forEach((s, i) => { const d = Math.hypot(s[0] - lm['BRIGADE UTOPIA'][0], s[1] - lm['BRIGADE UTOPIA'][1]); if (d < sd) { sd = d; si = i; } });
 const toEnd = ut.length - 1 - si > si ? 1 : -1, sp = ut[si + 6 * toEnd] || ut[si], th0 = Math.atan2(sp[1] - ut[si][1], sp[0] - ut[si][0]) + (toEnd < 0 ? 0 : 0);
-const spawnAt = (s, psi) => ({x: s[0] + Math.cos(psi + Math.PI / 2) * -9, y: s[1] + Math.sin(psi + Math.PI / 2) * -9, psi});     // left-hand traffic: keep to the left of the heading
+const spawnAt = (s, psi) => ({x: s[0] + Math.cos(psi + Math.PI / 2) * 9, y: s[1] + Math.sin(psi + Math.PI / 2) * 9, psi});     // left-hand traffic: keep to the left of the heading
 const bike = new Bike(S, hAt, W, H, spawnAt(ut[si], th0)), input = new Input(document), npc = new NpcReactions(), snd = new Sound();
 const cows = new Cows(world, S, scene), lanes = new LaneKeeping(tv), cowHint = new WeakSet();
 const mesh = new THREE.Mesh(geoOf('bike_rider'), new THREE.MeshLambertMaterial({vertexColors: true})); mesh.castShadow = true; mesh.rotation.order = 'YZX'; scene.add(mesh);
@@ -96,5 +96,5 @@ function frame() {
   if (!finished && dg < 130 && started) { finished = true; const s = bike.stats; $('res').innerHTML = `Time ${Math.floor(s.time / 60)}:${String(Math.floor(s.time % 60)).padStart(2, '0')} · Distance ${(s.dist * .08 / 1000).toFixed(1)} km<br>Bumps ${s.hits} · Close calls ${s.soft} · Potholes ${s.potholes}`; $('end').style.display = 'flex'; }
   renderer.render(scene, camera);
 }
-window.__ride = {bike, input, S, world, cows, lanes, setQ: n => { q = n; applyQuality(); }, start: () => $('go').click(), respawn, frame};
+window.__ride = {bike, input, S, world, cows, lanes, npc, setQ: n => { q = n; applyQuality(); }, start: () => $('go').click(), respawn, frame};
 frame();

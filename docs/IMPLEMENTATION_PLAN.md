@@ -117,3 +117,9 @@ G1 (variant review) approved after the ext variants (87, `gen/variants/ext.js`) 
 - Collisions: dynamic bodies (traffic, cows) resolved in two passes; `LaneKeeping` (npc.js) makes followers brake for leaders per lane+direction+section, so NPCs never overlap, and vehicles re-enter at a road end only when the entry is clear.
 - Camera: `world.cut` dithers out anything between the chase camera and the rider (shader tube, radius `cut.r`); the rider mesh uses its own material.
 - Generator: nothing solid (trees, poles, stalls, props, people) is placed on carriageway surface classes 1/2; cows are exempt.
+
+### D29 Ride feedback round 2 (mud feel, NPC yielding, popping traffic, spawn side)
+- Spawn/respawn offset was on the right of the heading (head-on into oncoming traffic); now on the left (left-hand traffic).
+- Contacts: head-on hits still cost most speed, glancing scrapes cost little and slide the bike along the obstacle; hit/pothole/vehicle events have cooldowns; mud/ruts/open ground/puddle grip raised so slow surfaces stay rideable.
+- NPCs (`NPC` in npc.js): brake early for the rider's current and predicted (0.9 s) position, freeze if overlapped, honk, release quickly; contact no longer freezes the vehicle ahead.
+- Traffic never pops in view: a vehicle drives 50 voxels past its lane end, is hidden, and re-enters at the lane start only when that point is more than 280 voxels from the rider and clear (`t.off`).
