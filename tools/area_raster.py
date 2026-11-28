@@ -9,9 +9,11 @@ D = json.load(open(cp)); LIB = json.load(open(outd + '/library.json')); rnd = ra
 W, H = D['size']; G = D['groundLevel']
 ground = Image.new('RGB', (W, H), (176, 160, 112)); gd = ImageDraw.Draw(ground)
 hmap = Image.new('L', (W, H), G); hd = ImageDraw.Draw(hmap)
-keep = Image.new('L', (W, H), 0); kd = ImageDraw.Draw(keep)       # 255 = no buildings or trees
+keep = Image.new('L', (W, H), 0); kd = ImageDraw.Draw(keep)
+surf = Image.new('L', (W, H), 0); SRF = ImageDraw.Draw(surf)       # surface class per voxel: 0 offroad 1 asphalt 2 concrete 3 mud 4 footpath/kerb 5 pothole 6 puddle 7 rut 8 water(nala) 9 lake 10 rail       # 255 = no buildings or trees
 def Y(y): return H - y                                              # world y up -> image row
 def poly(draw, pts, fill): draw.polygon([(x, Y(y)) for x, y in pts], fill=fill)
+SC = {'asphalt': 1, 'concrete': 2, 'mud': 3, 'dirt': 4, 'grass': 0, 'paver': 4, 'kerb': 4, 'drain_cov': 4, 'drain_open': 4, 'median': 4, 'wall': 4, 'rock': 4}
 # ---------- terrain colour: soil, dry grass, scrub (multi-scale noise) ----------
 def noise(scale, seed):
     r = np.random.default_rng(seed); g = r.random((H // scale + 3, W // scale + 3)).astype(np.float32)
@@ -55,7 +57,7 @@ lk = D['lake']; cx, cy, rx, ry = lk['c'][0], lk['c'][1], lk['rx'], lk['ry']
 for i in range(0, 360, 3):
     pass
 def ell(draw, c, rx, ry, fill): draw.ellipse([c[0] - rx, Y(c[1]) - ry, c[0] + rx, Y(c[1]) + ry], fill=fill)
-ell(gd, (cx, cy), rx + 18, ry + 14, (206, 190, 148)); ell(hd, (cx, cy), rx + 18, ry + 14, G - 1); ell(gd, (cx, cy), rx, ry, (98, 146, 160)); ell(hd, (cx, cy), rx, ry, G - 7); ell(gd, (cx, cy), rx * 0.7, ry * 0.7, (84, 132, 150)); ell(kd, (cx, cy), rx + 40, ry + 40, 255)
+ell(gd, (cx, cy), rx + 18, ry + 14, (206, 190, 148)); ell(hd, (cx, cy), rx + 18, ry + 14, G - 1); ell(gd, (cx, cy), rx, ry, (98, 146, 160)); ell(SRF, (cx, cy), rx, ry, 9); ell(hd, (cx, cy), rx, ry, G - 7); ell(gd, (cx, cy), rx * 0.7, ry * 0.7, (84, 132, 150)); ell(kd, (cx, cy), rx + 40, ry + 40, 255)
 nl = D['nala']; npts = nl['pts']
 from importlib import import_module
 def spline(pts):
@@ -68,7 +70,7 @@ def spline(pts):
 nsp = spline(npts); nw = nl['width']
 for p in nsp:
     for r, c, h in ((nw / 2 + 8, (150, 116, 76), G + 1), (nw / 2, (112, 86, 56), G - 3), (nw / 2 * 0.62, (86, 98, 78), G - 8)):
-        gd.ellipse([p[0] - r, Y(p[1]) - r, p[0] + r, Y(p[1]) + r], fill=c); hd.ellipse([p[0] - r, Y(p[1]) - r, p[0] + r, Y(p[1]) + r], fill=h)
+        gd.ellipse([p[0] - r, Y(p[1]) - r, p[0] + r, Y(p[1]) + r], fill=c); SRF.ellipse([p[0] - r, Y(p[1]) - r, p[0] + r, Y(p[1]) + r], fill=(8 if h == G - 8 else 4 if h == G - 3 else 0)); hd.ellipse([p[0] - r, Y(p[1]) - r, p[0] + r, Y(p[1]) + r], fill=h)
     kd.ellipse([p[0] - nw - 14, Y(p[1]) - nw - 14, p[0] + nw + 14, Y(p[1]) + nw + 14], fill=255)
 # ---------- rail embankment ----------
 rl = D['rail']; rsp = [r[:2] for r in rl['samples']]; rz = [r[4] for r in rl['samples']]; rw = rl['width']
@@ -76,7 +78,7 @@ for i in range(len(rsp) - 1):
     a, b = rsp[i], rsp[i + 1]; th = math.atan2(b[1] - a[1], b[0] - a[0]); nx, ny = -math.sin(th), math.cos(th)
     zz = (rz[i] + rz[i + 1]) / 2
     for off0, off1, col, h in ((-rw / 2 - zz * 0.9, rw / 2 + zz * 0.9, (150, 128, 96), G + zz * 0.5), (-rw / 2, rw / 2, (96, 90, 84), G + zz), (-6, 6, (74, 70, 66), G + zz + 1)):
-        poly(gd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], col); poly(hd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], int(round(h)))
+        poly(SRF, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], 10); poly(gd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], col); poly(hd, [(a[0] + nx * off0, a[1] + ny * off0), (a[0] + nx * off1, a[1] + ny * off1), (b[0] + nx * off1 + math.cos(th), b[1] + ny * off1 + math.sin(th)), (b[0] + nx * off0 + math.cos(th), b[1] + ny * off0 + math.sin(th))], int(round(h)))
     if i % 2 == 0:
         for sd in (-1, 1): poly(gd, [(a[0] + nx * (sd * 3.2 - 0.5), a[1] + ny * (sd * 3.2 - 0.5)), (a[0] + nx * (sd * 3.2 + 0.5), a[1] + ny * (sd * 3.2 + 0.5)), (b[0] + nx * (sd * 3.2 + 0.5), b[1] + ny * (sd * 3.2 + 0.5)), (b[0] + nx * (sd * 3.2 - 0.5), b[1] + ny * (sd * 3.2 - 0.5))], (190, 192, 198))
         poly(gd, [(a[0] - 1 + nx * -5, a[1] + ny * -5), (a[0] + 1 + nx * -5, a[1] + ny * -5), (a[0] + 1 + nx * 5, a[1] + ny * 5), (a[0] - 1 + nx * 5, a[1] + ny * 5)], (84, 62, 44))
@@ -86,10 +88,10 @@ ground_roads = [r for r in ROADS if not r['overlay'] and r['id'] not in ('loop_n
 CARR = ('asphalt', 'concrete', 'mud')
 for road in ground_roads:
     for pts, kind, h, a in road_faces(road):
-        if kind not in CARR: poly(gd, pts, COL.get(kind, (150, 150, 150))); poly(hd, pts, max(0, h))
+        if kind not in CARR: poly(gd, pts, COL.get(kind, (150, 150, 150))); poly(hd, pts, max(0, h)); poly(SRF, pts, SC.get(kind, 4))
 for road in ground_roads:           # carriageways last so junctions merge into one surface
     for pts, kind, h, a in road_faces(road):
-        if kind in CARR: poly(gd, pts, COL.get(kind, (150, 150, 150))); poly(hd, pts, max(0, h))
+        if kind in CARR: poly(gd, pts, COL.get(kind, (150, 150, 150))); poly(hd, pts, max(0, h)); poly(SRF, pts, SC.get(kind, 4))
 JX = [(j['x'], j['y']) for j in D['junctions'] if j['kind'] != 'grade_separated']
 def near_jx(x, y, r): return any(math.hypot(x - a, y - b) < r for a, b in JX)
 for road in ground_roads:           # keepout: carriageway + generous margin
@@ -107,7 +109,7 @@ def blob(cx, cy, rx, ry, k, ring, fill, spec=True):
         a = j / 24 * math.tau; wob = 1 + 0.32 * math.sin(a * 3 + k) + 0.18 * math.sin(a * 5 + k * 2) + 0.1 * math.sin(a * 7 + k * 3)
         pts.append((cx + math.cos(a) * rx * wob, Y(cy + math.sin(a) * ry * wob)))
     ex = [(cx + (p[0] - cx) * 1.25, Y(cy) + (p[1] - Y(cy)) * 1.25) for p in pts]
-    gd.polygon(ex, fill=ring); gd.polygon(pts, fill=fill)
+    gd.polygon(ex, fill=ring); gd.polygon(pts, fill=fill); SRF.polygon(pts, fill=(6 if fill == (150, 106, 66) else 5))
     if spec:
         gd.polygon([(cx + (p[0] - cx) * 0.45 - 1, Y(cy) + (p[1] - Y(cy)) * 0.45 - 1) for p in pts], fill=(196, 150, 100))   # lighter puddle centre
         for _ in range(int(rx * ry / 5)): px = cx + rnd.uniform(-rx * 1.3, rx * 1.3); py = Y(cy) + rnd.uniform(-ry * 1.3, ry * 1.3); gd.point((px, py), fill=(52, 50, 54))
@@ -129,7 +131,7 @@ for road in ground_roads:
             blob(px + nx * o, py + ny * o, rx, ry, rnd.uniform(0, 6), (46, 46, 50), (150, 106, 66) if wet else (58, 56, 60)) if not near_jx(px, py, 60) else None
         if t == 'muddy_lane' and i % 2 == 0:
             for o in (-14, 12):
-                oo = o + math.sin(i / 5) * 3; gd.line([(px + nx * oo, Y(py + ny * oo)), (px + nx * oo + math.cos(th) * 8, Y(py + ny * oo + math.sin(th) * 8))], fill=(86, 60, 38), width=4)
+                oo = o + math.sin(i / 5) * 3; gd.line([(px + nx * oo, Y(py + ny * oo)), (px + nx * oo + math.cos(th) * 8, Y(py + ny * oo + math.sin(th) * 8))], fill=(86, 60, 38), width=4); SRF.line([(px + nx * oo, Y(py + ny * oo)), (px + nx * oo + math.cos(th) * 8, Y(py + ny * oo + math.sin(th) * 8))], fill=7, width=4)
         if t in ('market_street', 'residential_lane', 'broad_arterial', 'underpass_road') and rnd.random() < 0.03:  # patched tar
             o = rnd.uniform(-18, 18); poly(gd, [(px + nx * o, py + ny * o), (px + nx * (o + 10) + math.cos(th) * 14, py + ny * (o + 10) + math.sin(th) * 14), (px + nx * (o + 10) + math.cos(th) * 16, py + ny * (o + 10) + math.sin(th) * 16), (px + nx * o + math.cos(th) * 8, py + ny * o + math.sin(th) * 8)], (44, 44, 48))
 # earth mounds beside nala / muddy lanes (height bumps + colour)
@@ -148,6 +150,7 @@ for road in ground_roads:
             if rnd.random() < 0.5: sd = rnd.choice([-1, 1]); add_mound(s[0] - math.sin(s[2]) * sd * 44, s[1] + math.cos(s[2]) * sd * 44, rnd.uniform(12, 22), rnd.uniform(5, 10))
 hm = np.asarray(hmap, dtype=np.float32) + mound; hmap = Image.fromarray(np.clip(hm, 0, 255).astype(np.uint8))
 gn = np.asarray(ground, dtype=np.float32); gr = noise(3, 9) * 0.10 + noise(24, 11) * 0.10; gn = np.clip(gn * (0.92 + gr[..., None]), 0, 255); ground = Image.fromarray(gn.astype(np.uint8))
+surf.save(outd + '/surface.png')
 ground.save(outd + '/ground.png'); hmap.save(outd + '/height.png'); keep.save(outd + '/keep.png')
 print('ground', ground.size)
 ground.convert('RGB').save(outd + '/ground.jpg', quality=92)     # texture the viewer loads (ground.png is the lossless source, not committed)

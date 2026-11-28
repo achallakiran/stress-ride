@@ -137,9 +137,12 @@ for j in D['junctions']:
 VEH = {'bike': ['bike_rider', 'ext/scooter', 'ext/cruiser_bike', 'ext/bicycle'], 'auto': ['auto_rickshaw'], 'car': ['hatchback_car', 'ext/jeep'], 'big': ['ext/bus', 'ext/truck', 'ext/water_tanker', 'ext/tractor_trolley']}
 LANES = {'broad_arterial': [-44, -30, -14, 14, 30, 44], 'metro_road': [-40, -26, 26, 40], 'highway': [-60, -44, 44, 60], 'flyover': [-26, -9, 9, 26], 'canopy_avenue': [-20, -9, 9, 20], 'market_street': [-18, -8, 8, 18], 'underpass_road': [-18, -8, 8, 18], 'residential_lane': [-8, 8], 'muddy_lane': [-14, 12]}
 MIX = {'broad_arterial': (.35, .2, .25, .2), 'flyover': (.15, .15, .4, .3), 'market_street': (.4, .35, .15, .1), 'underpass_road': (.3, .3, .2, .2), 'canopy_avenue': (.4, .2, .3, .1), 'metro_road': (.2, .2, .4, .2), 'highway': (.1, .1, .4, .4), 'residential_lane': (.7, .2, .1, 0), 'muddy_lane': (.5, .2, .1, .2)}
-GAP = {'broad_arterial': (8, 90), 'metro_road': (30, 160), 'highway': (40, 200), 'flyover': (10, 60), 'canopy_avenue': (12, 80), 'market_street': (4, 26), 'underpass_road': (3, 14), 'residential_lane': (14, 120), 'muddy_lane': (30, 200)}
+GAP = {'broad_arterial': (10, 100), 'metro_road': (30, 160), 'highway': (40, 200), 'flyover': (14, 70), 'canopy_avenue': (14, 90), 'market_street': (14, 70), 'underpass_road': (4, 20), 'residential_lane': (30, 150), 'muddy_lane': (40, 220)}
 SPD = {'broad_arterial': 62, 'metro_road': 80, 'highway': 110, 'flyover': 92, 'canopy_avenue': 60, 'market_street': 30, 'underpass_road': 26, 'residential_lane': 28, 'muddy_lane': 16}
 T = []
+# keep the player's spawn (Brigade Utopia end of the Utopia road) clear of traffic
+_lm = next(l['at'] for l in D['landmarks'] if l['label'] == 'BRIGADE UTOPIA')
+_ut = next(r for r in D['roads'] if r['id'] == 'utopia')['samples']; SPAWN = min(_ut, key=lambda q: math.hypot(q[0] - _lm[0], q[1] - _lm[1]))[:2]
 for road in D['roads']:
     if road['id'].startswith('loop'): continue
     sa = road['samples']; by = {}
@@ -154,8 +157,17 @@ for road in D['roads']:
                 kind = rnd.choices(['bike', 'auto', 'car', 'big'], MIX[t])[0]; m = rnd.choice(VEH[kind]); ln = L[m]['size'][0]
                 x += ln / 2
                 if x > s1: break
+                _p = [q for q in ss if q[3] >= x][:1]
+                if _p and math.hypot(_p[0][0] - SPAWN[0], _p[0][1] - SPAWN[1]) < 280: x += ln / 2 + 12; continue
                 T.append({'m': m, 'road': road['id'], 's': round(x, 1), 'lane': lane + rnd.uniform(-2, 2) * (kind == 'bike'), 'v': round(v * (1.25 if kind == 'bike' else 1), 1), 'a': round(s0, 1), 'b': round(s1, 1)})
                 x += ln / 2 + rnd.uniform(*GAP[t])
+# nothing stands under an elevated deck (poles and trunks would poke through it)
+_dk = np.array([[q[0], q[1], r['sections'][q[5]]['width'] / 2 + 6 + (22 if True else 0)] for r in D['roads'] if r['id'] == 'orr_fly' or r['id'].startswith('loop') for q in r['samples'] if q[4] > 6])
+def _under(o):
+    if not len(_dk): return False
+    rr = _dk[:, 2] - (0 if o.get('k') == 't' else 22)      # trees keep 22 voxels clear of a deck edge so the chase camera is never inside a crown
+    return bool(((_dk[:, 0] - o['x']) ** 2 + (_dk[:, 1] - o['y']) ** 2 < rr ** 2).any())
+nb0 = len(O); O = [o for o in O if not _under(o)]; print('removed under decks:', nb0 - len(O))
 json.dump({'objects': O, 'traffic': T, 'bld': nb}, open(outd + '/objects.json', 'w'), separators=(',', ':'))
 from collections import Counter
 print(len(O), 'objects', Counter(o['k'] for o in O if 'k' in o), len(T), 'vehicles')

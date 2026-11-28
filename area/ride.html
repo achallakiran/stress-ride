@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="data:,"><title>Stress Ride · Ride prototype</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#cfdde6;font-family:system-ui,-apple-system,sans-serif;color:#2a2118;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
+#sky{position:fixed;inset:0;background:linear-gradient(#7fa9cf 0%,#bfd3dc 45%,#ead9b8 100%)}
+.pill{background:rgba(255,248,235,.9);border-radius:999px;padding:7px 13px;font-size:13px;border:0;color:#2a2118;font-weight:600;backdrop-filter:blur(6px)}
+button.pill{cursor:pointer}button.pill.on{background:#e8742c;color:#fff}
+#hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#hud>*{position:absolute}
+#speed{left:12px;top:10px;font-weight:800;font-size:34px;line-height:1;text-shadow:0 1px 0 #fff8}
+#speed small{font-size:13px;font-weight:700}
+#road{left:12px;top:52px;font-size:13px;font-weight:700;background:rgba(40,30,20,.7);color:#fff;border-radius:8px;padding:4px 9px}
+#surf{left:12px;top:82px;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px;background:rgba(255,248,235,.85)}
+#surf.bad{background:#e8742c;color:#fff}
+#right{right:10px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto}
+#mini{width:170px;height:123px;border-radius:10px;background:#d9c9a4;border:2px solid #fff9}
+#nav{display:flex;align-items:center;gap:8px}#arrow{display:inline-block;width:22px;height:22px;transition:transform .1s}
+#toast{left:50%;top:26%;transform:translateX(-50%);font-weight:900;font-size:28px;color:#fff;text-shadow:0 2px 8px #000b;opacity:0;letter-spacing:.04em;white-space:nowrap}
+#hint{left:0;right:0;bottom:8px;text-align:center;font-size:12px;opacity:.75}
+#stick{left:20px;bottom:calc(26px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(255,248,235,.45);border:2px solid #fff9;pointer-events:auto;touch-action:none;display:none}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(232,116,44,.9)}
+#btns{right:16px;bottom:calc(26px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:12px;pointer-events:auto}
+#btns button{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,248,235,.85);font-weight:800;font-size:13px;color:#2a2118;touch-action:none}
+#btns button.on{background:#e8742c;color:#fff}
+.touch #stick{display:block}.touch #btns{display:flex}.touch #hint{display:none}
+#start,#end{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(240,214,168,.92);text-align:center;z-index:9;padding:20px;font-size:15px}
+#start h1,#end h1{margin:0;font-size:26px}#end{display:none}
+#start button,#end button{font-size:17px;padding:12px 28px;border-radius:999px;border:0;background:#e8742c;color:#fff;font-weight:800;cursor:pointer}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="sky"></div><canvas id="gl"></canvas>
+<div id="hud">
+  <div id="speed">0<small> km/h</small></div><div id="road">—</div><div id="surf">—</div>
+  <div id="right"><canvas id="mini" width="340" height="246"></canvas><div id="nav" class="pill"><svg id="arrow" viewBox="0 0 24 24"><path d="M12 2 L20 20 L12 15 L4 20 Z" fill="#e8742c"/></svg><span id="dist">—</span></div>
+    <button class="pill" id="bView">Chase</button><button class="pill" id="bQual">Quality</button><button class="pill" id="bReset">Reset</button></div>
+  <div id="toast"></div>
+  <div id="hint">W/↑ throttle · S/↓ brake · A D/←→ steer · Space brake · H horn · C cruise · R reset</div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="btns"><button id="bHonk">HORN</button><button id="bBrake">BRAKE</button><button id="bCruise">CRUISE</button></div>
+</div>
+<div id="start"><h1>Utopia → Bagmane</h1><div>Ride from Brigade Utopia to Bagmane Tech Park.<br>Potholes, mud, puddles and Bengaluru traffic included.</div><button id="go">Loading…</button><div id="lt" style="font-size:12px;opacity:.7"></div></div>
+<div id="end"><h1>Reached Bagmane!</h1><div id="res"></div><button onclick="location.reload()">Ride again</button></div>
+<script type="module" src="js/ride.js"></script>
+</body></html>

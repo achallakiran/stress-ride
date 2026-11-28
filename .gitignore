@@ -1,6 +1,7 @@
 # models/ is regenerated deterministically: node gen/index.js
 area/data/ground.png
 area/node_modules
+area/ride_test.html
 area/test.html
 models/
 node_modules/

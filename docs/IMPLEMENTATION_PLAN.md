@@ -104,3 +104,9 @@ Ravi asked for a connected map within an area instead of one straight road, in t
 - Pipeline: `node gen/area/compile.js`, `node gen/area/library.js` (model pack), `python3 tools/area_raster.py` (ground colour/height/keepout), `python3 tools/area_objects.py` (buildings by region, trees, stalls, people, cows, dogs, props, lane traffic). All seeded and deterministic.
 - Viewer: `area/index.html` (Three.js, same voxel mesher as the demo). Flyover decks, piers, metro viaduct, rail bridge, striped underpass walls and water are generated from the compiled config, not hand placed.
 - Verifier section 10 covers determinism, junction validity, a negative join test and ramp grade <= 16%.
+
+## D27 - Ride prototype on the area map (M5 early slice) - G1 approved by Ravi
+G1 (variant review) approved after the ext variants (87, `gen/variants/ext.js`) were added. First ride prototype:
+- `area/ride.html` + `area/js/`: `world.js` (shared world builder, chunked + culled), `surface.js` (surface class map `surface.png`, drivable height incl. decks, obstacles), `bike.js` (physics; all tunables in `TUNE` and `SURF`), `npc.js` (traffic slows and honks), `input.js` (keyboard + touch stick), `audio.js`, `ride.js` (camera, HUD, quality tiers with auto step-down).
+- Surface classes come from `tools/area_raster.py` (`surface.png`): asphalt, concrete, mud, footpath, pothole, puddle, ruts, nala water, lake, rail. Potholes jolt and slow, puddles splash, mud and ruts cut grip (travel direction lags heading).
+- Known limits: decks lift a rider at ramp level (flyover centre lanes force onto the deck); pedestrians and cows are solid; no lane-aware NPC steering yet.
