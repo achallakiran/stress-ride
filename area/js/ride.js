@@ -35,7 +35,9 @@ let si = 0, sd = 1e9; ut.forEach((s, i) => { const d = Math.hypot(s[0] - lm['BRI
 const toEnd = ut.length - 1 - si > si ? 1 : -1, sp = ut[si + 6 * toEnd] || ut[si], th0 = Math.atan2(sp[1] - ut[si][1], sp[0] - ut[si][0]) + (toEnd < 0 ? 0 : 0);
 const spawnAt = (s, psi, road) => { const sg = Math.cos(wrap(psi - s[2])) > 0 ? 1 : -1, L = road ? lanes.pickLane(road, sg, s[3], null, N => -Math.abs(N.lane)) : null, off = L ? L.lane : sg * 9; return {x: s[0] - Math.sin(s[2]) * off, y: s[1] + Math.cos(s[2]) * off, psi}; };   // start in the kerb-side lane of that direction (keep left; two-wheelers ride along the kerb)
 const startRoad = new URLSearchParams(location.search).get('start'), sr = startRoad && area.roads.find(r => r.id === startRoad);      // ?start=<road id>: begin a third of the way along that road
-const sp0 = sr ? (s => spawnAt(s, s[2], sr.id))(sr.samples[Math.floor(sr.samples.length / 3)]) : spawnAt(ut[si], th0, 'utopia');
+// ?start=<road id>: ride that road end to end. Start at the end nearer the Bagmane goal, facing away from it; the goal then becomes Brigade Utopia, so the whole road is ridden first.
+const goalB = lm['BAGMANE TECH PARK'], srEnd = sr && (() => { const a = sr.samples[Math.floor(sr.samples.length * .15)], b = sr.samples[Math.floor(sr.samples.length * .7)], dA = Math.hypot(a[0] - goalB[0], a[1] - goalB[1]), dB = Math.hypot(b[0] - goalB[0], b[1] - goalB[1]); return dA < dB ? [a, a[2]] : [b, b[2] + Math.PI]; })();
+const sp0 = sr ? spawnAt(srEnd[0], srEnd[1], sr.id) : spawnAt(ut[si], th0, 'utopia');
 const bike = new Bike(S, hAt, W, H, sp0), input = new Input(document), snd = new Sound();
 const cows = new Cows(world, S, scene), cowHint = new WeakSet();
 const mesh = new THREE.Mesh(geoOf('bike_rider'), new THREE.MeshLambertMaterial({vertexColors: true})); mesh.castShadow = true; mesh.rotation.order = 'YZX'; scene.add(mesh);
@@ -49,7 +51,7 @@ const mini = $('mini'), mx = mini.getContext('2d'), base = document.createElemen
   b.strokeStyle = '#8a6a44'; b.lineWidth = 3; b.beginPath(); area.nala.pts.forEach((p, i) => i ? b.lineTo(p[0] * sx, base.height - p[1] * sy) : b.moveTo(p[0] * sx, base.height - p[1] * sy)); b.stroke();
   const col = {muddy_lane: '#8a6a44', residential_lane: '#fff', market_street: '#fff', canopy_avenue: '#6fae5a', broad_arterial: '#f1c24a', metro_road: '#f1c24a', underpass_road: '#4a8fd0', flyover: '#e8742c', highway: '#e8742c'};
   for (const r of area.roads) { b.strokeStyle = col[r.sections[0].norm] || '#fff'; b.lineWidth = r.sections[0].width > 100 ? 4 : 2.5; b.beginPath(); r.samples.forEach((s, i) => i ? b.lineTo(s[0] * sx, base.height - s[1] * sy) : b.moveTo(s[0] * sx, base.height - s[1] * sy)); b.stroke(); } }
-const goal = lm['BAGMANE TECH PARK'];
+const goal = sr && Math.hypot(sp0.x - goalB[0], sp0.y - goalB[1]) < 600 ? lm['BRIGADE UTOPIA'] : goalB;      // the goal is always the far end of the ride
 // ---- helpers
 let toastT = 0; const toast = (t, ms = 900) => { const e = $('toast'); e.textContent = t; e.style.opacity = 1; toastT = ms / 1000; };
 function respawn() { let best = null, bd = 1e9; for (const r of area.roads) { if (r.id === 'orr_fly' || r.id.startsWith('loop')) continue; for (let i = 0; i < r.samples.length - 1; i++) { const s = r.samples[i], d = Math.hypot(s[0] - bike.x, s[1] - bike.y); if (d < bd) { bd = d; best = [s, r.samples[i + 1], r.id]; } } }
